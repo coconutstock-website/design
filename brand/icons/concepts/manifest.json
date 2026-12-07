@@ -1,0 +1,788 @@
+[
+ {
+  "file": "P1-S-leaning-palm.svg",
+  "group": "palms",
+  "code": "P1-S",
+  "concept": "P1",
+  "style": "S",
+  "title": "Leaning palm"
+ },
+ {
+  "file": "P2-S-palm-pair.svg",
+  "group": "palms",
+  "code": "P2-S",
+  "concept": "P2",
+  "style": "S",
+  "title": "Palm pair on an island"
+ },
+ {
+  "file": "P2-B-palm-pair.svg",
+  "group": "palms",
+  "code": "P2-B",
+  "concept": "P2",
+  "style": "B",
+  "title": "Palm pair on an island"
+ },
+ {
+  "file": "P2-L-palm-pair.svg",
+  "group": "palms",
+  "code": "P2-L",
+  "concept": "P2",
+  "style": "L",
+  "title": "Palm pair on an island"
+ },
+ {
+  "file": "P3-S-sunset-badge.svg",
+  "group": "palms",
+  "code": "P3-S",
+  "concept": "P3",
+  "style": "S",
+  "title": "Palm + retro sun badge"
+ },
+ {
+  "file": "P4-S-fan-leaf.svg",
+  "group": "palms",
+  "code": "P4-S",
+  "concept": "P4",
+  "style": "S",
+  "title": "Single fan-palm leaf"
+ },
+ {
+  "file": "P4-B-fan-leaf.svg",
+  "group": "palms",
+  "code": "P4-B",
+  "concept": "P4",
+  "style": "B",
+  "title": "Single fan-palm leaf"
+ },
+ {
+  "file": "P4-L-fan-leaf.svg",
+  "group": "palms",
+  "code": "P4-L",
+  "concept": "P4",
+  "style": "L",
+  "title": "Single fan-palm leaf"
+ },
+ {
+  "file": "C2-S-trimmed-coconut.svg",
+  "group": "coconuts",
+  "code": "C2-S",
+  "concept": "C2",
+  "style": "S",
+  "title": "Trimmed white coconut"
+ },
+ {
+  "file": "C3-S-coconut-drink.svg",
+  "group": "coconuts",
+  "code": "C3-S",
+  "concept": "C3",
+  "style": "S",
+  "title": "Coconut with straw"
+ },
+ {
+  "file": "C4-S-logo-coconut.svg",
+  "group": "coconuts",
+  "code": "C4-S",
+  "concept": "C4",
+  "style": "S",
+  "title": "Coconut with logo stamp"
+ },
+ {
+  "file": "C4-B-logo-coconut.svg",
+  "group": "coconuts",
+  "code": "C4-B",
+  "concept": "C4",
+  "style": "B",
+  "title": "Coconut with logo stamp"
+ },
+ {
+  "file": "C4-L-logo-coconut.svg",
+  "group": "coconuts",
+  "code": "C4-L",
+  "concept": "C4",
+  "style": "L",
+  "title": "Coconut with logo stamp"
+ },
+ {
+  "file": "C5-S-coconut-mascot.svg",
+  "group": "coconuts",
+  "code": "C5-S",
+  "concept": "C5",
+  "style": "S",
+  "title": "Coconut mascot"
+ },
+ {
+  "file": "C5-B-coconut-mascot.svg",
+  "group": "coconuts",
+  "code": "C5-B",
+  "concept": "C5",
+  "style": "B",
+  "title": "Coconut mascot"
+ },
+ {
+  "file": "C5-L-coconut-mascot.svg",
+  "group": "coconuts",
+  "code": "C5-L",
+  "concept": "C5",
+  "style": "L",
+  "title": "Coconut mascot"
+ },
+ {
+  "file": "PC1-miami-market-postcard.svg",
+  "group": "postcards",
+  "code": "PC1",
+  "title": "Market postcard · MIAMI"
+ },
+ {
+  "file": "PC1-orlando-market-postcard.svg",
+  "group": "postcards",
+  "code": "PC1",
+  "title": "Market postcard · ORLANDO"
+ },
+ {
+  "file": "PC1-houston-market-postcard.svg",
+  "group": "postcards",
+  "code": "PC1",
+  "title": "Market postcard · HOUSTON"
+ },
+ {
+  "file": "PC1-tampa-market-postcard.svg",
+  "group": "postcards",
+  "code": "PC1",
+  "title": "Market postcard · TAMPA"
+ },
+ {
+  "file": "PC1-bahamas-market-postcard.svg",
+  "group": "postcards",
+  "code": "PC1",
+  "title": "Market postcard · BAHAMAS"
+ },
+ {
+  "file": "PC2-photo-cards.svg",
+  "group": "postcards",
+  "code": "PC2",
+  "title": "Tilted photo cards"
+ },
+ {
+  "file": "PC3-postcard-back.svg",
+  "group": "postcards",
+  "code": "PC3",
+  "title": "Postcard back (reviews / notes)"
+ },
+ {
+  "file": "PC4a-ticket.svg",
+  "group": "postcards",
+  "code": "PC4a",
+  "title": "Ticket stub"
+ },
+ {
+  "file": "PC4b-luggage-tag.svg",
+  "group": "postcards",
+  "code": "PC4b",
+  "title": "Luggage tag"
+ },
+ {
+  "file": "MP1-default-coconut-pin.svg",
+  "group": "pins",
+  "code": "MP1",
+  "state": "default",
+  "title": "Pink pin, green coconut"
+ },
+ {
+  "file": "MP1-active-coconut-pin.svg",
+  "group": "pins",
+  "code": "MP1",
+  "state": "active",
+  "title": "Pink pin, green coconut"
+ },
+ {
+  "file": "MP2-default-palm-pin.svg",
+  "group": "pins",
+  "code": "MP2",
+  "state": "default",
+  "title": "Deep-green pin, lime palm"
+ },
+ {
+  "file": "MP2-active-palm-pin.svg",
+  "group": "pins",
+  "code": "MP2",
+  "state": "active",
+  "title": "Deep-green pin, lime palm"
+ },
+ {
+  "file": "MP3-default-trimmed-pin.svg",
+  "group": "pins",
+  "code": "MP3",
+  "state": "default",
+  "title": "Coconut on a pink pointer"
+ },
+ {
+  "file": "MP3-active-trimmed-pin.svg",
+  "group": "pins",
+  "code": "MP3",
+  "state": "active",
+  "title": "Coconut on a pink pointer"
+ },
+ {
+  "file": "BT1-default-flower.svg",
+  "group": "buttons",
+  "code": "BT1",
+  "state": "default",
+  "title": "Flower arrow button"
+ },
+ {
+  "file": "BT2-default-circle.svg",
+  "group": "buttons",
+  "code": "BT2",
+  "state": "default",
+  "title": "Circle icon button"
+ },
+ {
+  "file": "BT3-default-pill-solid.svg",
+  "group": "buttons",
+  "code": "BT3",
+  "state": "default",
+  "title": "Solid pill button"
+ },
+ {
+  "file": "BT4-default-pill-outline.svg",
+  "group": "buttons",
+  "code": "BT4",
+  "state": "default",
+  "title": "Outline pill button"
+ },
+ {
+  "file": "BT1-hover-flower.svg",
+  "group": "buttons",
+  "code": "BT1",
+  "state": "hover",
+  "title": "Flower arrow button"
+ },
+ {
+  "file": "BT2-hover-circle.svg",
+  "group": "buttons",
+  "code": "BT2",
+  "state": "hover",
+  "title": "Circle icon button"
+ },
+ {
+  "file": "BT3-hover-pill-solid.svg",
+  "group": "buttons",
+  "code": "BT3",
+  "state": "hover",
+  "title": "Solid pill button"
+ },
+ {
+  "file": "BT4-hover-pill-outline.svg",
+  "group": "buttons",
+  "code": "BT4",
+  "state": "hover",
+  "title": "Outline pill button"
+ },
+ {
+  "file": "BT1-pressed-flower.svg",
+  "group": "buttons",
+  "code": "BT1",
+  "state": "pressed",
+  "title": "Flower arrow button"
+ },
+ {
+  "file": "BT2-pressed-circle.svg",
+  "group": "buttons",
+  "code": "BT2",
+  "state": "pressed",
+  "title": "Circle icon button"
+ },
+ {
+  "file": "BT3-pressed-pill-solid.svg",
+  "group": "buttons",
+  "code": "BT3",
+  "state": "pressed",
+  "title": "Solid pill button"
+ },
+ {
+  "file": "BT4-pressed-pill-outline.svg",
+  "group": "buttons",
+  "code": "BT4",
+  "state": "pressed",
+  "title": "Outline pill button"
+ },
+ {
+  "file": "BT1-disabled-flower.svg",
+  "group": "buttons",
+  "code": "BT1",
+  "state": "disabled",
+  "title": "Flower arrow button"
+ },
+ {
+  "file": "BT2-disabled-circle.svg",
+  "group": "buttons",
+  "code": "BT2",
+  "state": "disabled",
+  "title": "Circle icon button"
+ },
+ {
+  "file": "BT3-disabled-pill-solid.svg",
+  "group": "buttons",
+  "code": "BT3",
+  "state": "disabled",
+  "title": "Solid pill button"
+ },
+ {
+  "file": "BT4-disabled-pill-outline.svg",
+  "group": "buttons",
+  "code": "BT4",
+  "state": "disabled",
+  "title": "Outline pill button"
+ },
+ {
+  "file": "TG1-wavy.svg",
+  "group": "tags",
+  "code": "TG1",
+  "title": "Wavy-edge label"
+ },
+ {
+  "file": "TG2-stamp.svg",
+  "group": "tags",
+  "code": "TG2",
+  "title": "Stamp-edge sticker"
+ },
+ {
+  "file": "TG3-pill.svg",
+  "group": "tags",
+  "code": "TG3",
+  "title": "Plain pill label"
+ },
+ {
+  "file": "TG4-scallop.svg",
+  "group": "tags",
+  "code": "TG4",
+  "title": "Scalloped rating badge"
+ },
+ {
+  "file": "P3-S1-night-swim.svg",
+  "group": "palms",
+  "code": "P3-S1",
+  "concept": "P3",
+  "style": "S",
+  "title": "night swim"
+ },
+ {
+  "file": "P3-S2-pink-sky.svg",
+  "group": "palms",
+  "code": "P3-S2",
+  "concept": "P3",
+  "style": "S",
+  "title": "pink sky"
+ },
+ {
+  "file": "P3-S3-text-ring-seal.svg",
+  "group": "palms",
+  "code": "P3-S3",
+  "concept": "P3",
+  "style": "S",
+  "title": "text ring seal"
+ },
+ {
+  "file": "P3-S4-scallop.svg",
+  "group": "palms",
+  "code": "P3-S4",
+  "concept": "P3",
+  "style": "S",
+  "title": "scallop"
+ },
+ {
+  "file": "P3-S5-arch-window.svg",
+  "group": "palms",
+  "code": "P3-S5",
+  "concept": "P3",
+  "style": "S",
+  "title": "arch window"
+ },
+ {
+  "file": "C2-S1-outlined.svg",
+  "group": "coconuts",
+  "code": "C2-S1",
+  "concept": "C2",
+  "style": "S",
+  "title": "outlined"
+ },
+ {
+  "file": "C2-S2-pink-base.svg",
+  "group": "coconuts",
+  "code": "C2-S2",
+  "concept": "C2",
+  "style": "S",
+  "title": "pink base"
+ },
+ {
+  "file": "C2-S3-retro-offset.svg",
+  "group": "coconuts",
+  "code": "C2-S3",
+  "concept": "C2",
+  "style": "S",
+  "title": "retro offset"
+ },
+ {
+  "file": "C2-S4-tossed.svg",
+  "group": "coconuts",
+  "code": "C2-S4",
+  "concept": "C2",
+  "style": "S",
+  "title": "tossed"
+ },
+ {
+  "file": "C2-S5-badge-disc.svg",
+  "group": "coconuts",
+  "code": "C2-S5",
+  "concept": "C2",
+  "style": "S",
+  "title": "badge disc"
+ },
+ {
+  "file": "C3-S1-pink-straw.svg",
+  "group": "coconuts",
+  "code": "C3-S1",
+  "concept": "C3",
+  "style": "S",
+  "title": "pink straw"
+ },
+ {
+  "file": "C3-S2-hibiscus.svg",
+  "group": "coconuts",
+  "code": "C3-S2",
+  "concept": "C3",
+  "style": "S",
+  "title": "hibiscus"
+ },
+ {
+  "file": "C3-S3-double-straw.svg",
+  "group": "coconuts",
+  "code": "C3-S3",
+  "concept": "C3",
+  "style": "S",
+  "title": "double straw"
+ },
+ {
+  "file": "C3-S4-umbrella.svg",
+  "group": "coconuts",
+  "code": "C3-S4",
+  "concept": "C3",
+  "style": "S",
+  "title": "umbrella"
+ },
+ {
+  "file": "C3-S5-splash.svg",
+  "group": "coconuts",
+  "code": "C3-S5",
+  "concept": "C3",
+  "style": "S",
+  "title": "splash"
+ },
+ {
+  "file": "P1-S1-golden-hour.svg",
+  "group": "palms",
+  "code": "P1-S1",
+  "concept": "P1",
+  "style": "S",
+  "title": "golden hour"
+ },
+ {
+  "file": "P1-S2-green-coconuts.svg",
+  "group": "palms",
+  "code": "P1-S2",
+  "concept": "P1",
+  "style": "S",
+  "title": "green coconuts"
+ },
+ {
+  "file": "P1-S3-island.svg",
+  "group": "palms",
+  "code": "P1-S3",
+  "concept": "P1",
+  "style": "S",
+  "title": "island"
+ },
+ {
+  "file": "P1-S4-tall-curve.svg",
+  "group": "palms",
+  "code": "P1-S4",
+  "concept": "P1",
+  "style": "S",
+  "title": "tall curve"
+ },
+ {
+  "file": "P1-S5-pink-fronds.svg",
+  "group": "palms",
+  "code": "P1-S5",
+  "concept": "P1",
+  "style": "S",
+  "title": "pink fronds"
+ },
+ {
+  "file": "P1-S6-flipped.svg",
+  "group": "palms",
+  "code": "P1-S6",
+  "concept": "P1",
+  "style": "S",
+  "title": "flipped"
+ },
+ {
+  "file": "C1-S0-original.svg",
+  "group": "coconuts",
+  "code": "C1-S0",
+  "concept": "C1",
+  "style": "S",
+  "title": "original"
+ },
+ {
+  "file": "C1-S1-flipped.svg",
+  "group": "coconuts",
+  "code": "C1-S1",
+  "concept": "C1",
+  "style": "S",
+  "title": "flipped"
+ },
+ {
+  "file": "C1-S2-tilt-left.svg",
+  "group": "coconuts",
+  "code": "C1-S2",
+  "concept": "C1",
+  "style": "S",
+  "title": "tilt left"
+ },
+ {
+  "file": "C1-S3-tilt-right.svg",
+  "group": "coconuts",
+  "code": "C1-S3",
+  "concept": "C1",
+  "style": "S",
+  "title": "tilt right"
+ },
+ {
+  "file": "C1-S4-lying-down.svg",
+  "group": "coconuts",
+  "code": "C1-S4",
+  "concept": "C1",
+  "style": "S",
+  "title": "lying down"
+ },
+ {
+  "file": "C1-S5-floating.svg",
+  "group": "coconuts",
+  "code": "C1-S5",
+  "concept": "C1",
+  "style": "S",
+  "title": "floating"
+ },
+ {
+  "file": "LB1-ticket.svg",
+  "group": "tags",
+  "code": "LB1",
+  "title": "ticket"
+ },
+ {
+  "file": "LB2-ribbon.svg",
+  "group": "tags",
+  "code": "LB2",
+  "title": "ribbon"
+ },
+ {
+  "file": "LB3-washi-tape.svg",
+  "group": "tags",
+  "code": "LB3",
+  "title": "washi tape"
+ },
+ {
+  "file": "LB4-price-tag.svg",
+  "group": "tags",
+  "code": "LB4",
+  "title": "price tag"
+ },
+ {
+  "file": "LB5-speech-bubble.svg",
+  "group": "tags",
+  "code": "LB5",
+  "title": "speech bubble"
+ },
+ {
+  "file": "BD1-ring-text.svg",
+  "group": "tags",
+  "code": "BD1",
+  "title": "ring text"
+ },
+ {
+  "file": "BD2-starburst.svg",
+  "group": "tags",
+  "code": "BD2",
+  "title": "starburst"
+ },
+ {
+  "file": "BD3-postage-seal.svg",
+  "group": "tags",
+  "code": "BD3",
+  "title": "postage seal"
+ },
+ {
+  "file": "BD4-shield.svg",
+  "group": "tags",
+  "code": "BD4",
+  "title": "shield"
+ },
+ {
+  "file": "BD5-rosette.svg",
+  "group": "tags",
+  "code": "BD5",
+  "title": "rosette"
+ },
+ {
+  "file": "U-arrow-right.svg",
+  "group": "ui",
+  "code": "U-arrow-right",
+  "title": "arrow-right"
+ },
+ {
+  "file": "U-arrow-up-right.svg",
+  "group": "ui",
+  "code": "U-arrow-up-right",
+  "title": "arrow-up-right"
+ },
+ {
+  "file": "U-arrow-down-right.svg",
+  "group": "ui",
+  "code": "U-arrow-down-right",
+  "title": "arrow-down-right"
+ },
+ {
+  "file": "U-chevron-left.svg",
+  "group": "ui",
+  "code": "U-chevron-left",
+  "title": "chevron-left"
+ },
+ {
+  "file": "U-chevron-right.svg",
+  "group": "ui",
+  "code": "U-chevron-right",
+  "title": "chevron-right"
+ },
+ {
+  "file": "U-chevron-down.svg",
+  "group": "ui",
+  "code": "U-chevron-down",
+  "title": "chevron-down"
+ },
+ {
+  "file": "U-menu.svg",
+  "group": "ui",
+  "code": "U-menu",
+  "title": "menu"
+ },
+ {
+  "file": "U-close.svg",
+  "group": "ui",
+  "code": "U-close",
+  "title": "close"
+ },
+ {
+  "file": "U-plus.svg",
+  "group": "ui",
+  "code": "U-plus",
+  "title": "plus"
+ },
+ {
+  "file": "U-minus.svg",
+  "group": "ui",
+  "code": "U-minus",
+  "title": "minus"
+ },
+ {
+  "file": "U-check.svg",
+  "group": "ui",
+  "code": "U-check",
+  "title": "check"
+ },
+ {
+  "file": "U-star.svg",
+  "group": "ui",
+  "code": "U-star",
+  "title": "star"
+ },
+ {
+  "file": "U-sparkle.svg",
+  "group": "ui",
+  "code": "U-sparkle",
+  "title": "sparkle"
+ },
+ {
+  "file": "U-map-pin.svg",
+  "group": "ui",
+  "code": "U-map-pin",
+  "title": "map-pin"
+ },
+ {
+  "file": "U-phone.svg",
+  "group": "ui",
+  "code": "U-phone",
+  "title": "phone"
+ },
+ {
+  "file": "U-mail.svg",
+  "group": "ui",
+  "code": "U-mail",
+  "title": "mail"
+ },
+ {
+  "file": "U-instagram.svg",
+  "group": "ui",
+  "code": "U-instagram",
+  "title": "instagram"
+ },
+ {
+  "file": "U-calendar.svg",
+  "group": "ui",
+  "code": "U-calendar",
+  "title": "calendar"
+ },
+ {
+  "file": "U-hotel.svg",
+  "group": "ui",
+  "code": "U-hotel",
+  "title": "hotel"
+ },
+ {
+  "file": "U-truck.svg",
+  "group": "ui",
+  "code": "U-truck",
+  "title": "truck"
+ },
+ {
+  "file": "U-upload.svg",
+  "group": "ui",
+  "code": "U-upload",
+  "title": "upload"
+ },
+ {
+  "file": "U-play.svg",
+  "group": "ui",
+  "code": "U-play",
+  "title": "play"
+ },
+ {
+  "file": "U-coconut.svg",
+  "group": "ui",
+  "code": "U-coconut",
+  "title": "coconut"
+ },
+ {
+  "file": "U-palm.svg",
+  "group": "ui",
+  "code": "U-palm",
+  "title": "palm"
+ },
+ {
+  "file": "U-leaf.svg",
+  "group": "ui",
+  "code": "U-leaf",
+  "title": "leaf"
+ }
+]
