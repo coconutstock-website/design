@@ -3,33 +3,189 @@
   "width": 1080,
   "height": 1920,
   "durationSec": 15.0,
-  "concept": "Hydrate with coconuts: runners finish at Club Space and Coconut Stock hydrates them with fresh coconuts. Hard cuts only, no transitions, effects or text.",
-  "music": { "file": "music/cs_original_temp_120bpm_15s.wav", "bpm": 120, "note": "Original temporary track, short arrangement (scripts/make_music.py <out> short): groove 3.5 s, build 9.5 s, drop 11.5 s, hit 13.5 s, final accent 14.5 s." },
+  "concept": "Hydrate with coconuts at Club Space: Coconut Stock supplies fresh coconuts to the runners' event at Club Space. Hard cuts only, no transitions, effects or text. Only the Club Space building shot comes from the reference reel; everything else is event footage.",
+  "music": {
+    "file": "music/cs_original_temp_120bpm_15s.wav",
+    "bpm": 120,
+    "note": "Original temporary track, short arrangement (scripts/make_music.py <out> short): groove 3.5 s, build 9.5 s, drop 11.5 s, hit 13.5 s, final accent 14.5 s."
+  },
   "shots": [
-    { "src": "references/ref03_runners.mp4", "srcIn": 3.60, "start": 0.0,  "end": 0.5,  "desc": "RUN: runners on the street (reference reel)" },
-    { "src": "references/ref03_runners.mp4", "srcIn": 5.30, "start": 0.5,  "end": 1.0,  "desc": "RUN: runners passing (reference reel)" },
-    { "src": "references/ref03_runners.mp4", "srcIn": 6.65, "start": 1.0,  "end": 1.5,  "desc": "RUN: pack of runners (reference reel)" },
-    { "src": "references/ref03_runners.mp4", "srcIn": 7.40, "start": 1.5,  "end": 2.0,  "desc": "RUN: runner close (reference reel)" },
-    { "src": "references/ref03_runners.mp4", "srcIn": 8.30, "start": 2.0,  "end": 3.0,  "desc": "RUN: runners near the finish (reference reel)" },
-    { "src": "references/ref03_runners.mp4", "srcIn": 9.60, "start": 3.0,  "end": 3.5,  "desc": "FINISH: runners celebrating (reference reel)" },
-    { "src": "references/ref03_runners.mp4", "srcIn": 10.45, "start": 3.5, "end": 5.0,  "desc": "ARRIVAL: Club Space building (reference reel)" },
-    { "clip": "IMG_6221", "srcIn": 0.30, "start": 5.0,  "end": 5.5,  "desc": "INTO THE VENUE: 'Portal to Club Space' sign" },
-    { "clip": "IMG_6031", "srcIn": 0.60, "start": 5.5,  "end": 6.5,  "desc": "COCONUT STATION: guests arriving at the coconut table" },
-    { "clip": "IMG_6084", "srcIn": 0.00, "start": 6.5,  "end": 7.5,  "desc": "HYDRATE: coconut handed to a guest" },
-    { "clip": "IMG_6140", "srcIn": 0.00, "start": 7.5,  "end": 8.0,  "desc": "PRODUCT: engraved coconuts close-up" },
-    { "clip": "IMG_6174", "srcIn": 4.60, "start": 8.0,  "end": 9.0,  "desc": "HYDRATE: guest reaching for a coconut" },
-    { "clip": "IMG_6239", "srcIn": 0.00, "start": 9.0,  "end": 10.0, "desc": "HYDRATE: guest drinking from a coconut" },
-    { "clip": "IMG_6215", "srcIn": 0.50, "start": 10.0, "end": 10.5, "desc": "SMILES: two guests with coconuts" },
-    { "clip": "IMG_6136", "srcIn": 2.80, "start": 10.5, "end": 11.0, "desc": "SMILES: guest with coconut" },
-    { "clip": "IMG_6110", "srcIn": 0.30, "start": 11.0, "end": 11.5, "desc": "CELEBRATE: coconuts raised in the red room" },
-    { "clip": "IMG_6236", "srcIn": 3.80, "start": 11.5, "end": 12.0, "desc": "CELEBRATE: CO2 blast over the crowd (on the drop)" },
-    { "clip": "IMG_6238", "srcIn": 0.60, "start": 12.0, "end": 13.0, "desc": "CELEBRATE: coconut raised above the crowd" },
-    { "clip": "IMG_6239", "srcIn": 6.60, "start": 13.0, "end": 13.5, "desc": "CELEBRATE: coconut held high" },
-    { "clip": "IMG_6236", "srcIn": 0.00, "start": 13.5, "end": 15.0, "desc": "END: two engraved coconuts raised in a toast" }
+    {
+      "src": "references/ref03_runners.mp4",
+      "srcIn": 10.45,
+      "start": 0.0,
+      "end": 1.5,
+      "desc": "CLUB SPACE: the Club Space building (reference reel, picture only)"
+    },
+    {
+      "clip": "IMG_6221",
+      "srcIn": 0.3,
+      "start": 1.5,
+      "end": 2.0,
+      "desc": "CLUB SPACE: 'Portal to Club Space' sign"
+    },
+    {
+      "clip": "IMG_6305",
+      "srcIn": 0.4,
+      "start": 2.0,
+      "end": 2.5,
+      "desc": "CLUB SPACE: UV corridor"
+    },
+    {
+      "clip": "IMG_6109",
+      "srcIn": 2.6,
+      "start": 2.5,
+      "end": 3.0,
+      "desc": "CLUB SPACE: neon Club Space sign, red room"
+    },
+    {
+      "clip": "IMG_6237",
+      "srcIn": 0.5,
+      "start": 3.0,
+      "end": 3.5,
+      "desc": "CLUB SPACE: terrace crowd"
+    },
+    {
+      "clip": "IMG_6031",
+      "srcIn": 0.6,
+      "start": 3.5,
+      "end": 4.5,
+      "desc": "COCONUT STATION: guests arriving at the coconut table"
+    },
+    {
+      "clip": "IMG_6048",
+      "srcIn": 14.6,
+      "start": 4.5,
+      "end": 5.0,
+      "desc": "COCONUT STATION: guest picking up a coconut"
+    },
+    {
+      "clip": "IMG_6084",
+      "srcIn": 0.0,
+      "start": 5.0,
+      "end": 6.0,
+      "desc": "HYDRATE: coconut handed to a guest"
+    },
+    {
+      "clip": "IMG_6140",
+      "srcIn": 0.0,
+      "start": 6.0,
+      "end": 6.5,
+      "desc": "PRODUCT: engraved coconuts close-up"
+    },
+    {
+      "clip": "IMG_6174",
+      "srcIn": 4.6,
+      "start": 6.5,
+      "end": 7.5,
+      "desc": "HYDRATE: guest reaching for a coconut"
+    },
+    {
+      "clip": "IMG_6087",
+      "srcIn": 3.6,
+      "start": 7.5,
+      "end": 8.0,
+      "desc": "HYDRATE: guest with her coconut"
+    },
+    {
+      "clip": "IMG_6239",
+      "srcIn": 0.0,
+      "start": 8.0,
+      "end": 9.0,
+      "desc": "HYDRATE: guest drinking from a coconut"
+    },
+    {
+      "clip": "IMG_6215",
+      "srcIn": 0.5,
+      "start": 9.0,
+      "end": 9.5,
+      "desc": "SMILES: two guests with coconuts"
+    },
+    {
+      "clip": "IMG_6136",
+      "srcIn": 2.8,
+      "start": 9.5,
+      "end": 10.0,
+      "desc": "SMILES: guest with coconut"
+    },
+    {
+      "clip": "IMG_6093",
+      "srcIn": 2.8,
+      "start": 10.0,
+      "end": 10.5,
+      "desc": "SMILES: guests with coconuts"
+    },
+    {
+      "clip": "IMG_6110",
+      "srcIn": 0.3,
+      "start": 10.5,
+      "end": 11.0,
+      "desc": "CELEBRATE: coconuts raised in the red room"
+    },
+    {
+      "clip": "IMG_6303",
+      "srcIn": 0.2,
+      "start": 11.0,
+      "end": 11.5,
+      "desc": "PRODUCT: RACE TO SPACE coconuts in the UV corridor"
+    },
+    {
+      "clip": "IMG_6236",
+      "srcIn": 3.8,
+      "start": 11.5,
+      "end": 12.0,
+      "desc": "CELEBRATE: CO2 blast over the crowd (on the drop)"
+    },
+    {
+      "clip": "IMG_6238",
+      "srcIn": 0.6,
+      "start": 12.0,
+      "end": 13.0,
+      "desc": "CELEBRATE: coconut raised above the crowd"
+    },
+    {
+      "clip": "IMG_6239",
+      "srcIn": 6.6,
+      "start": 13.0,
+      "end": 13.5,
+      "desc": "CELEBRATE: coconut held high"
+    },
+    {
+      "clip": "IMG_6236",
+      "srcIn": 0.0,
+      "start": 13.5,
+      "end": 15.0,
+      "desc": "END: two engraved coconuts raised in a toast"
+    }
   ],
   "ambientAudio": [
-    { "clip": "IMG_6084", "srcIn": 0.0, "start": 6.5, "end": 7.5, "volume": 0.12 },
-    { "clip": "IMG_6236", "srcIn": 3.8, "start": 11.45, "end": 12.0, "volume": 0.28 },
-    { "clip": "IMG_6238", "srcIn": 0.6, "start": 12.0, "end": 13.0, "volume": 0.14 }
+    {
+      "clip": "IMG_6237",
+      "srcIn": 0.5,
+      "start": 3.0,
+      "end": 3.5,
+      "volume": 0.1
+    },
+    {
+      "clip": "IMG_6084",
+      "srcIn": 0.0,
+      "start": 5.0,
+      "end": 6.0,
+      "volume": 0.12
+    },
+    {
+      "clip": "IMG_6236",
+      "srcIn": 3.8,
+      "start": 11.45,
+      "end": 12.0,
+      "volume": 0.28
+    },
+    {
+      "clip": "IMG_6238",
+      "srcIn": 0.6,
+      "start": 12.0,
+      "end": 13.0,
+      "volume": 0.14
+    }
   ]
 }

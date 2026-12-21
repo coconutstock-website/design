@@ -12,9 +12,9 @@ A 24-second vertical (1080x1920, 30 fps, H.264 + AAC stereo) event recap built i
 | `renders/Coconut_Stock_Run_Hydrate_15s_PREVIEW_540p.mp4` | Lightweight review copy |
 | `TIMELINE_MANIFEST_15s.md` | Shot list with exact source ranges |
 
-Story: runners on the streets, arrival at the Club Space building, the coconut station, handovers, a guest sipping, smiles, coconuts raised over the crowd, closing toast of two engraved coconuts. Composition `CoconutStockRunHydrate15` (`src/simple/SimpleCut.tsx`, timeline `src/timeline/edl_simple.json`). Render with `npm run render:15`.
+Story: the Club Space building, into the venue (portal sign, UV corridor, neon sign, terrace crowd), the coconut station and handovers, a guest sipping, smiles, the RACE TO SPACE coconuts, the CO2 drop, coconuts raised over the crowd, closing toast of two engraved coconuts. Composition `CoconutStockRunHydrate15` (`src/simple/SimpleCut.tsx`, timeline `src/timeline/edl_simple.json`). Render with `npm run render:15`.
 
-The runner and building shots (0-5 s) come from the reference reel the client supplied (picture only). Confirm reuse permission with that reel's owner before publishing.
+Only the opening Club Space building shot (0-1.5 s) comes from the reference reel the client supplied (picture only); everything else is event footage. Confirm reuse permission with that reel's owner before publishing.
 
 ### Earlier: 24 s styled recap
 
