@@ -11,7 +11,8 @@
     "typecheck": "tsc -p .",
     "render:15": "remotion render src/index.ts CoconutStockRunHydrate15 renders/Coconut_Stock_Run_Hydrate_15s.mp4 --crf=16 --audio-codec=aac --audio-bitrate=320k --x264-preset=slow --color-space=bt709",
     "music:15": "python3 scripts/make_music.py assets/music/cs_original_temp_120bpm_15s.wav short",
-    "manifest:15": "python3 scripts/make_manifest_15.py"
+    "manifest:15": "python3 scripts/make_manifest_15.py",
+    "render:15-runners": "remotion render src/index.ts CoconutStockRunHydrate15Runners renders/Coconut_Stock_Run_Hydrate_15s_with_Runners.mp4 --crf=16 --audio-codec=aac --audio-bitrate=320k --x264-preset=slow --color-space=bt709"
   },
   "license": "ISC",
   "dependencies": {
