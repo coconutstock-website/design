@@ -8,7 +8,9 @@
     "preview": "ffmpeg -y -i renders/Coconut_Stock_Club_Space_Recap.mp4 -vf scale=540:960:flags=lanczos -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart renders/Coconut_Stock_Club_Space_Recap_PREVIEW_540p.mp4",
     "music": "python3 scripts/make_music.py assets/music/cs_original_temp_120bpm.wav",
     "manifest": "python3 scripts/make_manifest.py",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "render:15": "remotion render src/index.ts CoconutStockRunHydrate15 renders/Coconut_Stock_Run_Hydrate_15s.mp4 --crf=16 --audio-codec=aac --audio-bitrate=320k --x264-preset=slow --color-space=bt709",
+    "music:15": "python3 scripts/make_music.py assets/music/cs_original_temp_120bpm_15s.wav short"
   },
   "license": "ISC",
   "dependencies": {

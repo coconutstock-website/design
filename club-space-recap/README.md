@@ -4,6 +4,20 @@ A 24-second vertical (1080x1920, 30 fps, H.264 + AAC stereo) event recap built i
 
 ## Deliverables
 
+### Current: 15 s simple cut (Run, Hydrate, Club Space)
+
+| File | What it is |
+|---|---|
+| `renders/Coconut_Stock_Run_Hydrate_15s.mp4` | 1080x1920, 30 fps, 15.0 s, H.264 CRF 16, AAC 320 kbps. Hard cuts on the beat only: no transitions, effects, text, stickers or photos |
+| `renders/Coconut_Stock_Run_Hydrate_15s_PREVIEW_540p.mp4` | Lightweight review copy |
+| `TIMELINE_MANIFEST_15s.md` | Shot list with exact source ranges |
+
+Story: runners on the streets, arrival at the Club Space building, the coconut station, handovers, a guest sipping, smiles, coconuts raised over the crowd, closing toast of two engraved coconuts. Composition `CoconutStockRunHydrate15` (`src/simple/SimpleCut.tsx`, timeline `src/timeline/edl_simple.json`). Render with `npm run render:15`.
+
+The runner and building shots (0-5 s) come from the reference reel the client supplied (picture only). Confirm reuse permission with that reel's owner before publishing.
+
+### Earlier: 24 s styled recap
+
 | File | What it is |
 |---|---|
 | `renders/Coconut_Stock_Club_Space_Recap.mp4` | Final master: 1080x1920, 30 fps, 24.0 s, H.264 High CRF 16, yuv420p BT.709, AAC 320 kbps 48 kHz stereo |
