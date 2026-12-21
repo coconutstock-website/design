@@ -1,9 +1,9 @@
 import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
-import { C } from '../brand';
+import { C, F } from '../brand';
 import { Box, Clip } from '../components/media';
 import { FullShot } from '../components/Shots';
-import { Center, MaskLine, Script } from '../components/type';
+import { MaskLine, Script } from '../components/type';
 import { BlockWipe, BrushStroke, Sparkle, brushProgress } from '../components/doodles';
 import { Shot, fr, shotsFor } from '../timeline';
 
@@ -69,15 +69,15 @@ export const People: React.FC = () => {
         <Split s={s5} />
       </Sequence>
 
-      {/* handwritten-style accent line, lower third */}
-      <Center top={1530} z={45}>
+      {/* accent line, centred on the seam between the two split panels, bold */}
+      <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', zIndex: 45 }}>
         <MaskLine at={rel(12.0) + 6} out={rel(13.0) + 20}>
-          <Script size={84}>
+          <Script size={92} style={{ fontFamily: F.body, fontWeight: 700 }}>
             Fresh sips<span style={{ color: C.pink }}>.</span> Big smiles<span style={{ color: C.lime }}>.</span>
           </Script>
         </MaskLine>
-      </Center>
-      <Sparkle at={rel(12.0) + 10} len={20} x={960} y={1500} size={70} color={C.lime} />
+      </AbsoluteFill>
+      <Sparkle at={rel(12.0) + 10} len={20} x={990} y={880} size={70} color={C.lime} />
     </AbsoluteFill>
   );
 };
