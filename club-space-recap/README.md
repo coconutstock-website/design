@@ -32,19 +32,19 @@ Preview interactively: `npm run studio`.
 
 ## Edit at a glance
 
-- **0-4 s:** opening in the style of reference 02. Three rows of flush, independently playing clips scroll sideways from the first frame, with "RACE TO SPACE / WITH COCONUT STOCK" over the middle row; the corridor tile expands to full screen.
+- **0-4 s:** opening rebuilt from frame measurements of reference 02: three rows of flush 520 px tiles (event clips and photos) all slide left at one constant speed (245 px/s), rows slightly out of phase. A large "RACE TO / SPACE." (headline slot, 172 px) and "WITH COCONUT STOCK" (Quicksand) hold still over the grid; the corridor tile expands to full screen.
 - **4-15 s:** Club Space atmosphere (beat cuts with punch-ins), the coconut experience, the people (pink brush-stroke reveal, lime block wipe).
 - **15-19 s:** moving editorial collage (vertical columns, typography tiles on the beat), crowd tile expands.
 - **19-21.5 s:** peak (fastest cuts, soft flash on the drop, starburst around the raised coconut).
-- **21.5-24 s:** end card: logo, GOOD ENERGY. NATURALLY., Brand in a Nut., coconutstock.com, @coconutstock, events@coconutstock.com.
-- **Stickers:** 7 original die-cut stickers (white cut-out border, black Montserrat Black lettering, cartoon icon) pop in on beats: CLUB SPACE, LET'S GO!, FRESH COCONUT WATER, SIP SIP HOORAY!, GOOD VIBES, CHEERS!, HANDS UP!. No health claims are used. Edit them in `stickers` in the EDL.
+- **21.5-24 s:** end card (no logo graphic, per client): GOOD ENERGY. NATURALLY., Brand in a Nut., coconutstock.com, @coconutstock, events@coconutstock.com.
+- **Stickers:** the official Club Space logo (supplied file `assets/branding/clubspace-logo_supplied.png`, only the outer margin trimmed to its circle) as a die-cut sticker at 1.0 s, plus 6 original die-cut stickers (white cut-out border, black Montserrat Black lettering, cartoon icon) on beats: LET'S GO!, FRESH COCONUT WATER, SIP SIP HOORAY!, GOOD VIBES, CHEERS!, HANDS UP!. No health claims are used. Edit them in `stickers` in the EDL.
 
 ## Assets used
 
 **Footage and photos (all original event material).** 28 of the 35 clips and 13 of the 16 photos appear. See `TIMELINE_MANIFEST.md` for the exact ranges.
 Not used (heavy blur or very dark): IMG_6086, 6094, 6096, 6100, 6152 (the RACE TO SPACE hand shot is motion-blurred), 6171, 6173; photos IMG_6035, 6106, 6220.
 
-**Logo.** `assets/branding/logo-circle_crop-of-wordmark.png` is a straight crop of the circle from the brand-kit `logo-wordmark.png` (527 px). It is not redrawn, recoloured or resized beyond display scaling, and the mirrored N is intact. The file is transparent inside its ring and is made for light backgrounds, so the end card places it on a plain white disc. No footage is flipped anywhere in the edit.
+**Logo.** `assets/branding/logo-circle_crop-of-wordmark.png` is a straight crop of the circle from the brand-kit `logo-wordmark.png` (527 px). It is not redrawn, recoloured or resized beyond display scaling, and the mirrored N is intact. The end card no longer shows the logo graphic (client request); the engraved logo on the coconuts carries the brand. No footage is flipped anywhere in the edit.
 
 **Fonts** (all loaded from local files, no CDN):
 | Brand role | Used in this render | Status |

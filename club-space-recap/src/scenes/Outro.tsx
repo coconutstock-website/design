@@ -1,22 +1,19 @@
 import React from 'react';
-import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import { C, F } from '../brand';
 import { FullShot } from '../components/Shots';
 import { Center, Headline, MaskLine } from '../components/type';
 import { Sparkle } from '../components/doodles';
 import { EDL, fr, shotsFor } from '../timeline';
 
-// SECTION 07 (21.5-24.0 s). End card over the hero shot (coconut raised in front of
-// the Club Space crowd): the original Coconut Stock logo (untouched crop of the
-// supplied wordmark PNG; never redrawn, recoloured or mirrored), the closing line,
-// the "Brand in a Nut." slogan and the contact details.
+// SECTION 07 (21.5-24.0 s). End card over the hero shot (the engraved coconut
+// raised in front of the Club Space crowd carries the brand): closing line,
+// "Brand in a Nut." slogan and contact details. No logo graphic (per client).
 export const Outro: React.FC = () => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const [hero] = shotsFor('S7');
   const o = EDL.outro;
   const len = fr(hero.end) - fr(hero.start);
-  const logoIn = spring({ frame: f - fr(o.logoAt) - 1, fps, config: { damping: 15, stiffness: 160, mass: 0.6 } });
   const fadeOut = interpolate(f, [len - 5, len], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const shade = interpolate(f, [0, 8, fr(o.detailsAt), fr(o.detailsAt) + 8], [0.75, 1, 1, 1.12], { extrapolateRight: 'clamp' });
 
@@ -26,14 +23,7 @@ export const Outro: React.FC = () => {
         <FullShot s={hero} push={0.035} origin="45% 80%" />
         {/* top-down shade for legibility; leaves the raised coconut (lower third) clear */}
         <AbsoluteFill style={{ opacity: Math.min(1, shade), background: 'linear-gradient(180deg, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.55) 48%, rgba(0,0,0,0) 66%)' }} />
-        <Center top={150}>
-          <div style={{ position: 'relative', opacity: logoIn, transform: `scale(${0.86 + 0.14 * logoIn})` }}>
-            {/* the logo file is transparent inside its ring and is specified for light
-                backgrounds: it sits on a plain white disc, the file itself is untouched */}
-            <div style={{ position: 'absolute', left: '4%', top: '4%', width: '92%', height: '91%', borderRadius: '50%', background: '#FFFFFF', boxShadow: '0 10px 30px rgba(0,0,0,0.45)' }} />
-            <Img src={staticFile('branding/logo-circle_crop-of-wordmark.png')} style={{ position: 'relative', width: 400, height: 'auto', display: 'block' }} />
-          </div>
-          <div style={{ height: 40 }} />
+        <Center top={330}>
           <MaskLine at={fr(o.headlineAt)}>
             <Headline size={92}>GOOD ENERGY<span style={{ color: C.pink }}>.</span></Headline>
           </MaskLine>

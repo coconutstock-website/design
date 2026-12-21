@@ -1,47 +1,58 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
-import { C } from '../brand';
-import { Box, Clip, Rect } from '../components/media';
-import { Center, Headline, MaskLine, Support } from '../components/type';
-import { Sparkle } from '../components/doodles';
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
+import { C, F } from '../brand';
+import { Box, Clip, Photo, Rect } from '../components/media';
 import { EDL, panelEase } from '../timeline';
+import { MaskLine } from '../components/type';
 
-// SECTION 01 (0.0-4.0 s), modelled on the opening of reference 02:
-// from the very first frame the screen is three stacked rows of flush portrait
-// tiles, every tile an independently playing event clip, every row sliding
-// sideways at its own speed. The title holds still over the middle row, then the
-// RACE TO SPACE corridor tile grows to full screen and hands over to section 02.
+// SECTION 01 (0.0-4.0 s): the opening of reference 02, rebuilt from measurements
+// of its frames. Three rows of flush 3:4 tiles (520 px, hairline gaps) all slide
+// left at one constant speed (245 px/s), each row slightly out of phase. A large
+// title holds still over the moving grid; at 3.3 s the RACE TO SPACE corridor
+// tile grows to full screen.
 
-const LEN = 120; // 4 s
-const EXPAND_FROM = 99; // 3.3 s
+const LEN = 120;
+const EXPAND_FROM = 99;
 const EXPAND_TO = 116;
-const TITLE_IN = 18;
+const TITLE_IN = 6;
 const TITLE_OUT = 95;
+
+const TitleTile: React.FC<{ t: any }> = ({ t }) => (
+  <AbsoluteFill style={{ background: t.bg, alignItems: 'center', justifyContent: 'center' }}>
+    {t.title.map((line: string, i: number) => (
+      <div key={i} style={{ fontFamily: F.display, fontWeight: 800, fontSize: 92, lineHeight: 0.98, color: C.white, letterSpacing: '0.01em' }}>
+        {line}
+        {i === t.title.length - 1 && <span style={{ color: C.pink }}>.</span>}
+      </div>
+    ))}
+    <div style={{ width: 90, height: 7, borderRadius: 4, background: C.lime, margin: '26px 0 22px' }} />
+    <div style={{ fontFamily: F.body, fontWeight: 600, fontSize: 26, letterSpacing: '0.24em', color: C.lime }}>{t.sub}</div>
+  </AbsoluteFill>
+);
 
 export const Intro: React.FC = () => {
   const f = useCurrentFrame();
-  const { rows, tileW, rowH, gap } = EDL.intro;
+  const { fps } = useVideoConfig();
+  const { rows, tileW, rowH, gap, speed } = EDL.intro;
+  const shift = (speed * Math.min(f, LEN)) / fps;
 
+  const shade = interpolate(f, [0, TITLE_IN + 4, TITLE_OUT, TITLE_OUT + 6], [0.4, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   let expand: { r: Rect; t: any } | null = null;
 
-  const tiles = rows.flatMap((row: any, ri: number) => {
-    // constant, linear slide: like a film strip, no easing
-    const dx = row.x0 + row.travel * Math.min(f, LEN) / LEN;
-    const y = ri * rowH;
-    return row.tiles.map((t: any, ti: number) => {
-      const r: Rect = [dx + ti * tileW + gap / 2, y + gap / 2, tileW - gap, rowH - gap];
+  const tiles = rows.flatMap((row: any, ri: number) =>
+    row.tiles.map((t: any, ti: number) => {
+      const r: Rect = [row.x0 + ti * tileW - shift + gap / 2, ri * rowH + gap / 2, tileW - gap, rowH - gap];
       if (t.expand) expand = { r, t };
       if (r[0] > 1080 || r[0] + r[2] < 0) return null;
       return (
         <Box key={`${ri}-${ti}`} r={r}>
-          <Clip id={t.clip} srcIn={t.srcIn} pos={t.pos} />
+          {t.clip && <Clip id={t.clip} srcIn={t.srcIn} pos={t.pos} />}
+          {t.photo && <Photo id={t.photo} durationInFrames={LEN} push={0.06} pos={t.pos} />}
+          {t.title && <TitleTile t={t} />}
         </Box>
       );
-    });
-  });
-
-  // title shade over the middle row (fades with the title)
-  const shade = interpolate(f, [TITLE_IN - 4, TITLE_IN + 4, TITLE_OUT, TITLE_OUT + 6], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    }),
+  );
 
   let overlay: React.ReactNode = null;
   if (expand && f >= EXPAND_FROM) {
@@ -58,26 +69,26 @@ export const Intro: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.black }}>
       {tiles}
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 640, height: 640, zIndex: 10, opacity: shade,
-        background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.55) 70%, rgba(0,0,0,0) 100%)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 520, height: 880, zIndex: 10, opacity: shade,
+        background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.62) 25%, rgba(0,0,0,0.62) 75%, rgba(0,0,0,0) 100%)' }} />
       {f < TITLE_OUT + 6 && (
-        <Center top={860}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 640, height: 640, zIndex: 20, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
           <MaskLine at={TITLE_IN} out={TITLE_OUT}>
-            <Headline size={100}>RACE TO SPACE</Headline>
+            <div style={{ fontFamily: F.display, fontWeight: 800, fontSize: 172, lineHeight: 0.95, color: C.white, letterSpacing: '0.005em', textAlign: 'center' }}>RACE TO</div>
           </MaskLine>
-          <div style={{ height: 18 }} />
-          <MaskLine at={TITLE_IN + 5} out={TITLE_OUT}>
-            <Support size={36}>
-              WITH COCONUT STOCK<span style={{ color: C.pink }}>.</span>
-            </Support>
+          <MaskLine at={TITLE_IN + 3} out={TITLE_OUT}>
+            <div style={{ fontFamily: F.display, fontWeight: 800, fontSize: 172, lineHeight: 0.95, color: C.white, letterSpacing: '0.005em', textAlign: 'center' }}>
+              SPACE<span style={{ color: C.pink }}>.</span>
+            </div>
           </MaskLine>
-          <MaskLine at={TITLE_IN + 8} out={TITLE_OUT} dur={6}>
-            <div style={{ width: 120, height: 7, borderRadius: 4, background: C.lime, marginTop: 20 }} />
+          <MaskLine at={TITLE_IN + 7} out={TITLE_OUT} dur={6}>
+            <div style={{ width: 150, height: 9, borderRadius: 5, background: C.lime, margin: '26px auto 22px' }} />
           </MaskLine>
-        </Center>
+          <MaskLine at={TITLE_IN + 9} out={TITLE_OUT}>
+            <div style={{ fontFamily: F.body, fontWeight: 700, fontSize: 50, letterSpacing: '0.16em', color: C.white, textAlign: 'center' }}>WITH COCONUT STOCK</div>
+          </MaskLine>
+        </div>
       )}
-      <Sparkle at={TITLE_IN + 4} len={20} x={960} y={840} size={86} color={C.lime} />
-      <Sparkle at={TITLE_IN + 34} len={16} x={120} y={1110} size={56} color={C.pink} rot={20} />
       {overlay}
     </AbsoluteFill>
   );

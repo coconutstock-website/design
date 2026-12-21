@@ -15,7 +15,8 @@ for sec in d['sections']:
         L.insert(len(L) - 2, d['intro']['note'] + "\n")
         for ri, row in enumerate(d['intro']['rows']):
             for t in row['tiles']:
-                rows.append((0.0, 4.0 if t.get('expand') else 3.87, t['clip'], t['srcIn'], f"Row {ri+1} tile: {t['desc']}"))
+                c = t['clip'] if 'clip' in t else 'photo:' + t['photo']
+                rows.append((0.0, 4.0 if t.get('expand') else 3.87, c, t.get('srcIn'), f"Row {ri+1} tile: {t['desc']}"))
     elif sec['id'] == 'S5':
         c = d['collage']
         for ci, col in enumerate(c['columns']):
@@ -46,9 +47,10 @@ for sec in d['sections']:
     L.append("")
 L += ["## Stickers (die-cut, timed on beats)", "", "| Timeline (s) | Lettering | Icon |", "|---|---|---|"]
 for st in d['stickers']:
-    L.append(f"| {fmt(st['t'])}-{fmt(st['t'] + st['len'])} | {' / '.join(st['lines'])} | {st.get('icon', '')} |")
+    what = ' / '.join(st['lines']) if 'lines' in st else f"`assets/{st['image']}` ({st.get('desc', '')})"
+    L.append(f"| {fmt(st['t'])}-{fmt(st['t'] + st['len'])} | {what} | {st.get('icon', '')} |")
 o = d['outro']
-L += ["", "## End card (S7)", "", f"Logo (original file on a white disc), GOOD ENERGY. NATURALLY., \"{o['slogan']}\", " + ", ".join(o['details']), ""]
+L += ["", "## End card (S7)", "", f"GOOD ENERGY. NATURALLY., \"{o['slogan']}\", " + ", ".join(o['details']), ""]
 L += ["## Ambient event audio (mixed under the music)", "", "| Timeline (s) | Source | Source range (s) | Level |", "|---|---|---|---|"]
 for a in d['ambientAudio']:
     L.append(f"| {fmt(a['start'])}-{fmt(a['end'])} | `{src(a['clip'])}` | {a['srcIn']:.2f}-{a['srcIn'] + a['end'] - a['start']:.2f} | {a['volume']:.2f} |")

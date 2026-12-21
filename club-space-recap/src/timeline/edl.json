@@ -53,14 +53,14 @@
     }
   ],
   "intro": {
-    "tileW": 480,
+    "tileW": 520,
     "rowH": 640,
-    "gap": 4,
-    "note": "Three rows of flush 3:4 tiles scroll left at independent speeds from frame 0 (reference 02 opening). Row 3 tile IMG_6303 expands to full screen 3.3-3.87 s.",
+    "gap": 3,
+    "speed": 245,
+    "note": "Reference 02 opening, measured from its frames: three rows of flush 3:4 tiles (520 px, hairline gaps) all slide left at the same constant speed (245 px/s), rows slightly out of phase, with a large fixed title (Montserrat/Dream Coast slot + Quicksand) centred over the moving grid. Row 3 tile IMG_6303 expands to full screen 3.3-3.87 s.",
     "rows": [
       {
-        "x0": -120,
-        "travel": -700,
+        "x0": -612,
         "tiles": [
           {
             "clip": "IMG_6027",
@@ -75,10 +75,9 @@
             "desc": "Crowd under decorated terrace"
           },
           {
-            "clip": "IMG_6137",
-            "srcIn": 3.0,
-            "pos": "50% 70%",
-            "desc": "Coconut display rows"
+            "photo": "IMG_6220",
+            "pos": "50% 40%",
+            "desc": "Photo: 'The Ground' sign with coconuts"
           },
           {
             "clip": "IMG_6239",
@@ -91,12 +90,16 @@
             "srcIn": 3.5,
             "pos": "50% 40%",
             "desc": "Guest at the station"
+          },
+          {
+            "photo": "IMG_6035",
+            "pos": "50% 40%",
+            "desc": "Photo: guest with coconut, coconut pile"
           }
         ]
       },
       {
-        "x0": -300,
-        "travel": -450,
+        "x0": -506,
         "tiles": [
           {
             "clip": "IMG_6048",
@@ -117,6 +120,12 @@
             "desc": "UV corridor"
           },
           {
+            "clip": "IMG_6137",
+            "srcIn": 3.0,
+            "pos": "50% 70%",
+            "desc": "Coconut display rows"
+          },
+          {
             "clip": "IMG_6076",
             "srcIn": 0.5,
             "pos": "50% 55%",
@@ -131,8 +140,7 @@
         ]
       },
       {
-        "x0": -165,
-        "travel": -600,
+        "x0": -509,
         "tiles": [
           {
             "clip": "IMG_6215",
@@ -147,6 +155,12 @@
             "desc": "Coconuts lined up, red light"
           },
           {
+            "clip": "IMG_6087",
+            "srcIn": 2.5,
+            "pos": "50% 50%",
+            "desc": "Coconut handed across the station"
+          },
+          {
             "clip": "IMG_6303",
             "srcIn": 0.0,
             "pos": "50% 72%",
@@ -154,16 +168,15 @@
             "desc": "RACE TO SPACE coconuts, UV corridor (expands)"
           },
           {
-            "clip": "IMG_6087",
-            "srcIn": 2.5,
-            "pos": "50% 50%",
-            "desc": "Coconut handed across the station"
-          },
-          {
             "clip": "IMG_6099",
             "srcIn": 5.0,
             "pos": "50% 45%",
             "desc": "Guests at the station"
+          },
+          {
+            "photo": "IMG_6106",
+            "pos": "50% 40%",
+            "desc": "Photo: guest drinking"
           }
         ]
       }
@@ -526,14 +539,12 @@
     {
       "t": 1.0,
       "len": 1.9,
-      "x": 800,
-      "y": 330,
-      "lines": [
-        "CLUB",
-        "SPACE"
-      ],
-      "icon": "palm",
-      "rot": 6
+      "x": 780,
+      "y": 350,
+      "image": "branding/clubspace-logo_circle.png",
+      "size": 340,
+      "rot": 6,
+      "desc": "Official Club Space logo (supplied file, circle trimmed of margin only)"
     },
     {
       "t": 5.0,
@@ -618,7 +629,6 @@
     }
   ],
   "outro": {
-    "logoAt": 0.0,
     "headlineAt": 0.2,
     "sloganAt": 0.55,
     "detailsAt": 0.8,

@@ -128,3 +128,22 @@ export const Sticker: React.FC<StickerProps> = ({ at, len = 30, x, y, lines, ico
     </div>
   );
 };
+
+// Photo sticker: a real image (e.g. the Club Space neon sign cut from an event
+// photo) given the same die-cut white border, shadow and pop as the text stickers.
+export const ImageSticker: React.FC<{ at: number; len?: number; x: number; y: number; src: string; size?: number; rot?: number }> = ({ at, len = 30, x, y, src, size = 300, rot = -5 }) => {
+  const f = useCurrentFrame() - at;
+  if (f < 0 || f > len) return null;
+  const pop = interpolate(f, [0, 4, 7, 10], [0.2, 1.14, 0.96, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.quad) });
+  const out = interpolate(f, [len - 4, len], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const outScale = interpolate(f, [len - 4, len], [1, 0.6], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const wobble = Math.sin(f / 5) * 1.2;
+  const B = Math.round(size * 0.04);
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, zIndex: 70, opacity: out,
+      transform: `translate(-50%, -50%) rotate(${rot + wobble}deg) scale(${pop * outScale})`,
+      filter: `drop-shadow(${B}px 0 0 #fff) drop-shadow(-${B}px 0 0 #fff) drop-shadow(0 ${B}px 0 #fff) drop-shadow(0 -${B}px 0 #fff) drop-shadow(0 8px 12px rgba(0,0,0,0.5))` }}>
+      <img src={src} style={{ width: size, height: size, display: 'block' }} />
+    </div>
+  );
+};
