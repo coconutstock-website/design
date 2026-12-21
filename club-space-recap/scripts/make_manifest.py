@@ -12,9 +12,10 @@ for sec in d['sections']:
           "| Timeline (s) | Source | Source range (s) | Content |", "|---|---|---|---|"]
     rows = []
     if sec['id'] == 'S1':
-        for p in d['intro']:
-            end = 4.0 if p['id'] == 'P3' else p['end']
-            rows.append((p['start'], end, p['clip'], p['srcIn'], f"Panel {p['id']}: {p['desc']}"))
+        L.insert(len(L) - 2, d['intro']['note'] + "\n")
+        for ri, row in enumerate(d['intro']['rows']):
+            for t in row['tiles']:
+                rows.append((0.0, 4.0 if t.get('expand') else 3.87, t['clip'], t['srcIn'], f"Row {ri+1} tile: {t['desc']}"))
     elif sec['id'] == 'S5':
         c = d['collage']
         for ci, col in enumerate(c['columns']):
@@ -43,6 +44,11 @@ for sec in d['sections']:
         else:
             L.append(f"| {fmt(a)}-{fmt(b)} | `{src(c)}` | {i:.2f}-{i + (b - a):.2f} | {desc} |")
     L.append("")
+L += ["## Stickers (die-cut, timed on beats)", "", "| Timeline (s) | Lettering | Icon |", "|---|---|---|"]
+for st in d['stickers']:
+    L.append(f"| {fmt(st['t'])}-{fmt(st['t'] + st['len'])} | {' / '.join(st['lines'])} | {st.get('icon', '')} |")
+o = d['outro']
+L += ["", "## End card (S7)", "", f"Logo (original file on a white disc), GOOD ENERGY. NATURALLY., \"{o['slogan']}\", " + ", ".join(o['details']), ""]
 L += ["## Ambient event audio (mixed under the music)", "", "| Timeline (s) | Source | Source range (s) | Level |", "|---|---|---|---|"]
 for a in d['ambientAudio']:
     L.append(f"| {fmt(a['start'])}-{fmt(a['end'])} | `{src(a['clip'])}` | {a['srcIn']:.2f}-{a['srcIn'] + a['end'] - a['start']:.2f} | {a['volume']:.2f} |")

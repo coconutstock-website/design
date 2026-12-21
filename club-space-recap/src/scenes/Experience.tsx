@@ -3,7 +3,7 @@ import { AbsoluteFill } from 'remotion';
 import { C } from '../brand';
 import { CutList } from '../components/Shots';
 import { Center, Headline, MaskLine, Support } from '../components/type';
-import { Droplet, MotionLines, Sparkle, Star } from '../components/doodles';
+import { Arrow, Droplet, MotionLines, Sparkle, Star } from '../components/doodles';
 import { fr, shotsFor } from '../timeline';
 
 // SECTION 03 (7.0-11.0 s). Coconut close-up -> engraved pair (match cut on shape)
@@ -36,7 +36,8 @@ export const Experience: React.FC = () => {
       {/* 9.5 handover */}
       <MotionLines at={78} len={16} x={850} y={760} size={220} color={C.pink} rot={-14} />
       {/* 10.2 product close-up */}
-      <Droplet at={99} len={21} x={190} y={560} size={110} color={C.lime} />
+      <Arrow at={100} len={20} x={300} y={760} size={190} color={C.lime} rot={-4} />
+      <Droplet at={58} len={16} x={130} y={560} size={80} color={C.lime} />
       <Sparkle at={103} len={17} x={900} y={420} size={86} color={C.pink} />
     </AbsoluteFill>
   );

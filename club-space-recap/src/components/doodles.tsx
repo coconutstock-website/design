@@ -145,3 +145,15 @@ export const BlockWipe: React.FC<{ at: number; dur?: number }> = ({ at, dur = 5 
   const bottom = interpolate(p, [0, 0.5, 1], [0, 0, 100]);
   return <div style={{ position: 'absolute', left: 0, right: 0, top: `${top}%`, bottom: `${bottom}%`, background: C.lime, zIndex: 60 }} />;
 };
+
+// Hand-drawn curved arrow (shaft draws first, then the head).
+export const Arrow: React.FC<Life & { x: number; y: number; size?: number; color?: string; rot?: number; flip?: boolean }> = ({ x, y, size = 200, color = C.lime, rot = 0, ...life }) => {
+  const { draw, out, visible } = useLife(life, 8);
+  if (!visible) return null;
+  return (
+    <Svg x={x} y={y} size={size} rot={rot} opacity={out}>
+      <path d="M10 20 C30 60 55 78 86 82" {...stroke(color, 6, Math.min(1, draw * 1.25))} />
+      <path d="M68 66 L88 82 L66 94" {...stroke(color, 6, Math.max(0, draw * 2.5 - 1.5))} />
+    </Svg>
+  );
+};

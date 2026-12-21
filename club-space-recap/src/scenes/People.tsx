@@ -73,7 +73,7 @@ export const People: React.FC = () => {
       <Center top={1530} z={45}>
         <MaskLine at={rel(12.0) + 6} out={rel(13.0) + 20}>
           <Script size={84}>
-            Good vibes<span style={{ color: C.pink }}>.</span> Fresh sips<span style={{ color: C.lime }}>.</span>
+            Fresh sips<span style={{ color: C.pink }}>.</span> Big smiles<span style={{ color: C.lime }}>.</span>
           </Script>
         </MaskLine>
       </Center>

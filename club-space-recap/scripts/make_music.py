@@ -2,7 +2,7 @@
 
 Synthesised from scratch (no samples, no third-party audio), so it is free to use
 as a placeholder. 120 BPM so every section boundary in the brief
-(4.0 / 7.0 / 11.0 / 15.0 / 19.0 / 21.5 / 23.0 s) falls exactly on a beat.
+(4.0 / 7.0 / 11.0 / 15.0 / 19.0 / 21.5 / 23.5 / 24.0 s) falls exactly on a beat.
 
 Arrangement
   0.0 - 4.0   intro groove, bass filter opening, kick from the first frame
@@ -10,7 +10,8 @@ Arrangement
   15.0 - 19.0 collage: groove + pad, 17.0 build (snare roll, noise riser),
               kick drops out 18.5 - 19.0
   19.0 - 21.5 drop: impact, highest energy, extra stabs
-  21.5        final accent: sub boom + crash, stab with tail to 23.0
+  21.5        logo hit: sub boom + crash, groove carries the end card
+  23.5        final accent: stab with tail, fade to 24.0
 
 Usage: python3 scripts/make_music.py assets/music/cs_original_temp_120bpm.wav
 """
@@ -22,7 +23,7 @@ from scipy.io import wavfile
 SR = 48000
 BPM = 120
 BEAT = 60 / BPM
-LEN = 23.6
+LEN = 24.0
 N = int(SR * LEN)
 rng = np.random.default_rng(7)
 
@@ -145,7 +146,7 @@ F = [174.61, 220.0, 261.63]             # F major
 G = [196.0, 246.94, 293.66]             # G major
 Em = [164.81, 196.0, 246.94]
 
-beats = int(23.0 / BEAT)
+beats = int(24.0 / BEAT)
 prog = [Am, Am, F, G]                   # one chord per bar (4 beats)
 bass_roots = [A1, A1, 43.65, G1]        # A, A, F, G
 
@@ -154,7 +155,7 @@ for b in range(beats):
     bar = b // 4
     pos = b % 4
     in_break = 18.5 <= tb < 19.0
-    after_end = tb >= 21.5
+    after_end = tb >= 23.5
 
     # kick: 4/4 everywhere except the pre-drop gap and after the final accent
     if not in_break and not after_end:
@@ -166,14 +167,14 @@ for b in range(beats):
     if tb >= 1.0 and not after_end:
         addst(tb + BEAT / 2, hat(True), 0.20, pan=0.25)
     # 16th closed hats from 4.0 s
-    if 4.0 <= tb < 21.5:
+    if 4.0 <= tb < 23.5:
         for k in range(4):
             if k == 2:
                 continue
             g = 0.10 if k % 2 else 0.06
             addst(tb + k * BEAT / 4, hat(False), g, pan=-0.3)
     # syncopated rim
-    if 7.0 <= tb < 21.5 and pos in (0, 2):
+    if 7.0 <= tb < 23.5 and pos in (0, 2):
         addst(tb + 0.75 * BEAT, rim(), 0.16, pan=0.4)
 
     # off-beat bass, filter opens during the intro
@@ -185,7 +186,7 @@ for b in range(beats):
             addst(tb + 0.75 * BEAT, bass_note(root * 2, BEAT * 0.2, cutoff), 0.35)
 
     # stabs on the "and" of beat 2 and 4 from section 2
-    if 4.0 <= tb < 21.5 and pos in (1, 3):
+    if 4.0 <= tb < 23.5 and pos in (1, 3):
         ch = prog[bar % 4]
         cut = 1800 if tb < 19.0 else 3200
         addst(tb + BEAT / 2, chord_stab(ch, 0.28, cut), 0.22, pan=-0.2 if pos == 1 else 0.2)
@@ -222,20 +223,21 @@ swell = hp(rng.standard_normal(len(st)), 2000) * (st / 0.5) ** 3
 addst(21.0, swell, 0.3)
 addst(21.5, kick(big=True), 1.05)
 addst(21.5, crash(2.2), 0.4)
-fin = reverb(chord_stab(Am + [440.0], 0.6, 3000), decay=1.6, mix=0.5)
-addst(21.5, fin, 0.45)
 sub_t = t_(1.5)
 addst(21.5, np.sin(2 * np.pi * 41 * sub_t) * np.exp(-sub_t * 2.5), 0.5)
-# quiet ticking hats to the end
-for k in range(6):
-    addst(21.75 + k * 0.25, hat(False), 0.05, pan=0.3)
+# final accent at 23.5: big kick, ringing stab, sub
+addst(23.5, kick(big=True), 1.0)
+addst(23.5, crash(0.5), 0.25)
+fin = reverb(chord_stab(Am + [440.0], 0.6, 3000), decay=1.0, mix=0.5)
+addst(23.5, fin, 0.5)
+addst(23.5, np.sin(2 * np.pi * 41 * t_(0.5)) * np.exp(-t_(0.5) * 4), 0.45)
 
 # ---------------------------------------------------------------- master
 mix = np.stack([L, R], 1)
 mix = hp(mix.T, 28).T
 mix = np.tanh(mix * 1.3) / np.tanh(1.3)
 fade = np.ones(N)
-fe = int(23.0 * SR)
+fe = int(23.75 * SR)
 fade[fe:] = np.linspace(1, 0, N - fe)
 mix *= fade[:, None]
 mix /= np.max(np.abs(mix)) / 0.89  # about -1 dBFS peak

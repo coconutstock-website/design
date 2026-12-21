@@ -2,7 +2,7 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "durationSec": 23.0,
+  "durationSec": 24.0,
   "music": {
     "file": "music/cs_original_temp_120bpm.wav",
     "bpm": 120,
@@ -11,7 +11,7 @@
   "sections": [
     {
       "id": "S1",
-      "name": "Animated event introduction",
+      "name": "Animated event introduction (scrolling row grid, reference 02)",
       "start": 0.0,
       "end": 4.0
     },
@@ -49,65 +49,126 @@
       "id": "S7",
       "name": "Final brand outro",
       "start": 21.5,
-      "end": 23.0
+      "end": 24.0
     }
   ],
-  "intro": [
-    {
-      "id": "P1",
-      "clip": "IMG_6027",
-      "srcIn": 3.6,
-      "start": 0.0,
-      "end": 3.9,
-      "pos": "50% 45%",
-      "desc": "Engraved coconut close-up, opens full screen"
-    },
-    {
-      "id": "P2",
-      "clip": "IMG_6237",
-      "srcIn": 0.0,
-      "start": 0.4,
-      "end": 3.9,
-      "pos": "50% 62%",
-      "desc": "Crowd + decorated terrace, enters from top"
-    },
-    {
-      "id": "P3",
-      "clip": "IMG_6303",
-      "srcIn": 0.0,
-      "start": 0.9,
-      "end": 4.0,
-      "pos": "50% 72%",
-      "desc": "RACE TO SPACE coconuts in UV corridor, enters from side, expands to full screen"
-    },
-    {
-      "id": "P4",
-      "clip": "IMG_6048",
-      "srcIn": 14.6,
-      "start": 1.5,
-      "end": 3.9,
-      "pos": "50% 30%",
-      "desc": "Activation station, guest with coconut, enters from bottom"
-    },
-    {
-      "id": "P5",
-      "clip": "IMG_6239",
-      "srcIn": 2.2,
-      "start": 1.9,
-      "end": 3.9,
-      "pos": "50% 35%",
-      "desc": "Coconut raised on terrace, enters from right"
-    },
-    {
-      "id": "P6",
-      "clip": "IMG_6215",
-      "srcIn": 0.4,
-      "start": 2.8,
-      "end": 3.9,
-      "pos": "50% 50%",
-      "desc": "Inset: two guests holding coconuts"
-    }
-  ],
+  "intro": {
+    "tileW": 480,
+    "rowH": 640,
+    "gap": 4,
+    "note": "Three rows of flush 3:4 tiles scroll left at independent speeds from frame 0 (reference 02 opening). Row 3 tile IMG_6303 expands to full screen 3.3-3.87 s.",
+    "rows": [
+      {
+        "x0": -120,
+        "travel": -700,
+        "tiles": [
+          {
+            "clip": "IMG_6027",
+            "srcIn": 3.4,
+            "pos": "50% 45%",
+            "desc": "Engraved coconut close-up"
+          },
+          {
+            "clip": "IMG_6237",
+            "srcIn": 0.0,
+            "pos": "50% 60%",
+            "desc": "Crowd under decorated terrace"
+          },
+          {
+            "clip": "IMG_6137",
+            "srcIn": 3.0,
+            "pos": "50% 70%",
+            "desc": "Coconut display rows"
+          },
+          {
+            "clip": "IMG_6239",
+            "srcIn": 2.2,
+            "pos": "50% 30%",
+            "desc": "Coconut raised on the terrace"
+          },
+          {
+            "clip": "IMG_6055",
+            "srcIn": 3.5,
+            "pos": "50% 40%",
+            "desc": "Guest at the station"
+          }
+        ]
+      },
+      {
+        "x0": -300,
+        "travel": -450,
+        "tiles": [
+          {
+            "clip": "IMG_6048",
+            "srcIn": 14.6,
+            "pos": "50% 30%",
+            "desc": "Activation station, guest with coconut"
+          },
+          {
+            "clip": "IMG_6115",
+            "srcIn": 0.5,
+            "pos": "50% 40%",
+            "desc": "Guests taking coconuts"
+          },
+          {
+            "clip": "IMG_6305",
+            "srcIn": 5.0,
+            "pos": "50% 40%",
+            "desc": "UV corridor"
+          },
+          {
+            "clip": "IMG_6076",
+            "srcIn": 0.5,
+            "pos": "50% 55%",
+            "desc": "Station crowd"
+          },
+          {
+            "clip": "IMG_6093",
+            "srcIn": 8.0,
+            "pos": "50% 35%",
+            "desc": "Guests with coconuts"
+          }
+        ]
+      },
+      {
+        "x0": -165,
+        "travel": -600,
+        "tiles": [
+          {
+            "clip": "IMG_6215",
+            "srcIn": 0.4,
+            "pos": "50% 50%",
+            "desc": "Two guests holding coconuts"
+          },
+          {
+            "clip": "IMG_6140",
+            "srcIn": 1.5,
+            "pos": "50% 60%",
+            "desc": "Coconuts lined up, red light"
+          },
+          {
+            "clip": "IMG_6303",
+            "srcIn": 0.0,
+            "pos": "50% 72%",
+            "expand": true,
+            "desc": "RACE TO SPACE coconuts, UV corridor (expands)"
+          },
+          {
+            "clip": "IMG_6087",
+            "srcIn": 2.5,
+            "pos": "50% 50%",
+            "desc": "Coconut handed across the station"
+          },
+          {
+            "clip": "IMG_6099",
+            "srcIn": 5.0,
+            "pos": "50% 45%",
+            "desc": "Guests at the station"
+          }
+        ]
+      }
+    ]
+  },
   "shots": [
     {
       "section": "S2",
@@ -318,7 +379,7 @@
       "clip": "IMG_6238",
       "srcIn": 2.2,
       "start": 21.5,
-      "end": 23.0,
+      "end": 24.0,
       "desc": "Hero: coconut raised in front of the Club Space crowd + logo"
     }
   ],
@@ -457,8 +518,114 @@
       "clip": "IMG_6238",
       "srcIn": 2.2,
       "start": 21.5,
-      "end": 23.0,
+      "end": 24.0,
       "volume": 0.14
     }
-  ]
+  ],
+  "stickers": [
+    {
+      "t": 1.0,
+      "len": 1.9,
+      "x": 800,
+      "y": 330,
+      "lines": [
+        "CLUB",
+        "SPACE"
+      ],
+      "icon": "palm",
+      "rot": 6
+    },
+    {
+      "t": 5.0,
+      "len": 1.0,
+      "x": 560,
+      "y": 1480,
+      "lines": [
+        "LET'S GO!"
+      ],
+      "icon": "bolt",
+      "iconSide": "right",
+      "rot": -6,
+      "accent": "#FF3193"
+    },
+    {
+      "t": 7.0,
+      "len": 1.1,
+      "x": 780,
+      "y": 400,
+      "lines": [
+        "FRESH",
+        "COCONUT",
+        "WATER"
+      ],
+      "icon": "coconut",
+      "iconSide": "bottom",
+      "size": 65,
+      "rot": 5
+    },
+    {
+      "t": 10.3,
+      "len": 0.7,
+      "x": 300,
+      "y": 420,
+      "lines": [
+        "SIP SIP",
+        "HOORAY!"
+      ],
+      "icon": "drops",
+      "iconSide": "bottom",
+      "size": 68,
+      "rot": -6,
+      "accent": "#FF3193"
+    },
+    {
+      "t": 11.1,
+      "len": 0.9,
+      "x": 760,
+      "y": 330,
+      "lines": [
+        "GOOD",
+        "VIBES"
+      ],
+      "icon": "sparkle",
+      "rot": 5
+    },
+    {
+      "t": 13.9,
+      "len": 0.6,
+      "x": 330,
+      "y": 330,
+      "lines": [
+        "CHEERS!"
+      ],
+      "icon": "cheers",
+      "iconSide": "top",
+      "rot": -5,
+      "accent": "#FF3193"
+    },
+    {
+      "t": 20.0,
+      "len": 0.9,
+      "x": 780,
+      "y": 360,
+      "lines": [
+        "HANDS",
+        "UP!"
+      ],
+      "icon": "bolt",
+      "rot": 6,
+      "accent": "#DDF985"
+    }
+  ],
+  "outro": {
+    "logoAt": 0.0,
+    "headlineAt": 0.2,
+    "sloganAt": 0.55,
+    "detailsAt": 0.8,
+    "slogan": "Brand in a Nut.",
+    "details": [
+      "coconutstock.com  \u00b7  @coconutstock",
+      "events@coconutstock.com"
+    ]
+  }
 }

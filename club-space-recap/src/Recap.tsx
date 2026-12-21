@@ -10,6 +10,7 @@ import { People } from './scenes/People';
 import { Collage } from './scenes/Collage';
 import { Peak } from './scenes/Peak';
 import { Outro } from './scenes/Outro';
+import { Sticker } from './components/stickers';
 
 loadBrandFonts();
 
@@ -25,6 +26,13 @@ export const Recap: React.FC = () => (
         </Sequence>
       );
     })}
+
+    {/* die-cut stickers, timed on beats across the whole edit (absolute times in the EDL) */}
+    {EDL.stickers.map((st: any, i: number) => (
+      <Sequence key={`st${i}`} from={fr(st.t)} durationInFrames={fr(st.len) + 1} layout="none">
+        <Sticker at={0} len={fr(st.len)} x={st.x} y={st.y} lines={st.lines} icon={st.icon} iconSide={st.iconSide} size={st.size} rot={st.rot} accent={st.accent} />
+      </Sequence>
+    ))}
 
     {/* soundtrack */}
     <Html5Audio src={staticFile(EDL.music.file)} volume={0.92} />

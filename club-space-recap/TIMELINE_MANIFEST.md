@@ -1,17 +1,28 @@
 # Timeline manifest: Coconut Stock, Club Space recap
 
-Generated from `src/timeline/edl.json`. 1080x1920, 30 fps, 23.0 s (690 frames). Music: `assets/music/cs_original_temp_120bpm.wav` (120 BPM, beat = 0.5 s).
+Generated from `src/timeline/edl.json`. 1080x1920, 30 fps, 24.0 s (720 frames). Music: `assets/music/cs_original_temp_120bpm.wav` (120 BPM, beat = 0.5 s).
 
-## S1 Animated event introduction (00.00-04.00 s)
+## S1 Animated event introduction (scrolling row grid, reference 02) (00.00-04.00 s)
+
+Three rows of flush 3:4 tiles scroll left at independent speeds from frame 0 (reference 02 opening). Row 3 tile IMG_6303 expands to full screen 3.3-3.87 s.
 
 | Timeline (s) | Source | Source range (s) | Content |
 |---|---|---|---|
-| 00.00-03.90 | `assets/raw-footage/IMG_6027.mp4` | 3.60-7.50 | Panel P1: Engraved coconut close-up, opens full screen |
-| 00.40-03.90 | `assets/raw-footage/IMG_6237.mp4` | 0.00-3.50 | Panel P2: Crowd + decorated terrace, enters from top |
-| 00.90-04.00 | `assets/raw-footage/IMG_6303.mp4` | 0.00-3.10 | Panel P3: RACE TO SPACE coconuts in UV corridor, enters from side, expands to full screen |
-| 01.50-03.90 | `assets/raw-footage/IMG_6048.mp4` | 14.60-17.00 | Panel P4: Activation station, guest with coconut, enters from bottom |
-| 01.90-03.90 | `assets/raw-footage/IMG_6239.mp4` | 2.20-4.20 | Panel P5: Coconut raised on terrace, enters from right |
-| 02.80-03.90 | `assets/raw-footage/IMG_6215.mp4` | 0.40-1.50 | Panel P6: Inset: two guests holding coconuts |
+| 00.00-03.87 | `assets/raw-footage/IMG_6027.mp4` | 3.40-7.27 | Row 1 tile: Engraved coconut close-up |
+| 00.00-03.87 | `assets/raw-footage/IMG_6237.mp4` | 0.00-3.87 | Row 1 tile: Crowd under decorated terrace |
+| 00.00-03.87 | `assets/raw-footage/IMG_6137.mp4` | 3.00-6.87 | Row 1 tile: Coconut display rows |
+| 00.00-03.87 | `assets/raw-footage/IMG_6239.mp4` | 2.20-6.07 | Row 1 tile: Coconut raised on the terrace |
+| 00.00-03.87 | `assets/raw-footage/IMG_6055.mp4` | 3.50-7.37 | Row 1 tile: Guest at the station |
+| 00.00-03.87 | `assets/raw-footage/IMG_6048.mp4` | 14.60-18.47 | Row 2 tile: Activation station, guest with coconut |
+| 00.00-03.87 | `assets/raw-footage/IMG_6115.mp4` | 0.50-4.37 | Row 2 tile: Guests taking coconuts |
+| 00.00-03.87 | `assets/raw-footage/IMG_6305.mp4` | 5.00-8.87 | Row 2 tile: UV corridor |
+| 00.00-03.87 | `assets/raw-footage/IMG_6076.mp4` | 0.50-4.37 | Row 2 tile: Station crowd |
+| 00.00-03.87 | `assets/raw-footage/IMG_6093.mp4` | 8.00-11.87 | Row 2 tile: Guests with coconuts |
+| 00.00-03.87 | `assets/raw-footage/IMG_6215.mp4` | 0.40-4.27 | Row 3 tile: Two guests holding coconuts |
+| 00.00-03.87 | `assets/raw-footage/IMG_6140.mp4` | 1.50-5.37 | Row 3 tile: Coconuts lined up, red light |
+| 00.00-04.00 | `assets/raw-footage/IMG_6303.mp4` | 0.00-4.00 | Row 3 tile: RACE TO SPACE coconuts, UV corridor (expands) |
+| 00.00-03.87 | `assets/raw-footage/IMG_6087.mp4` | 2.50-6.37 | Row 3 tile: Coconut handed across the station |
+| 00.00-03.87 | `assets/raw-footage/IMG_6099.mp4` | 5.00-8.87 | Row 3 tile: Guests at the station |
 
 ## S2 The Club Space atmosphere (04.00-07.00 s)
 
@@ -80,11 +91,27 @@ Generated from `src/timeline/edl.json`. 1080x1920, 30 fps, 23.0 s (690 frames). 
 | 20.80-21.20 | `assets/raw-footage/IMG_6237.mp4` | 1.20-1.60 | Crowd, decorations, CO2 haze |
 | 21.20-21.50 | `assets/raw-footage/IMG_6239.mp4` | 6.60-6.90 | Coconut and hand raised high |
 
-## S7 Final brand outro (21.50-23.00 s)
+## S7 Final brand outro (21.50-24.00 s)
 
 | Timeline (s) | Source | Source range (s) | Content |
 |---|---|---|---|
-| 21.50-23.00 | `assets/raw-footage/IMG_6238.mp4` | 2.20-3.70 | Hero: coconut raised in front of the Club Space crowd + logo |
+| 21.50-24.00 | `assets/raw-footage/IMG_6238.mp4` | 2.20-4.70 | Hero: coconut raised in front of the Club Space crowd + logo |
+
+## Stickers (die-cut, timed on beats)
+
+| Timeline (s) | Lettering | Icon |
+|---|---|---|
+| 01.00-02.90 | CLUB / SPACE | palm |
+| 05.00-06.00 | LET'S GO! | bolt |
+| 07.00-08.10 | FRESH / COCONUT / WATER | coconut |
+| 10.30-11.00 | SIP SIP / HOORAY! | drops |
+| 11.10-12.00 | GOOD / VIBES | sparkle |
+| 13.90-14.50 | CHEERS! | cheers |
+| 20.00-20.90 | HANDS / UP! | bolt |
+
+## End card (S7)
+
+Logo (original file on a white disc), GOOD ENERGY. NATURALLY., "Brand in a Nut.", coconutstock.com  ·  @coconutstock, events@coconutstock.com
 
 ## Ambient event audio (mixed under the music)
 
@@ -94,4 +121,4 @@ Generated from `src/timeline/edl.json`. 1080x1920, 30 fps, 23.0 s (690 frames). 
 | 04.00-07.00 | `assets/raw-footage/IMG_6095.mp4` | 4.00-7.00 | 0.10 |
 | 11.00-12.00 | `assets/raw-footage/IMG_6084.mp4` | 0.00-1.00 | 0.14 |
 | 18.95-21.50 | `assets/raw-footage/IMG_6236.mp4` | 4.00-6.55 | 0.30 |
-| 21.50-23.00 | `assets/raw-footage/IMG_6238.mp4` | 2.20-3.70 | 0.14 |
+| 21.50-24.00 | `assets/raw-footage/IMG_6238.mp4` | 2.20-4.70 | 0.14 |

@@ -11,7 +11,7 @@ export const Atmosphere: React.FC = () => {
   const offset = fr(4.0);
   return (
     <AbsoluteFill style={{ background: C.black }}>
-      <CutList shots={shotsFor('S2')} offset={offset} />
+      <CutList shots={shotsFor('S2')} offset={offset} punch />
       <Center top={300}>
         <MaskLine at={15} out={66}>
           <Headline size={112}>MIAMI ENERGY</Headline>
