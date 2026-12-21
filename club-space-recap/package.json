@@ -1,0 +1,25 @@
+{
+  "name": "coconut-stock-club-space-recap",
+  "version": "1.0.0",
+  "description": "Coconut Stock x Club Space event recap reel (Remotion)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts CoconutStockClubSpaceRecap renders/Coconut_Stock_Club_Space_Recap.mp4 --crf=16 --audio-codec=aac --audio-bitrate=320k --x264-preset=slow --color-space=bt709",
+    "preview": "ffmpeg -y -i renders/Coconut_Stock_Club_Space_Recap.mp4 -vf scale=540:960:flags=lanczos -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart renders/Coconut_Stock_Club_Space_Recap_PREVIEW_540p.mp4",
+    "music": "python3 scripts/make_music.py assets/music/cs_original_temp_120bpm.wav",
+    "manifest": "python3 scripts/make_manifest.py",
+    "typecheck": "tsc -p ."
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

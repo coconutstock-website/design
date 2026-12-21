@@ -1,0 +1,8 @@
+node_modules/
+out/
+# client footage stays out of git; restore with scripts/fetch_footage.sh
+assets/raw-footage/
+assets/photos/
+assets/references/
+# rendered videos show event guests; delivered directly, not stored in git
+renders/*.mp4

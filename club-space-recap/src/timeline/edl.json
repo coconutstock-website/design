@@ -1,0 +1,464 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 23.0,
+  "music": {
+    "file": "music/cs_original_temp_120bpm.wav",
+    "bpm": 120,
+    "note": "Original track synthesised for this edit (scripts/make_music.py). Temporary until an approved/licensed track is supplied."
+  },
+  "sections": [
+    {
+      "id": "S1",
+      "name": "Animated event introduction",
+      "start": 0.0,
+      "end": 4.0
+    },
+    {
+      "id": "S2",
+      "name": "The Club Space atmosphere",
+      "start": 4.0,
+      "end": 7.0
+    },
+    {
+      "id": "S3",
+      "name": "The Coconut Stock experience",
+      "start": 7.0,
+      "end": 11.0
+    },
+    {
+      "id": "S4",
+      "name": "The people and experience",
+      "start": 11.0,
+      "end": 15.0
+    },
+    {
+      "id": "S5",
+      "name": "Moving editorial collage",
+      "start": 15.0,
+      "end": 19.0
+    },
+    {
+      "id": "S6",
+      "name": "Peak event energy",
+      "start": 19.0,
+      "end": 21.5
+    },
+    {
+      "id": "S7",
+      "name": "Final brand outro",
+      "start": 21.5,
+      "end": 23.0
+    }
+  ],
+  "intro": [
+    {
+      "id": "P1",
+      "clip": "IMG_6027",
+      "srcIn": 3.6,
+      "start": 0.0,
+      "end": 3.9,
+      "pos": "50% 45%",
+      "desc": "Engraved coconut close-up, opens full screen"
+    },
+    {
+      "id": "P2",
+      "clip": "IMG_6237",
+      "srcIn": 0.0,
+      "start": 0.4,
+      "end": 3.9,
+      "pos": "50% 62%",
+      "desc": "Crowd + decorated terrace, enters from top"
+    },
+    {
+      "id": "P3",
+      "clip": "IMG_6303",
+      "srcIn": 0.0,
+      "start": 0.9,
+      "end": 4.0,
+      "pos": "50% 72%",
+      "desc": "RACE TO SPACE coconuts in UV corridor, enters from side, expands to full screen"
+    },
+    {
+      "id": "P4",
+      "clip": "IMG_6048",
+      "srcIn": 14.6,
+      "start": 1.5,
+      "end": 3.9,
+      "pos": "50% 30%",
+      "desc": "Activation station, guest with coconut, enters from bottom"
+    },
+    {
+      "id": "P5",
+      "clip": "IMG_6239",
+      "srcIn": 2.2,
+      "start": 1.9,
+      "end": 3.9,
+      "pos": "50% 35%",
+      "desc": "Coconut raised on terrace, enters from right"
+    },
+    {
+      "id": "P6",
+      "clip": "IMG_6215",
+      "srcIn": 0.4,
+      "start": 2.8,
+      "end": 3.9,
+      "pos": "50% 50%",
+      "desc": "Inset: two guests holding coconuts"
+    }
+  ],
+  "shots": [
+    {
+      "section": "S2",
+      "clip": "IMG_6303",
+      "srcIn": 3.1,
+      "start": 4.0,
+      "end": 4.5,
+      "desc": "Continuation of expanded intro panel"
+    },
+    {
+      "section": "S2",
+      "clip": "IMG_6305",
+      "srcIn": 0.4,
+      "start": 4.5,
+      "end": 5.0,
+      "desc": "Colourful UV venue corridor"
+    },
+    {
+      "section": "S2",
+      "clip": "IMG_6109",
+      "srcIn": 2.6,
+      "start": 5.0,
+      "end": 5.5,
+      "desc": "Club Space neon sign, red room"
+    },
+    {
+      "section": "S2",
+      "clip": "IMG_6095",
+      "srcIn": 6.6,
+      "start": 5.5,
+      "end": 6.1,
+      "desc": "Red-lit crowd"
+    },
+    {
+      "section": "S2",
+      "clip": "IMG_6237",
+      "srcIn": 3.0,
+      "start": 6.1,
+      "end": 6.5,
+      "desc": "Terrace crowd under hanging plants"
+    },
+    {
+      "section": "S2",
+      "clip": "IMG_6221",
+      "srcIn": 0.3,
+      "start": 6.5,
+      "end": 7.0,
+      "desc": "'Portal to Club Space' neon sign"
+    },
+    {
+      "section": "S3",
+      "clip": "IMG_6140",
+      "srcIn": 0.0,
+      "start": 7.0,
+      "end": 7.8,
+      "desc": "Engraved coconut close-up (logo + RACE TO SPACE)"
+    },
+    {
+      "section": "S3",
+      "photo": "IMG_6121",
+      "start": 7.8,
+      "end": 8.5,
+      "desc": "Photo: two engraved coconuts (match cut on shape)"
+    },
+    {
+      "section": "S3",
+      "clip": "IMG_6031",
+      "srcIn": 0.6,
+      "start": 8.5,
+      "end": 9.5,
+      "zoomOut": true,
+      "desc": "Activation station, push-out reveal from coconut pile"
+    },
+    {
+      "section": "S3",
+      "clip": "IMG_6174",
+      "srcIn": 4.6,
+      "start": 9.5,
+      "end": 10.2,
+      "desc": "Guest receiving a coconut"
+    },
+    {
+      "section": "S3",
+      "clip": "IMG_6221",
+      "srcIn": 3.6,
+      "start": 10.2,
+      "end": 11.0,
+      "desc": "Product close-up, logo-engraved coconut in UV stairwell"
+    },
+    {
+      "section": "S4",
+      "clip": "IMG_6084",
+      "srcIn": 0.0,
+      "start": 11.0,
+      "end": 12.0,
+      "desc": "Coconut handover, smiling guest"
+    },
+    {
+      "section": "S4",
+      "split": "rows",
+      "clips": [
+        {
+          "clip": "IMG_6215",
+          "srcIn": 0.5,
+          "pos": "50% 52%"
+        },
+        {
+          "clip": "IMG_6093",
+          "srcIn": 3.0,
+          "pos": "50% 40%"
+        }
+      ],
+      "start": 12.0,
+      "end": 13.0,
+      "transitionIn": "pink brush stroke reveal",
+      "desc": "Two-panel: friends posing / guests filming"
+    },
+    {
+      "section": "S4",
+      "clip": "IMG_6099",
+      "srcIn": 1.1,
+      "start": 13.0,
+      "end": 13.9,
+      "desc": "Guest holding her coconut"
+    },
+    {
+      "section": "S4",
+      "clip": "IMG_6136",
+      "srcIn": 2.7,
+      "start": 13.9,
+      "end": 14.5,
+      "transitionIn": "lime block wipe (5 frames)",
+      "desc": "Guest smiling with coconut"
+    },
+    {
+      "section": "S4",
+      "split": "cols",
+      "clips": [
+        {
+          "clip": "IMG_6172",
+          "srcIn": 1.2,
+          "pos": "40% 50%"
+        },
+        {
+          "clip": "IMG_6179",
+          "srcIn": 2.0,
+          "pos": "40% 55%"
+        }
+      ],
+      "start": 14.5,
+      "end": 15.0,
+      "desc": "Two-panel: guest with coconuts / coconut close to camera"
+    },
+    {
+      "section": "S6",
+      "clip": "IMG_6236",
+      "srcIn": 4.0,
+      "start": 19.0,
+      "end": 19.5,
+      "desc": "CO2 blast over crowd (continues from collage expansion)"
+    },
+    {
+      "section": "S6",
+      "clip": "IMG_6238",
+      "srcIn": 0.6,
+      "start": 19.5,
+      "end": 20.0,
+      "burst": [
+        0.305,
+        0.7
+      ],
+      "desc": "Coconut raised above the crowd + starburst"
+    },
+    {
+      "section": "S6",
+      "clip": "IMG_6239",
+      "srcIn": 3.0,
+      "start": 20.0,
+      "end": 20.4,
+      "desc": "Coconut held high on the terrace"
+    },
+    {
+      "section": "S6",
+      "clip": "IMG_6110",
+      "srcIn": 0.3,
+      "start": 20.4,
+      "end": 20.8,
+      "desc": "Coconuts raised in the red room"
+    },
+    {
+      "section": "S6",
+      "clip": "IMG_6237",
+      "srcIn": 1.2,
+      "start": 20.8,
+      "end": 21.2,
+      "desc": "Crowd, decorations, CO2 haze"
+    },
+    {
+      "section": "S6",
+      "clip": "IMG_6239",
+      "srcIn": 6.6,
+      "start": 21.2,
+      "end": 21.5,
+      "desc": "Coconut and hand raised high"
+    },
+    {
+      "section": "S7",
+      "clip": "IMG_6238",
+      "srcIn": 2.2,
+      "start": 21.5,
+      "end": 23.0,
+      "desc": "Hero: coconut raised in front of the Club Space crowd + logo"
+    }
+  ],
+  "collage": {
+    "start": 15.0,
+    "end": 19.0,
+    "columns": [
+      {
+        "w": 380,
+        "drift": -440,
+        "tiles": [
+          {
+            "photo": "IMG_6210",
+            "h": 540
+          },
+          {
+            "clip": "IMG_6238",
+            "srcIn": 2.0,
+            "h": 620
+          },
+          {
+            "photo": "IMG_6034",
+            "h": 560
+          },
+          {
+            "text": "FRESH BY NATURE",
+            "bg": "#002217",
+            "h": 420,
+            "before": "IMG_6127",
+            "at": 17.5
+          },
+          {
+            "photo": "IMG_6255",
+            "h": 560
+          }
+        ]
+      },
+      {
+        "w": 340,
+        "drift": 420,
+        "tiles": [
+          {
+            "photo": "IMG_6025",
+            "h": 500
+          },
+          {
+            "photo": "IMG_6081",
+            "h": 540
+          },
+          {
+            "clip": "IMG_6181",
+            "srcIn": 1.0,
+            "h": 560
+          },
+          {
+            "text": "GOOD ENERGY",
+            "bg": "#FF3193",
+            "h": 400,
+            "before": "IMG_6102",
+            "at": 16.0
+          },
+          {
+            "photo": "IMG_6232",
+            "h": 560
+          },
+          {
+            "clip": "IMG_6305",
+            "srcIn": 6.6,
+            "h": 540
+          }
+        ]
+      },
+      {
+        "w": 360,
+        "drift": -380,
+        "tiles": [
+          {
+            "photo": "IMG_6243",
+            "h": 560
+          },
+          {
+            "clip": "IMG_6236",
+            "srcIn": 0.0,
+            "h": 640,
+            "expand": true
+          },
+          {
+            "photo": "IMG_6200",
+            "h": 520
+          },
+          {
+            "photo": "IMG_6130",
+            "h": 520
+          },
+          {
+            "photo": "IMG_6191",
+            "h": 520
+          }
+        ]
+      }
+    ],
+    "textTiles": "GOOD ENERGY (pink) cuts in at 16.0s; FRESH BY NATURE (dark green) cuts in at 17.5s",
+    "layoutShift": 17.0,
+    "expandStart": 18.4
+  },
+  "ambientAudio": [
+    {
+      "clip": "IMG_6237",
+      "srcIn": 0.0,
+      "start": 0.4,
+      "end": 4.0,
+      "volume": 0.1
+    },
+    {
+      "clip": "IMG_6095",
+      "srcIn": 4.0,
+      "start": 4.0,
+      "end": 7.0,
+      "volume": 0.1
+    },
+    {
+      "clip": "IMG_6084",
+      "srcIn": 0.0,
+      "start": 11.0,
+      "end": 12.0,
+      "volume": 0.14
+    },
+    {
+      "clip": "IMG_6236",
+      "srcIn": 4.0,
+      "start": 18.95,
+      "end": 21.5,
+      "volume": 0.3
+    },
+    {
+      "clip": "IMG_6238",
+      "srcIn": 2.2,
+      "start": 21.5,
+      "end": 23.0,
+      "volume": 0.14
+    }
+  ]
+}

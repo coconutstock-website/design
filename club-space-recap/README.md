@@ -1,0 +1,52 @@
+# Coconut Stock: Club Space recap ("RACE TO SPACE")
+
+A 23-second vertical (1080x1920, 30 fps, H.264 + AAC stereo) event recap built in Remotion from the real event footage.
+
+## Deliverables
+
+| File | What it is |
+|---|---|
+| `renders/Coconut_Stock_Club_Space_Recap.mp4` | Final master: 1080x1920, 30 fps, 23.0 s, H.264 High CRF 16, yuv420p BT.709, AAC 320 kbps 48 kHz stereo |
+| `renders/Coconut_Stock_Club_Space_Recap_PREVIEW_540p.mp4` | Lightweight review copy (540x960, ~4 MB) |
+| `TIMELINE_MANIFEST.md` | Every source clip/photo with its timeline position and exact source range |
+| `src/` | The editable project (see below) |
+
+## Structure
+
+```
+assets/raw-footage/   35 event clips (read-only copies; not in git, see scripts/fetch_footage.sh)
+assets/photos/        16 event photos (read-only copies; not in git)
+assets/references/    the two reference reels (not in git)
+assets/fonts/         Quicksand (team file), Montserrat, Josefin Sans (+ OFL licence)
+assets/branding/      Coconut Stock logo files (from the brand kit, unmodified)
+assets/music/         temporary original soundtrack (120 BPM)
+src/timeline/edl.json master timeline: every shot, trim, crop position, collage tile, audio bed
+src/scenes/           S1 Intro ... S7 Outro, one file per section
+src/components/       media (clips/photos/panels), doodles (SVG), typography
+src/brand.ts          exact palette + font slots
+scripts/              make_music.py, make_manifest.py, stills.mjs (QC frames), fetch_footage.sh
+```
+
+Change a shot: edit `src/timeline/edl.json`, then `npm run render` and `npm run manifest`.
+Preview interactively: `npm run studio`.
+
+## Assets used
+
+**Footage and photos (all original event material).** 23 of the 35 clips and 13 of the 16 photos appear. See `TIMELINE_MANIFEST.md` for the exact ranges.
+Not used (weaker duplicates, heavy blur or very dark): IMG_6055, 6076, 6086, 6087, 6094, 6096, 6100, 6115, 6137, 6152 (the RACE TO SPACE hand shot is motion-blurred), 6171, 6173; photos IMG_6035, 6106, 6220.
+
+**Logo.** `assets/branding/logo-circle_crop-of-wordmark.png` is a straight crop of the circle from the brand-kit `logo-wordmark.png` (527 px). It is not redrawn, recoloured or resized beyond display scaling, and the mirrored N is intact. No footage is flipped anywhere in the edit.
+
+**Fonts** (all loaded from local files, no CDN):
+| Brand role | Used in this render | Status |
+|---|---|---|
+| Dream Coast (headlines) | Montserrat ExtraBold 800 | **Placeholder.** Dream Coast file not supplied |
+| Californian Beach (script accent) | Quicksand SemiBold 600 | **Placeholder.** Californian Beach file not supplied |
+| Quicksand (support lines) | Quicksand, team file `quicksand.woff2` | Final |
+| Montserrat (labels) | Montserrat variable (Google Fonts repo, OFL) | Final |
+
+To switch to the real faces, copy `DreamCoast.otf` / `CalifornianBeach.otf` into `assets/fonts/`, update the `file` and `weight` of `DISPLAY` and `SCRIPT` in `src/brand.ts`, and re-render. Headline sizes may need a small tweak once the real faces are in.
+
+**Music.** `assets/music/cs_original_temp_120bpm.wav` is an original tech-house bed synthesised by `scripts/make_music.py`, with no samples or third-party audio. It is a temporary track. Every section boundary lands on its beat grid (120 BPM, 0.5 s), with the break at 18.5 s, the drop at 19.0 s and the final accent at 21.5 s. To use a licensed track instead, replace the file and change `music.file` in the EDL. Section times assume a beat every 0.5 s.
+
+**Event audio.** Crowd and ambience from IMG_6237, 6095, 6084, 6236 (the CO2 blast on the drop) and 6238, mixed at 10-30 % under the music.
