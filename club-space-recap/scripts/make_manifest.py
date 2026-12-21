@@ -23,6 +23,9 @@ for sec in d['sections']:
                     for c, si in t['montage']:
                         rows.append((tin, tout, c, si, f"Row {ri+1} montage tile (cuts every {t['every']} frames)"))
                     continue
+                if 'card' in t:
+                    rows.append((tin, tout, None, None, f"Row {ri+1} typography card \"{' '.join(t['card'])}\" on {t['bg']}"))
+                    continue
                 c = t['clip'] if 'clip' in t else 'photo:' + t['photo']
                 rows.append((tin, tout, c, t.get('srcIn'), f"Row {ri+1} tile: {t['desc']}"))
     elif sec['id'] == 'S5':
@@ -33,9 +36,11 @@ for sec in d['sections']:
                     rows.append((c['start'], c['end'] if not t.get('expand') else c['end'], t['clip'], t['srcIn'], f"Column {ci+1} video tile" + (" (expands to full screen at 18.4)" if t.get('expand') else "")))
                 elif 'photo' in t:
                     rows.append((c['start'], c['end'], 'photo:' + t['photo'], None, f"Column {ci+1} photo tile (digital push-in)"))
-                else:
+                elif 'before' in t:
                     rows.append((c['start'], t['at'], 'photo:' + t['before'], None, f"Column {ci+1} photo tile, replaced on the beat by"))
-                    rows.append((t['at'], c['end'], None, None, f"Column {ci+1} typography tile \"{t['text']}\" on {t['bg']}"))
+                    rows.append((t['at'], c['end'], None, None, f"Column {ci+1} typography card \"{' '.join(t['card'])}\" on {t['bg']}"))
+                else:
+                    rows.append((c['start'], c['end'], None, None, f"Column {ci+1} typography card \"{' '.join(t['card'])}\" on {t['bg']}"))
     for s in d['shots']:
         if s['section'] != sec['id']:
             continue

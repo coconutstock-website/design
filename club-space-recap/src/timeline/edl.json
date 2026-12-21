@@ -116,10 +116,13 @@
             "desc": "Quick-cut montage tile: engraved coconuts and the RACE TO SPACE product"
           },
           {
-            "clip": "IMG_6239",
-            "srcIn": 2.2,
-            "pos": "50% 30%",
-            "desc": "Coconut raised on the terrace"
+            "card": [
+              "SIP.",
+              "SNAP.",
+              "REPEAT."
+            ],
+            "bg": "#FF3193",
+            "desc": "Typography card (pink)"
           },
           {
             "photo": "IMG_6220",
@@ -159,9 +162,10 @@
             "desc": "Station crowd"
           },
           {
-            "photo": "IMG_6210",
-            "pos": "50% 40%",
-            "desc": "Photo: two guests with coconuts"
+            "clip": "IMG_6239",
+            "srcIn": 2.2,
+            "pos": "50% 30%",
+            "desc": "Coconut raised on the terrace"
           },
           {
             "clip": "IMG_6055",
@@ -186,9 +190,12 @@
             "desc": "Two guests holding coconuts"
           },
           {
-            "photo": "IMG_6121",
-            "pos": "50% 50%",
-            "desc": "Photo: two engraved coconuts"
+            "card": [
+              "HELLO,",
+              "MIAMI."
+            ],
+            "bg": "#DDF985",
+            "desc": "Typography card (lime)"
           },
           {
             "clip": "IMG_6093",
@@ -404,7 +411,11 @@
         "drift": -440,
         "tiles": [
           {
-            "photo": "IMG_6210",
+            "card": [
+              "RACE TO",
+              "SPACE."
+            ],
+            "bg": "#DDF985",
             "h": 540
           },
           {
@@ -413,11 +424,20 @@
             "h": 620
           },
           {
-            "photo": "IMG_6034",
+            "card": [
+              "A",
+              "BRANDED",
+              "MOMENT."
+            ],
+            "bg": "#A6F1FF",
             "h": 560
           },
           {
-            "text": "FRESH BY NATURE",
+            "card": [
+              "FRESH",
+              "BY",
+              "NATURE."
+            ],
             "bg": "#002217",
             "h": 420,
             "before": "IMG_6127",
@@ -438,7 +458,12 @@
             "h": 500
           },
           {
-            "photo": "IMG_6081",
+            "card": [
+              "BRAND",
+              "IN A",
+              "NUT."
+            ],
+            "bg": "#F4E4D8",
             "h": 540
           },
           {
@@ -447,7 +472,10 @@
             "h": 560
           },
           {
-            "text": "GOOD ENERGY",
+            "card": [
+              "GOOD",
+              "ENERGY."
+            ],
             "bg": "#FF3193",
             "h": 400,
             "before": "IMG_6102",
@@ -493,7 +521,7 @@
         ]
       }
     ],
-    "textTiles": "GOOD ENERGY (pink) cuts in at 16.0s; FRESH BY NATURE (dark green) cuts in at 17.5s",
+    "textTiles": "7 typography cards in total: collage RACE TO SPACE. (lime), A BRANDED MOMENT. (sky), BRAND IN A NUT. (cream), GOOD ENERGY. (pink, cuts in at 16.0 s), FRESH BY NATURE. (dark green, cuts in at 17.5 s); opening grid SIP. SNAP. REPEAT. (pink), HELLO, MIAMI. (lime)",
     "layoutShift": 17.0,
     "expandStart": 18.4
   },
@@ -538,11 +566,11 @@
     {
       "t": 1.0,
       "len": 1.9,
-      "x": 780,
+      "x": 300,
       "y": 350,
       "image": "branding/clubspace-logo_circle.png",
       "size": 340,
-      "rot": 6,
+      "rot": -6,
       "desc": "Official Club Space logo (supplied file, circle trimmed of margin only)"
     },
     {

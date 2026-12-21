@@ -18,18 +18,18 @@ Reference 02 opening, measured from its frames: for the first 6 s three rows of 
 | 00.00-05.99 | `assets/raw-footage/IMG_6110.mp4` | 0.40-6.39 | Row 1 montage tile (cuts every 8 frames) |
 | 00.00-05.99 | `assets/raw-footage/IMG_6152.mp4` | 2.60-8.59 | Row 1 montage tile (cuts every 8 frames) |
 | 00.00-05.99 | `assets/raw-footage/IMG_6027.mp4` | 4.60-10.59 | Row 1 montage tile (cuts every 8 frames) |
-| 01.58-06.00 | `assets/raw-footage/IMG_6239.mp4` | 2.20-6.62 | Row 1 tile: Coconut raised on the terrace |
+| 01.58-06.00 | (graphic) | n/a | Row 1 typography card "SIP. SNAP. REPEAT." on #FF3193 |
 | 03.71-06.00 | `assets/photos/IMG_6220.jpg` | still | Row 1 tile: Photo: 'The Ground' sign with coconuts |
 | 05.83-06.00 | `assets/photos/IMG_6035.jpg` | still | Row 1 tile: Photo: guest with coconut, coconut pile |
 | 00.00-00.06 | `assets/photos/IMG_6106.jpg` | still | Row 2 tile: Photo: guest drinking |
 | 00.00-02.18 | `assets/raw-footage/IMG_6048.mp4` | 14.60-16.78 | Row 2 tile: Activation station, guest with coconut |
 | 00.00-04.30 | `assets/photos/IMG_6081.jpg` | still | Row 2 tile: Photo: guest with coconut |
 | 00.00-06.00 | `assets/raw-footage/IMG_6076.mp4` | 0.50-6.50 | Row 2 tile: Station crowd |
-| 02.02-06.00 | `assets/photos/IMG_6210.jpg` | still | Row 2 tile: Photo: two guests with coconuts |
+| 02.02-06.00 | `assets/raw-footage/IMG_6239.mp4` | 2.20-6.18 | Row 2 tile: Coconut raised on the terrace |
 | 04.14-06.00 | `assets/raw-footage/IMG_6055.mp4` | 3.50-5.36 | Row 2 tile: Guest at the station |
 | 00.00-00.04 | `assets/photos/IMG_6034.jpg` | still | Row 3 tile: Photo: guest with coconut at the station |
 | 00.00-02.17 | `assets/raw-footage/IMG_6215.mp4` | 0.40-2.57 | Row 3 tile: Two guests holding coconuts |
-| 00.00-04.29 | `assets/photos/IMG_6121.jpg` | still | Row 3 tile: Photo: two engraved coconuts |
+| 00.00-04.29 | (graphic) | n/a | Row 3 typography card "HELLO, MIAMI." on #DDF985 |
 | 00.00-06.00 | `assets/raw-footage/IMG_6093.mp4` | 6.00-12.00 | Row 3 tile: Guests with coconuts |
 | 02.00-06.00 | `assets/raw-footage/IMG_6305.mp4` | 0.40-4.40 | Row 3 tile: UV corridor (expands to full screen) |
 | 04.13-06.00 | `assets/raw-footage/IMG_6303.mp4` | 0.00-1.87 | Row 3 tile: RACE TO SPACE coconuts, UV corridor |
@@ -67,17 +67,17 @@ Reference 02 opening, measured from its frames: for the first 6 s three rows of 
 
 | Timeline (s) | Source | Source range (s) | Content |
 |---|---|---|---|
-| 15.00-19.00 | `assets/photos/IMG_6210.jpg` | still | Column 1 photo tile (digital push-in) |
+| 15.00-19.00 | (graphic) | n/a | Column 1 typography card "RACE TO SPACE." on #DDF985 |
 | 15.00-19.00 | `assets/raw-footage/IMG_6238.mp4` | 2.00-6.00 | Column 1 video tile |
-| 15.00-19.00 | `assets/photos/IMG_6034.jpg` | still | Column 1 photo tile (digital push-in) |
+| 15.00-19.00 | (graphic) | n/a | Column 1 typography card "A BRANDED MOMENT." on #A6F1FF |
 | 15.00-17.50 | `assets/photos/IMG_6127.jpg` | still | Column 1 photo tile, replaced on the beat by |
-| 17.50-19.00 | (graphic) | n/a | Column 1 typography tile "FRESH BY NATURE" on #002217 |
+| 17.50-19.00 | (graphic) | n/a | Column 1 typography card "FRESH BY NATURE." on #002217 |
 | 15.00-19.00 | `assets/photos/IMG_6255.jpg` | still | Column 1 photo tile (digital push-in) |
 | 15.00-19.00 | `assets/photos/IMG_6025.jpg` | still | Column 2 photo tile (digital push-in) |
-| 15.00-19.00 | `assets/photos/IMG_6081.jpg` | still | Column 2 photo tile (digital push-in) |
+| 15.00-19.00 | (graphic) | n/a | Column 2 typography card "BRAND IN A NUT." on #F4E4D8 |
 | 15.00-19.00 | `assets/raw-footage/IMG_6181.mp4` | 1.00-5.00 | Column 2 video tile |
 | 15.00-16.00 | `assets/photos/IMG_6102.jpg` | still | Column 2 photo tile, replaced on the beat by |
-| 16.00-19.00 | (graphic) | n/a | Column 2 typography tile "GOOD ENERGY" on #FF3193 |
+| 16.00-19.00 | (graphic) | n/a | Column 2 typography card "GOOD ENERGY." on #FF3193 |
 | 15.00-19.00 | `assets/photos/IMG_6232.jpg` | still | Column 2 photo tile (digital push-in) |
 | 15.00-19.00 | `assets/raw-footage/IMG_6305.mp4` | 6.60-10.60 | Column 2 video tile |
 | 15.00-19.00 | `assets/photos/IMG_6243.jpg` | still | Column 3 photo tile (digital push-in) |

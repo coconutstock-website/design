@@ -4,6 +4,7 @@ import { C, F } from '../brand';
 import { Box, Clip, Photo, Rect } from '../components/media';
 import { MaskLine } from '../components/type';
 import { EDL, fr, panelEase } from '../timeline';
+import { TextCard } from '../components/cards';
 
 // SECTION 01 (0.0-6.0 s): the opening of reference 02, rebuilt from measurements of
 // its frames. Three rows of flush 3:4 tiles (520 px, hairline gaps) slide left
@@ -62,6 +63,7 @@ export const Intro: React.FC = () => {
           )}
           {t.photo && <Photo id={t.photo} durationInFrames={LEN} push={0.06} pos={t.pos} />}
           {t.montage && <Montage items={t.montage} every={t.every} len={LEN} />}
+          {t.card && <TextCard lines={t.card} bg={t.bg} width={r[2]} max={92} />}
         </Box>
       );
     }),

@@ -3,6 +3,7 @@ import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame } from 're
 import { C, F } from '../brand';
 import { Box, Clip, Photo, Rect } from '../components/media';
 import { EDL, fr, panelEase } from '../timeline';
+import { TextCard } from '../components/cards';
 
 // SECTION 05 (15.0-19.0 s). Edge-to-edge moving contact sheet (reference 02):
 // three columns drift independently (left up, centre down, right up), tiles change
@@ -14,22 +15,6 @@ const H = 1920;
 const LEN = 120; // 4 s
 const WIDTHS_A = [380, 340, 360];
 const WIDTHS_B = [330, 420, 330];
-
-const TextTile: React.FC<{ text: string; bg: string; appearAt: number }> = ({ text, bg, appearAt }) => {
-  const f = useCurrentFrame();
-  const s = interpolate(f, [appearAt, appearAt + 6], [1.25, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.2, 0.8, 0.2, 1) });
-  const fg = bg === C.pink ? C.white : C.lime;
-  const words = text.split(' ');
-  return (
-    <AbsoluteFill style={{ background: bg, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-      <div style={{ transform: `scale(${s})`, textAlign: 'center', fontFamily: F.display, fontWeight: 800, color: fg, fontSize: 64, lineHeight: 1.02, letterSpacing: '0.01em' }}>
-        {words.map((w, i) => (
-          <div key={i}>{w}{i === words.length - 1 && <span style={{ color: bg === C.pink ? C.darkGreen : C.pink }}>.</span>}</div>
-        ))}
-      </div>
-    </AbsoluteFill>
-  );
-};
 
 export const Collage: React.FC = () => {
   const f = useCurrentFrame();
@@ -72,8 +57,8 @@ export const Collage: React.FC = () => {
         <Box key={`${ci}-${c}-${ti}`} r={r}>
           {t.clip && <Clip id={t.clip} srcIn={t.srcIn} />}
           {t.photo && <Photo id={t.photo} durationInFrames={LEN} push={0.1} />}
-          {t.text && f < appear && t.before && <Photo id={t.before} durationInFrames={LEN} push={0.1} />}
-          {t.text && f >= appear && <TextTile text={t.text} bg={t.bg} appearAt={appear} />}
+          {t.card && f < appear && t.before && <Photo id={t.before} durationInFrames={LEN} push={0.1} />}
+          {t.card && f >= appear && <TextCard lines={t.card} bg={t.bg} width={r[2]} appearAt={t.at !== undefined ? appear : -100} />}
         </Box>
       );
     });
