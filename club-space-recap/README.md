@@ -32,11 +32,11 @@ Preview interactively: `npm run studio`.
 
 ## Edit at a glance
 
-- **0-4 s:** opening rebuilt from frame measurements of reference 02: three rows of flush 520 px tiles (event clips and photos) all slide left at one constant speed (245 px/s), rows slightly out of phase. A large "RACE TO / SPACE." (headline slot, 172 px) and "WITH COCONUT STOCK" (Quicksand) hold still over the grid; the corridor tile expands to full screen.
-- **4-15 s:** Club Space atmosphere (beat cuts with punch-ins), the coconut experience, the people (pink brush-stroke reveal, lime block wipe).
+- **0-6 s:** opening rebuilt from frame measurements of reference 02: three rows of flush 520 px tiles slide left together at a constant 245 px/s for the first 6 s, rows slightly out of phase, new tiles entering from the right throughout. Mostly event photos, video tiles start playing as they slide in, and one tile is a quick-cut coconut montage (new shot every 8 frames). A large "RACE TO / SPACE." (headline slot, 172 px) and "WITH COCONUT STOCK" (Quicksand) hold over the grid until 3.5 s; at 5.3 s the corridor tile expands to full screen.
+- **6-15 s:** corridor and "Portal to Club Space" sign, the coconut experience, the people (pink brush-stroke reveal, lime block wipe).
 - **15-19 s:** moving editorial collage (vertical columns, typography tiles on the beat), crowd tile expands.
 - **19-21.5 s:** peak (fastest cuts, soft flash on the drop, starburst around the raised coconut).
-- **21.5-24 s:** end card (no logo graphic, per client): GOOD ENERGY. NATURALLY., Brand in a Nut., coconutstock.com, @coconutstock, events@coconutstock.com.
+- **21.5-24 s:** clean ending on the hero shot (engraved coconut raised over the Club Space crowd), no text or logo graphic (per client), short fade.
 - **Stickers:** the official Club Space logo (supplied file `assets/branding/clubspace-logo_supplied.png`, only the outer margin trimmed to its circle) as a die-cut sticker at 1.0 s, plus 6 original die-cut stickers (white cut-out border, black Montserrat Black lettering, cartoon icon) on beats: LET'S GO!, FRESH COCONUT WATER, SIP SIP HOORAY!, GOOD VIBES, CHEERS!, HANDS UP!. No health claims are used. Edit them in `stickers` in the EDL.
 
 ## Assets used
@@ -44,7 +44,7 @@ Preview interactively: `npm run studio`.
 **Footage and photos (all original event material).** 28 of the 35 clips and 13 of the 16 photos appear. See `TIMELINE_MANIFEST.md` for the exact ranges.
 Not used (heavy blur or very dark): IMG_6086, 6094, 6096, 6100, 6152 (the RACE TO SPACE hand shot is motion-blurred), 6171, 6173; photos IMG_6035, 6106, 6220.
 
-**Logo.** `assets/branding/logo-circle_crop-of-wordmark.png` is a straight crop of the circle from the brand-kit `logo-wordmark.png` (527 px). It is not redrawn, recoloured or resized beyond display scaling, and the mirrored N is intact. The end card no longer shows the logo graphic (client request); the engraved logo on the coconuts carries the brand. No footage is flipped anywhere in the edit.
+**Logo.** `assets/branding/logo-circle_crop-of-wordmark.png` is a straight crop of the circle from the brand-kit `logo-wordmark.png` (527 px). It is not redrawn, recoloured or resized beyond display scaling, and the mirrored N is intact. The ending carries no logo graphic or text (client request); the engraved logo on the coconuts carries the brand. No footage is flipped anywhere in the edit.
 
 **Fonts** (all loaded from local files, no CDN):
 | Brand role | Used in this render | Status |

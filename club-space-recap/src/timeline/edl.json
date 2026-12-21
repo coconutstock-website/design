@@ -13,12 +13,12 @@
       "id": "S1",
       "name": "Animated event introduction (scrolling row grid, reference 02)",
       "start": 0.0,
-      "end": 4.0
+      "end": 6.0
     },
     {
       "id": "S2",
       "name": "The Club Space atmosphere",
-      "start": 4.0,
+      "start": 6.0,
       "end": 7.0
     },
     {
@@ -57,10 +57,13 @@
     "rowH": 640,
     "gap": 3,
     "speed": 245,
-    "note": "Reference 02 opening, measured from its frames: three rows of flush 3:4 tiles (520 px, hairline gaps) all slide left at the same constant speed (245 px/s), rows slightly out of phase, with a large fixed title (Montserrat/Dream Coast slot + Quicksand) centred over the moving grid. Row 3 tile IMG_6303 expands to full screen 3.3-3.87 s.",
+    "durationSec": 6.0,
+    "expandFrom": 5.3,
+    "expandTo": 5.87,
+    "note": "Reference 02 opening, measured from its frames: for the first 6 s three rows of flush 3:4 tiles (520 px, hairline gaps) slide left together at a constant 245 px/s, rows slightly out of phase, new tiles entering from the right the whole time. Mostly stills, video tiles start playing as they slide in, and one tile is a quick-cut montage (a new shot every 8 frames). Row 3 tile IMG_6305 expands to full screen 5.3-5.87 s.",
     "rows": [
       {
-        "x0": -612,
+        "x0": -92,
         "tiles": [
           {
             "clip": "IMG_6027",
@@ -75,9 +78,42 @@
             "desc": "Crowd under decorated terrace"
           },
           {
-            "photo": "IMG_6220",
-            "pos": "50% 40%",
-            "desc": "Photo: 'The Ground' sign with coconuts"
+            "montage": [
+              [
+                "IMG_6140",
+                0.0
+              ],
+              [
+                "IMG_6303",
+                0.2
+              ],
+              [
+                "IMG_6137",
+                5.2
+              ],
+              [
+                "IMG_6221",
+                3.6
+              ],
+              [
+                "IMG_6236",
+                0.3
+              ],
+              [
+                "IMG_6110",
+                0.4
+              ],
+              [
+                "IMG_6152",
+                2.6
+              ],
+              [
+                "IMG_6027",
+                4.6
+              ]
+            ],
+            "every": 8,
+            "desc": "Quick-cut montage tile: engraved coconuts and the RACE TO SPACE product"
           },
           {
             "clip": "IMG_6239",
@@ -86,10 +122,9 @@
             "desc": "Coconut raised on the terrace"
           },
           {
-            "clip": "IMG_6055",
-            "srcIn": 3.5,
+            "photo": "IMG_6220",
             "pos": "50% 40%",
-            "desc": "Guest at the station"
+            "desc": "Photo: 'The Ground' sign with coconuts"
           },
           {
             "photo": "IMG_6035",
@@ -102,28 +137,20 @@
         "x0": -506,
         "tiles": [
           {
+            "photo": "IMG_6106",
+            "pos": "50% 40%",
+            "desc": "Photo: guest drinking"
+          },
+          {
             "clip": "IMG_6048",
             "srcIn": 14.6,
             "pos": "50% 30%",
             "desc": "Activation station, guest with coconut"
           },
           {
-            "clip": "IMG_6115",
-            "srcIn": 0.5,
-            "pos": "50% 40%",
-            "desc": "Guests taking coconuts"
-          },
-          {
-            "clip": "IMG_6305",
-            "srcIn": 5.0,
-            "pos": "50% 40%",
-            "desc": "UV corridor"
-          },
-          {
-            "clip": "IMG_6137",
-            "srcIn": 3.0,
-            "pos": "50% 70%",
-            "desc": "Coconut display rows"
+            "photo": "IMG_6081",
+            "pos": "50% 35%",
+            "desc": "Photo: guest with coconut"
           },
           {
             "clip": "IMG_6076",
@@ -132,10 +159,15 @@
             "desc": "Station crowd"
           },
           {
-            "clip": "IMG_6093",
-            "srcIn": 8.0,
-            "pos": "50% 35%",
-            "desc": "Guests with coconuts"
+            "photo": "IMG_6210",
+            "pos": "50% 40%",
+            "desc": "Photo: two guests with coconuts"
+          },
+          {
+            "clip": "IMG_6055",
+            "srcIn": 3.5,
+            "pos": "50% 40%",
+            "desc": "Guest at the station"
           }
         ]
       },
@@ -143,40 +175,39 @@
         "x0": -509,
         "tiles": [
           {
+            "photo": "IMG_6034",
+            "pos": "50% 40%",
+            "desc": "Photo: guest with coconut at the station"
+          },
+          {
             "clip": "IMG_6215",
             "srcIn": 0.4,
             "pos": "50% 50%",
             "desc": "Two guests holding coconuts"
           },
           {
-            "clip": "IMG_6140",
-            "srcIn": 1.5,
-            "pos": "50% 60%",
-            "desc": "Coconuts lined up, red light"
+            "photo": "IMG_6121",
+            "pos": "50% 50%",
+            "desc": "Photo: two engraved coconuts"
           },
           {
-            "clip": "IMG_6087",
-            "srcIn": 2.5,
-            "pos": "50% 50%",
-            "desc": "Coconut handed across the station"
+            "clip": "IMG_6093",
+            "srcIn": 6.0,
+            "pos": "50% 35%",
+            "desc": "Guests with coconuts"
+          },
+          {
+            "clip": "IMG_6305",
+            "srcIn": 0.4,
+            "pos": "50% 40%",
+            "expand": true,
+            "desc": "UV corridor (expands to full screen)"
           },
           {
             "clip": "IMG_6303",
             "srcIn": 0.0,
             "pos": "50% 72%",
-            "expand": true,
-            "desc": "RACE TO SPACE coconuts, UV corridor (expands)"
-          },
-          {
-            "clip": "IMG_6099",
-            "srcIn": 5.0,
-            "pos": "50% 45%",
-            "desc": "Guests at the station"
-          },
-          {
-            "photo": "IMG_6106",
-            "pos": "50% 40%",
-            "desc": "Photo: guest drinking"
+            "desc": "RACE TO SPACE coconuts, UV corridor"
           }
         ]
       }
@@ -185,43 +216,11 @@
   "shots": [
     {
       "section": "S2",
-      "clip": "IMG_6303",
-      "srcIn": 3.1,
-      "start": 4.0,
-      "end": 4.5,
-      "desc": "Continuation of expanded intro panel"
-    },
-    {
-      "section": "S2",
       "clip": "IMG_6305",
-      "srcIn": 0.4,
-      "start": 4.5,
-      "end": 5.0,
-      "desc": "Colourful UV venue corridor"
-    },
-    {
-      "section": "S2",
-      "clip": "IMG_6109",
-      "srcIn": 2.6,
-      "start": 5.0,
-      "end": 5.5,
-      "desc": "Club Space neon sign, red room"
-    },
-    {
-      "section": "S2",
-      "clip": "IMG_6095",
-      "srcIn": 6.6,
-      "start": 5.5,
-      "end": 6.1,
-      "desc": "Red-lit crowd"
-    },
-    {
-      "section": "S2",
-      "clip": "IMG_6237",
-      "srcIn": 3.0,
-      "start": 6.1,
+      "srcIn": 4.4,
+      "start": 6.0,
       "end": 6.5,
-      "desc": "Terrace crowd under hanging plants"
+      "desc": "Continuation of expanded intro tile (UV corridor)"
     },
     {
       "section": "S2",
@@ -502,14 +501,14 @@
     {
       "clip": "IMG_6237",
       "srcIn": 0.0,
-      "start": 0.4,
-      "end": 4.0,
+      "start": 0.0,
+      "end": 3.5,
       "volume": 0.1
     },
     {
       "clip": "IMG_6095",
-      "srcIn": 4.0,
-      "start": 4.0,
+      "srcIn": 3.0,
+      "start": 3.5,
       "end": 7.0,
       "volume": 0.1
     },
@@ -547,10 +546,10 @@
       "desc": "Official Club Space logo (supplied file, circle trimmed of margin only)"
     },
     {
-      "t": 5.0,
-      "len": 1.0,
+      "t": 6.0,
+      "len": 0.9,
       "x": 560,
-      "y": 1480,
+      "y": 1500,
       "lines": [
         "LET'S GO!"
       ],
@@ -627,15 +626,5 @@
       "rot": 6,
       "accent": "#DDF985"
     }
-  ],
-  "outro": {
-    "headlineAt": 0.2,
-    "sloganAt": 0.55,
-    "detailsAt": 0.8,
-    "slogan": "Brand in a Nut.",
-    "details": [
-      "coconutstock.com  \u00b7  @coconutstock",
-      "events@coconutstock.com"
-    ]
-  }
+  ]
 }
