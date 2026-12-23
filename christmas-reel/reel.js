@@ -1,14 +1,14 @@
 // Coconut Stock Christmas reel. Everything on screen is a function of time: draw(t).
 // Edit scene timings, photos and captions in the SCENES section below. 120 BPM -> 0.5 s = 1 beat.
 import {STICKERS,stickerSVG} from './stickers.js';
-export const W=1080,H=1920,FPS=30,DUR=25;
+export const W=1080,H=1920,FPS=30,DUR=17;
 const PK='#FF3193',GR='#002217',LM='#DDF985',PP='#FFDFE5',SK='#A6F1FF',YL='#FFF56B',WH='#FFFFFF',BK='#101010';
 const cv=document.getElementById('c'); cv.width=W; cv.height=H; const g=cv.getContext('2d');
 const I={},TXT={},STK={},FR=new Map(); let miss=new Set(), PAPER;
 
 // ---------- loading
 const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>i.decode().then(()=>ok(i),()=>ok(i));i.onerror=()=>no(new Error(src));i.src=src});
-const PH='4330 4547 4541 4549 4331 4563 4538 4536 4564 4555 4336 4338 4339 4340 4341 4329 4332 4333 1A93 4545 4554 4561 food'.split(' ');
+const PH='4330 4547 4541 4549 4331 4563 4538 4536 4564 4555 4336 4339 4341 4329 4333 food'.split(' ');
 const TX='office into mode work santa great even together cheers best merry christmas from dream'.split(' ');
 const DESC=new Set(['great','together','merry']);
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return [c,c.getContext('2d')]};
@@ -129,40 +129,37 @@ function s3(t){ // 6-10 fun moments: video, match-cut freeze, cut-outs
   stk('bolt',t,7.0,160,900,240,-14,{out:7.5});stk('heart',t,7.25,930,860,200,12,{out:7.5});
   stk('antlers',t,8.25,900,720,220,10,{out:9});stk('star',t,9.0,150,860,210,-10,{out:9.5});stk('gift',t,9.25,920,1590,230,8,{out:9.5});
   stk('smiley',t,9.5,170,900,210,-10);stk('tree',t,9.75,930,960,230,10);
-  flash(t,7,.16,.8);for(const f of[8.5,9])flash(t,f,.14,.35);flash(t,7.5,.1,.35)}
+  flash(t,7,.16,.8);for(const f of[8,9])flash(t,f,.14,.35);flash(t,7.5,.1,.35)}
 function cut(n,t,t0,x,y,s,r){const im=I['cut'+n],k=back(pr(st(t,15),t0-.034,.25)),q=Math.floor(t*6)%2;at(x,y,r+(q?1.2:-1.2),s*lerp(1.25,1,k),()=>{g.shadowColor='rgba(16,16,16,.35)';g.shadowBlur=30;g.shadowOffsetX=10;g.shadowOffsetY=18;g.drawImage(im,-im.width/2,-im.height/2)})}
 function s4(t){ // 10-14 scrapbook (no "photo dump" wording on screen)
-  const k=eio(pr(t,10,4));g.save();g.translate(W/2,H/2);g.scale(lerp(1.1,1,k),lerp(1.1,1,k));g.rotate(lerp(.8,-.6,k)*Math.PI/180);g.translate(-W/2,-H/2);
+  const k=eio(pr(t,10,2.5));g.save();g.translate(W/2,H/2);g.scale(lerp(1.1,1,k),lerp(1.1,1,k));g.rotate(lerp(.8,-.6,k)*Math.PI/180);g.translate(-W/2,-H/2);
   g.save();g.translate(-60,-100);g.fillStyle='#fff7f2';g.fillRect(-100,-100,W+300,H+400);g.restore();bg('#fff7f2',t,{grid:'rgba(255,49,147,.16)'});
   card(t,10,310,470,{w:480,h:560,r:-6,col:PK,tape:true,tc:LM,fx:.5,fy:.45,z:1.15},'4331');
-  card(t,11.5,250,1080,{w:400,h:450,r:5,col:LM,tape:true,fx:.52,fy:.4,z:1.35},'4538');
-  card(t,12,815,1580,{w:430,h:440,r:6,col:YL,tape:true,fx:.58,fy:.38,z:1.25},'4536');
-  card(t,12.5,275,1610,{w:420,h:450,r:-5,col:SK,tape:true,fx:.58,fy:.36,z:1.2},'4564');
-  card(t,10.5,790,360,{w:470,h:360,r:5,col:WH,bottom:70,tape:true,from:[600,0]},(x,y,w,h)=>clip(t<12.2?12.1+(t-10.5)*.9:2.12+(t-12.2)*.45,x,y,w,h,t<12.2?.5:.52,.5));
-  card(t,11,745,930,{w:520,h:640,r:4,col:PP,tape:240,fx:.55,fy:.52,z:1.18,from:[0,900]},'4563');
-  card(t,13,520,1330,{w:300,h:370,r:-9,col:WH,bottom:60,tape:150,tc:YL,fx:.55,fy:.45,z:1.15},'4555');
-  doodle(t,11.35,loopPts(745,1010,185,150,-1.9),PK,11);
+  card(t,10.75,250,1080,{w:400,h:450,r:5,col:LM,tape:true,fx:.52,fy:.4,z:1.35},'4538');
+  card(t,11,815,1580,{w:430,h:440,r:6,col:YL,tape:true,fx:.58,fy:.38,z:1.25},'4536');
+  card(t,11.25,275,1610,{w:420,h:450,r:-5,col:SK,tape:true,fx:.58,fy:.36,z:1.2},'4564');
+  card(t,10.25,790,360,{w:470,h:360,r:5,col:WH,bottom:70,tape:true,from:[600,0]},(x,y,w,h)=>clip(t<11.4?12.1+(t-10.25)*.9:2.12+(t-11.4)*.45,x,y,w,h,t<11.4?.5:.52,.5));
+  card(t,10.5,745,930,{w:520,h:640,r:4,col:PP,tape:240,fx:.55,fy:.52,z:1.18,from:[0,900]},'4563');
+  card(t,11.5,520,1330,{w:300,h:370,r:-9,col:WH,bottom:60,tape:150,tc:YL,fx:.55,fy:.45,z:1.15},'4555');
+  doodle(t,10.9,loopPts(745,1010,185,150,-1.9),PK,11);
   g.restore();
-  stk('heart',t,10.75,520,215,170,-10);stk('arrow',t,11.25,470,905,220,-48,{reveal:1});stk('antlers',t,12.75,985,1250,180,8);
-  for(const f of[10.5,11,11.5,12,12.5,13])flash(t,f,.1,.42)}
+  stk('heart',t,10.4,520,215,170,-10);stk('arrow',t,10.9,470,905,220,-48,{reveal:1});stk('antlers',t,11.65,985,1250,180,8);
+  for(const f of[10.5,11,11.5])flash(t,f,.1,.42)}
 function s5(t){ // 14-18 our dream team
-  bg(PK,t,{rays:'#ff4aa0',y:1130});const B=['4341','4336','4340','4338','4336','4340'];
+  bg(PK,t,{rays:'#ff4aa0',y:1130});const B=['4341','4336'];
   const hold=t>=15.5,z=hold?1+.03*eo(pr(t,15.5,2.5)):1;
-  card(t,14,540,1165,{w:970,h:1070,r:hold?-1:1.2,col:WH,bottom:46,tape:280,tc:YL,smooth:1,still:hold},(x,y,w,h)=>hold?cover(I['4339'],x,y,w,h,.5,.43,1.0*z):cover(I[B[Math.floor((t-14)*4)%6]],x,y,w,h,.52,.47,1.02+.02*Math.floor((t-14)*4)));
-  txt('great',t,15.5,540,370,112,WH,{ol:GR,ow:20,r:-2});pair('even',16.5,'together',16.75,t,510,65,YL,YL,{ol:GR,ow:16});
+  card(t,14,540,1165,{w:970,h:1070,r:hold?-1:1.2,col:WH,bottom:46,tape:280,tc:YL,smooth:1,still:hold},(x,y,w,h)=>hold?cover(I['4339'],x,y,w,h,.5,.43,1.0*z):cover(I[B[Math.floor((t-14)*4)%2]],x,y,w,h,.52,.47,1.02+.02*Math.floor((t-14)*4)));
+  txt('great',t,15.5,540,370,112,WH,{ol:GR,ow:20,r:-2});pair('even',16,'together',16.25,t,510,65,YL,YL,{ol:GR,ow:16});
   twinkle(t,15.6,9,21,YL,[40,560,1000,120]);twinkle(t,15.6,8,33,WH,[40,1600,1000,180]);
-  stk('heart',t,16.5,120,650,190,-14);stk('heart',t,17,965,1680,170,12);stk('sparkle',t,15.75,965,640,180,8);
+  stk('heart',t,16,120,650,190,-14);stk('heart',t,16.5,965,1680,170,12);stk('sparkle',t,15.75,965,640,180,8);
   flash(t,15.5,.34)}
 function s6(t){ // 18-22 cheers
-  if(t<19.25){const n=t<18.25?'4329':t<18.5?'4332':'4333',i={'4329':[.52,.47],'4332':[.5,.45],'4333':[.42,.45]}[n];cover(I[n],0,0,W,H,...i,1.04+.1*(t-18));
+  if(t<19){const n=t<18.5?'4329':'4333',i={'4329':[.52,.47],'4332':[.5,.45],'4333':[.42,.45]}[n];cover(I[n],0,0,W,H,...i,1.04+.1*(t-18));
     const G=g.createLinearGradient(0,0,0,800);G.addColorStop(0,'rgba(16,16,16,.4)');G.addColorStop(1,'rgba(16,16,16,0)');g.fillStyle=G;g.fillRect(0,0,W,800)}
-  else if(t<21){bg(YL,t,{rays:'#ffe93f'});card(t,19.25,540,1150,{w:930,h:1030,r:-1.5,col:PK,tape:280,tc:SK,smooth:1,still:1},(x,y,w,h)=>clip(14.8+(t-19.25)*.56,x,y,w,h,lerp(.72,.62,pr(t,19.25,1.7)),.5,1.02+.05*pr(t,19.25,1.75),1))}
-  else{bg(YL,t,{rays:'#ffe93f'});
-    card(t,21,350,830,{w:520,h:600,r:-7,col:WH,fx:.5,fy:.42,z:1.2,tape:true},'4545');card(t,21.25,740,1010,{w:500,h:580,r:6,col:SK,fx:.42,fy:.46,z:1.25,tape:true},'4554');
-    card(t,21.5,330,1390,{w:480,h:520,r:5,col:LM,fx:.4,fy:.68,z:2.3,tape:true},'4561');card(t,21.75,730,1430,{w:500,h:520,r:-5,col:PK,fx:.62,fy:.36,z:1.05,tape:true,tc:YL},'1A93')}
-  txt('cheers',t,18.5,540,350,122,WH,{ol:PK,ow:20,r:-2});txt('best',t,18.75,540,500,98,YL,{ol:GR,ow:19,r:-2});
-  stk('bolt',t,18.75,150,1600,230,-14,{out:19.25});stk('bolt',t,19.25,130,740,230,-14,{out:21});stk('bolt',t,20,950,1590,240,12,{out:21});stk('sparkle',t,20.25,150,1610,190,-8,{out:21});
-  for(const f of[18.5,21,21.5])flash(t,f,.1,.4);flash(t,19.25,.3)}
+  else{bg(YL,t,{rays:'#ffe93f'});card(t,19,540,1150,{w:930,h:1030,r:-1.5,col:PK,tape:280,tc:SK,smooth:1,still:1},(x,y,w,h)=>clip(14.8+(t-19)*.95,x,y,w,h,lerp(.72,.62,pr(t,19,1.7)),.5,1.02+.05*pr(t,19,1.75),1))}
+  txt('cheers',t,18,540,350,122,WH,{ol:PK,ow:20,r:-2});txt('best',t,18.25,540,500,98,YL,{ol:GR,ow:19,r:-2});
+  stk('bolt',t,18.25,150,1600,230,-14,{out:19});stk('bolt',t,19,130,740,230,-14,{out:21});stk('bolt',t,19.5,950,1590,240,12,{out:21});stk('sparkle',t,19.75,150,1610,190,-8,{out:21});
+  for(const f of[18.5])flash(t,f,.1,.4);flash(t,19,.3)}
 function s7(t){ // 22-25 greeting in the card's own type, then the supplied artwork as the end card
   if(t<END){g.drawImage(I.plate,0,0);twinkle(t,22.1,8,5,WH,[130,180,820,420]);twinkle(t,22.1,9,11,WH,[100,1170,880,480]);
     type(t,22,'MERRY',540,790,300,150,10);type(t,22.12,'CHRISTMAS',540,945,800,146,0);
@@ -170,9 +167,12 @@ function s7(t){ // 22-25 greeting in the card's own type, then the supplied artw
   else artwork(t,END,1.004+.03*(1-eo(pr(t,END,1.2))));
   flash(t,22,.3);flash(t,END,.3,.85)}
 export const SC=[[0,s1],[3,s2],[6,s3],[10,s4],[14,s5],[18,s6],[22,s7]];
-export function draw(t){t+=1e-6;let s=s1;for(const [a,f] of SC)if(t>=a)s=f;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
+// THE CUT: which parts of the scene timelines play, back to back. Keep edges on half seconds to stay on the beat.
+const CUT=[[0,1],[1.5,2.5],[3,5],[6,7.5],[8,10],[10,12.5],[14,14.5],[15.5,17],[18,20],[22,25]];
+const src=t=>{for(const [a,b] of CUT){if(t<b-a)return a+t;t-=b-a}return CUT.at(-1)[1]-1/FPS};
+export function draw(o){o+=1e-6;const t=src(o);let s=s1;for(const [a,f] of SC)if(t>=a)s=f;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
   g.save();s(t);g.restore();
-  torn(t,3,[PK,YL],1);torn(t,6,[GR,LM],-1);torn(t,10,[PK,PP],1);torn(t,14,[YL,PK],-1);torn(t,18,[GR,PK],1)}
+  torn(o,2,[PK,YL],1);torn(o,4,[GR,LM],-1);torn(o,7.5,[PK,PP],1);torn(o,10,[YL,PK],-1);torn(o,12,[GR,PK],1)}
 export async function seek(t){for(let i=0;i<3;i++){miss.clear();draw(t);if(!miss.size)return;
   await Promise.all([...miss].map(async n=>FR.set(n,await img(`media/frames/${String(n).padStart(4,'0')}.jpg`))));while(FR.size>90)FR.delete(FR.keys().next().value)}draw(t)}
 Object.assign(window,{seek,load,DUR,FPS});

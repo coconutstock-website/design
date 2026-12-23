@@ -1,7 +1,7 @@
 // node tools/render.js            -> out/coconut-stock-christmas-reel.mp4 + thumbnail
 // node tools/render.js 1.2 4.5    -> stills at those times in out/stills/
 const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path'),{spawn}=require('child_process');
-const R=path.dirname(__dirname),FPS=30,DUR=25,N=FPS*DUR,times=process.argv.slice(2).map(Number);
+const R=path.dirname(__dirname),FPS=30,DUR=17,N=FPS*DUR,times=process.argv.slice(2).map(Number);
 const mime={'.html':'text/html','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.wav':'audio/wav'};
 (async()=>{
   const srv=http.createServer((q,s)=>{const f=path.join(R,path.normalize(decodeURIComponent(q.url.split('?')[0])));fs.readFile(f,(e,d)=>{s.writeHead(e?404:200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});s.end(d)})}).listen(0,'127.0.0.1');

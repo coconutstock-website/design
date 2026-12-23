@@ -2,7 +2,7 @@
 Everything is synthesised here, so there is no third-party music to license. 120 BPM: 1 beat = 0.5 s."""
 import numpy as np, os, wave, subprocess
 from scipy.signal import butter, sosfilt
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SR=48000; DUR=25.0; N=int(SR*DUR)
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SR=48000; DUR=17.0; N=int(SR*DUR)
 rng=np.random.default_rng(7)
 def bus(): return np.zeros((N,2))
 def add(b,s,t,g=1,pan=0):
@@ -31,12 +31,12 @@ def pad(ns,d):
 CH=[(48,[60,64,67]),(45,[57,60,64]),(41,[57,60,65]),(43,[59,62,67])]
 MEL=[[(0,79),(.5,76),(1,79),(1.5,84),(2.5,83),(3,79)],[(0,81),(1,76),(1.5,79),(2,81),(3,84)],[(0,81),(.5,84),(1,86),(2,84),(3,81)],[(0,83),(.5,81),(1,83),(1.5,86),(2.5,88),(3,86),(3.5,83)]]
 mus,drm=bus(),bus()
-for b in range(11):
+for b in range(7):
     t0=b*2.0; root,ch=CH[b%4]
-    full = not (b==7)            # breathe on the group photo (14-16 s)
+    full = not (b==5)            # breathe on the group photo (10-12 s)
     for k in range(4):
         tb=t0+k*.5
-        if tb>=22: break
+        if tb>=14: break
         if full: add(drm,kick(),tb,.85)
         if full and k%2==1: add(drm,clap(),tb,.55)
         for h in(0,.25): add(drm,sleigh(),tb+h,.34 if h else .5,.25)
@@ -45,12 +45,12 @@ for b in range(11):
             add(mus,bass(root-12,.22),tb,.42); add(mus,bass(root,.2),tb+.25,.3)
     add(mus,pad([n for n in ch]+[ch[0]+12],2.0),t0,1.0)
     for bt,n in MEL[b%4]:
-        if t0+bt*.5<22: add(mus,bell(n),t0+bt*.5,.27,.15); add(mus,bell(n-12,.8),t0+bt*.5,.1,-.2)
+        if t0+bt*.5<14: add(mus,bell(n),t0+bt*.5,.27,.15); add(mus,bell(n-12,.8),t0+bt*.5,.1,-.2)
 # ending: hit + ring-out
-add(drm,kick(),22,.9); add(drm,clap(),22,.5); add(mus,pad([48,60,64,67,72],3.0),22,1.6); add(mus,bass(36,1.4),22,.4)
-for i,n in enumerate((72,76,79,84,88)): add(mus,bell(n,2.4),22+i*.125,.24,(-.3+.15*i))
-for i,n in enumerate((84,79,91)): add(mus,bell(n,1.6),23.25+i*.25,.2)
-for k in range(8): add(drm,sleigh(),22+k*.25,.4*(1-k/9),.2)
+add(drm,kick(),14,.9); add(drm,clap(),14,.5); add(mus,pad([48,60,64,67,72],3.0),14,1.6); add(mus,bass(36,1.4),14,.4)
+for i,n in enumerate((72,76,79,84,88)): add(mus,bell(n,2.4),14+i*.125,.24,(-.3+.15*i))
+for i,n in enumerate((84,79,91)): add(mus,bell(n,1.6),15.25+i*.25,.2)
+for k in range(8): add(drm,sleigh(),14+k*.25,.4*(1-k/9),.2)
 # --- sound effects
 fx=bus()
 def shutter(): 
@@ -65,12 +65,12 @@ def spark():
     o=np.zeros(int(.9*SR))
     for i,n in enumerate((96,100,103,108,112)): b=bell(n,.5)*.5; j=int(i*.055*SR); o[j:j+len(b)]+=b[:len(o)-j]
     return o
-SH=[0,.5,1,1.25,1.5, 4,4.5, 7,8.5,9,9.5, 10,10.5,11,11.5,12,12.5,13, 14,14.25,14.5,14.75,15.5, 18,18.25,18.5, 21,21.25,21.5,21.75]
+SH=[0,.5,1, 3,3.5, 5,6,6.5,7, 7.5,7.75,8,8.25,8.5,8.75,9, 10,10.25,10.5, 12,12.5]
 for t in SH: add(fx,shutter(),t,.6,rng.uniform(-.3,.3))
-for t in(1.5,7,15.5,19.25,22,23.25): add(fx,whoosh(.5),t-.3,.35)
-for t in(2.82,5.82,9.82,13.82,17.82): add(fx,paper(.45),t,.5); add(fx,whoosh(.4),t,.25)
-for t in(3.25,3.75,4.25,5.25,6.25,6.5,8.25,9.25,9.75,10.75,11.75,12.75,16.5,16.75,17,18.75,20,20.25): add(fx,popf(),t,.38,rng.uniform(-.5,.5))
-for t in(1.75,15.6,19.4,23.35): add(fx,spark(),t,.3,.2)
+for t in(1,5,10.5,13,14,15.25): add(fx,whoosh(.5),t-.3,.35)
+for t in(1.82,3.82,7.32,9.82,11.82): add(fx,paper(.45),t,.5); add(fx,whoosh(.4),t,.25)
+for t in(2.25,2.75,3.75,4.25,4.5,5.25,5.75,6.75,7.25,7.9,8.4,9.15,10.75,11,11.5,12.25,13.5,13.75): add(fx,popf(),t,.38,rng.uniform(-.5,.5))
+for t in(1.25,10.6,15.35): add(fx,spark(),t,.3,.2)
 # The clips are silent by request: no party audio or voices are mixed in.
 # light room reverb on music + sparkle
 ir=(rng.standard_normal((int(1.1*SR),2))*np.exp(-T(1.1)*5)[:,None]); ir=flt(flt(ir,300,'hp'),6000,'lp'); ir/=np.sqrt((ir**2).sum(0))

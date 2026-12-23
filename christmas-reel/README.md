@@ -1,11 +1,11 @@
 # Coconut Stock Christmas reel
 
-1080 x 1920, 30 fps, 25 s. Editable canvas composition, rendered with Playwright + FFmpeg.
+1080 x 1920, 30 fps, 17 s. Editable canvas composition, rendered with Playwright + FFmpeg.
 
 This repository is public, so team photos, footage and renders (`media/`, `out/`) are deliberately git-ignored. They are in the project zip.
 
 ## Files
-- `reel.js`: the edit. Scenes `s1` to `s7`, photo choices, clip in/out points, captions, transitions.
+- `reel.js`: the edit. Scenes `s1` to `s7`, photo choices, clip in/out points, captions, transitions. `CUT` near the end sets which parts play and the running time.
 - `stickers.js`: 12 original die-cut stickers as vector paths.
 - `tools/make_audio.py`: original 120 BPM track, sound effects. No audio from the clips. Every half second is a beat.
 - `tools/render.js`: renders the MP4 and thumbnail. Pass times for stills, e.g. `node tools/render.js 7.3 16`.
@@ -20,6 +20,6 @@ Needs Node with Playwright, Python with numpy + scipy, and FFmpeg.
 To preview: `npx http-server .` and open `index.html` (play button and scrubber).
 
 ## Artwork and type
-- `media/artwork.png` is the supplied Dream Team card. It is used unaltered in scene 1, as the end card (from `END` = 23.25 s) and as the thumbnail.
+- `media/artwork.png` is the supplied Dream Team card. It is used unaltered in scene 1, as the end card (last 1.75 s) and as the thumbnail.
 - The greeting before the end card is live Montserrat text in `s7`.
 - Other captions are images set in Dream Coast in Canva ("Christmas Reel captions (working file)"), in `media/text/`.
