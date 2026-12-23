@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Coconut Stock Christmas reel</title>
+<style>body{margin:0;background:#101010;display:grid;place-items:center;min-height:100vh;color:#fff;font:14px sans-serif}canvas{height:88vh;display:block}#u{display:flex;gap:12px;padding:8px;width:min(90vw,700px)}#s{flex:1}</style>
+<div><canvas id="c"></canvas></div><div id="u"><button id="p">Play</button><input id="s" type="range" min="0" max="25" step="0.0333"><span id="n">0.00</span></div>
+<audio id="a" src="out/mix.wav"></audio>
+<script type="module">import {load,seek} from './reel.js';const $=i=>document.getElementById(i);window.ready=load().then(()=>seek(0));
+if(!location.search.includes('render')){await ready;let on=0,busy=0;$('p').onclick=()=>{on=!on;on?$('a').play():$('a').pause();$('p').textContent=on?'Pause':'Play'};$('s').oninput=()=>{$('a').currentTime=+$('s').value;seek(+$('s').value)};
+(async function loop(){if(on&&!busy){busy=1;const t=$('a').currentTime;$('s').value=t;$('n').textContent=t.toFixed(2);await seek(t);busy=0}requestAnimationFrame(loop)})()}</script>
