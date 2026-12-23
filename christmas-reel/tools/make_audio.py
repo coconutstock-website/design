@@ -1,6 +1,6 @@
-"""Original festive-pop track + SFX + the party clip's real sound -> out/mix.wav
+"""Original festive-pop track + SFX -> out/mix.wav
 Everything is synthesised here, so there is no third-party music to license. 120 BPM: 1 beat = 0.5 s."""
-import numpy as np, sys, os, wave, subprocess
+import numpy as np, os, wave, subprocess
 from scipy.signal import butter, sosfilt
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SR=48000; DUR=25.0; N=int(SR*DUR)
 rng=np.random.default_rng(7)
@@ -48,8 +48,8 @@ for b in range(11):
         if t0+bt*.5<22: add(mus,bell(n),t0+bt*.5,.27,.15); add(mus,bell(n-12,.8),t0+bt*.5,.1,-.2)
 # ending: hit + ring-out
 add(drm,kick(),22,.9); add(drm,clap(),22,.5); add(mus,pad([48,60,64,67,72],3.0),22,1.6); add(mus,bass(36,1.4),22,.4)
-for i,n in enumerate((72,76,79,84,88)): add(mus,bell(n,2.4),22+i*.125,.28,(-.3+.15*i))
-for i,n in enumerate((84,79,91)): add(mus,bell(n,1.6),23.5+i*.25,.2)
+for i,n in enumerate((72,76,79,84,88)): add(mus,bell(n,2.4),22+i*.125,.24,(-.3+.15*i))
+for i,n in enumerate((84,79,91)): add(mus,bell(n,1.6),23.25+i*.25,.2)
 for k in range(8): add(drm,sleigh(),22+k*.25,.4*(1-k/9),.2)
 # --- sound effects
 fx=bus()
@@ -65,24 +65,17 @@ def spark():
     o=np.zeros(int(.9*SR))
     for i,n in enumerate((96,100,103,108,112)): b=bell(n,.5)*.5; j=int(i*.055*SR); o[j:j+len(b)]+=b[:len(o)-j]
     return o
-SH=[0,.5,1,1.25,1.5,1.75,2,2.25,2.5, 4,4.5, 7,8.5,9,9.5, 10,10.5,11,11.5,12,12.5,13, 14,14.25,14.5,14.75,15.5, 18,18.25,18.5, 21,21.25,21.5,21.75]
+SH=[0,.5,1,1.25,1.5, 4,4.5, 7,8.5,9,9.5, 10,10.5,11,11.5,12,12.5,13, 14,14.25,14.5,14.75,15.5, 18,18.25,18.5, 21,21.25,21.5,21.75]
 for t in SH: add(fx,shutter(),t,.6,rng.uniform(-.3,.3))
-for t in(1.5,7,15.5,19.25,22): add(fx,whoosh(.5),t-.3,.35)
+for t in(1.5,7,15.5,19.25,22,23.25): add(fx,whoosh(.5),t-.3,.35)
 for t in(2.82,5.82,9.82,13.82,17.82): add(fx,paper(.45),t,.5); add(fx,whoosh(.4),t,.25)
-for t in(3.25,3.75,4.25,5.25,6.25,6.5,8.25,9.25,9.75,10.75,11.75,12.75,16.5,16.75,17,18.75,20,20.25,22.75,23,23.25): add(fx,popf(),t,.38,rng.uniform(-.5,.5))
-for t in(1.75,15.6,19.4,22.4): add(fx,spark(),t,.3,.2)
-# --- real sound from the party clip: (timeline start, source in, source out, speed)
-raw=subprocess.run(['ffmpeg','-v','error','-i',sys.argv[1],'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
-src=flt(np.frombuffer(raw,'<f4').astype(float),160,'hp'); src/=np.percentile(np.abs(src),99.5)
-amb=bus(); duck=np.ones(N)
-for t0,a,d,g,dk in((3,.4,1.0,.3,.8),(6,9.9,1.0,.32,.75),(7.5,12.0,1.5,.4,.62),(19.25,14.6,1.6,.42,.5)):
-    s=src[int(a*SR):int((a+d)*SR)].copy(); e=int(.06*SR); s[:e]*=np.linspace(0,1,e); s[-e:]*=np.linspace(1,0,e)
-    add(amb,np.tanh(s*1.2),t0,g); i,j=int(t0*SR),int((t0+d)*SR); duck[i:j]=dk
-k=int(.12*SR); duck=np.convolve(np.pad(duck,k,'edge'),np.ones(k)/k,'same')[k:-k][:N,None]
+for t in(3.25,3.75,4.25,5.25,6.25,6.5,8.25,9.25,9.75,10.75,11.75,12.75,16.5,16.75,17,18.75,20,20.25): add(fx,popf(),t,.38,rng.uniform(-.5,.5))
+for t in(1.75,15.6,19.4,23.35): add(fx,spark(),t,.3,.2)
+# The clips are silent by request: no party audio or voices are mixed in.
 # light room reverb on music + sparkle
 ir=(rng.standard_normal((int(1.1*SR),2))*np.exp(-T(1.1)*5)[:,None]); ir=flt(flt(ir,300,'hp'),6000,'lp'); ir/=np.sqrt((ir**2).sum(0))
 F=2**21; wet=np.fft.irfft(np.fft.rfft(mus+.4*fx,F,axis=0)*np.fft.rfft(ir,F,axis=0),F,axis=0)[:N]
-mix=(mus+.16*wet+drm*.72)*duck*.62+fx*.6+amb
+mix=(mus+.16*wet+drm*.72)*.62+fx*.6
 mix=np.tanh(mix*1.05/np.percentile(np.abs(mix),99.9)*.9)
 f=int(.35*SR); mix[-f:]*=np.linspace(1,0,f)[:,None]
 w=wave.open(R+'/out/mix_raw.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix,-1,1)*32000).astype('<i2').tobytes()); w.close()

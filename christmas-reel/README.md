@@ -7,18 +7,19 @@ This repository is public, so team photos, footage and renders (`media/`, `out/`
 ## Files
 - `reel.js`: the edit. Scenes `s1` to `s7`, photo choices, clip in/out points, captions, transitions.
 - `stickers.js`: 12 original die-cut stickers as vector paths.
-- `tools/make_audio.py`: original 120 BPM track, sound effects, party-clip sound. Every half second is a beat.
+- `tools/make_audio.py`: original 120 BPM track, sound effects. No audio from the clips. Every half second is a beat.
 - `tools/render.js`: renders the MP4 and thumbnail. Pass times for stills, e.g. `node tools/render.js 7.3 16`.
 
 ## Run
 Needs Node with Playwright, Python with numpy + scipy, and FFmpeg.
 
     tools/prep.sh
-    python3 tools/make_audio.py media/clips/party.mp4
+    python3 tools/make_audio.py
     node tools/render.js
 
 To preview: `npx http-server .` and open `index.html` (play button and scrubber).
 
-## Swapping in the missing assets
-- Pink Dream Team artwork: save it as `media/artwork.png` (9:16). Scene 1 and the thumbnail then use it untouched.
-- Captions are images set in Dream Coast in Canva ("Christmas Reel captions (working file)"), in `media/text/`.
+## Artwork and type
+- `media/artwork.png` is the supplied Dream Team card. It is used unaltered in scene 1, as the end card (from `END` = 23.25 s) and as the thumbnail.
+- The greeting before the end card is live Montserrat text in `s7`.
+- Other captions are images set in Dream Coast in Canva ("Christmas Reel captions (working file)"), in `media/text/`.

@@ -8,7 +8,7 @@ const I={},TXT={},STK={},FR=new Map(); let miss=new Set(), PAPER;
 
 // ---------- loading
 const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>i.decode().then(()=>ok(i),()=>ok(i));i.onerror=()=>no(new Error(src));i.src=src});
-const PH='4330 4547 4535 4540 4552 4566 4541 4549 4331 4563 4538 4536 4564 4555 4336 4338 4339 4340 4341 4329 4332 4333 1A93 4545 4554 4561 food'.split(' ');
+const PH='4330 4547 4541 4549 4331 4563 4538 4536 4564 4555 4336 4338 4339 4340 4341 4329 4332 4333 1A93 4545 4554 4561 food'.split(' ');
 const TX='office into mode work santa great even together cheers best merry christmas from dream'.split(' ');
 const DESC=new Set(['great','together','merry']);
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return [c,c.getContext('2d')]};
@@ -21,8 +21,9 @@ export async function load(){
   await Promise.all([...PH.map(async n=>I[n]=await img(`media/photos/${n}.jpg`)),
     ...['4537','4550','4551'].map(async n=>{const i=await img(`media/cut/${n}.png`);const k=1200/i.height;const o=outline(i,18,WH,k);o.c.getContext('2d').drawImage(i,o.p,o.p,i.width*k,1200);I['cut'+n]=o.c}),
     (async()=>I.logo=await img('media/brand/logo-wordmark.png'))(),
-    // Final pink Dream Team artwork: drop media/artwork.png in and scene 1 + the thumbnail use it as is.
-    (async()=>{try{I.art=await img('media/artwork.png')}catch{I.art=null}})(),
+    // Dream Team artwork (scene 1, end card, thumbnail), greeting backdrop, chrome mask
+    (async()=>{I.art=await img('media/artwork.png');I.plate=await img('media/plate.png');I.chrome=await img('media/chrome-mask.png')})(),
+    ...[300,800].map(async w=>document.fonts.add(await new FontFace('Montserrat',`url(media/fonts/montserrat-latin-${w}-normal.woff2)`,{weight:w}).load())),
     ...TX.map(async n=>TXT[n]=await img(`media/text/${n}.png`)),
     ...Object.keys(STICKERS).flatMap(n=>[0,1,2].map(async s=>{(STK[n]??=[])[s]=await img('data:image/svg+xml,'+encodeURIComponent(stickerSVG(n,s*17+3)))}))]);
   const [p,x]=mk(512,512),d=x.createImageData(512,512);let sd=9;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -86,23 +87,25 @@ function twinkle(t,t0,n,seed,col=WH,box=[60,200,960,1500]){if(t<t0)return;g.fill
 function logoCard(cx,cy,w,k,r=0){at(cx,cy,r,k,()=>{const s=w/527,h=591*s,p=38;g.shadowColor='rgba(16,16,16,.3)';g.shadowBlur=36;g.shadowOffsetY=16;g.fillStyle=WH;g.beginPath();g.roundRect(-w/2-p,-h/2-p,w+p*2,h+p*2,70);g.fill();g.shadowColor='transparent';g.drawImage(I.logo,-w/2,-h/2,w,h)})}
 const full=(n,t,t0,fx,fy,z=1)=>{const k=eo(pr(t,t0,.5));cover(I[n],0,0,W,H,fx,fy,z*lerp(1.16,1.03,k))};
 
+// supplied Dream Team artwork, untouched; only light moves over it (chrome sweep, star glints)
+function artwork(t,t0,z){const e=t-t0;at(W/2,H/2,0,z,()=>{g.translate(-W/2,-H/2);g.drawImage(I.art,0,0,W,H);
+  const [c,x]=SW??=mk(W,H),p=lerp(-150,1250,pr(e,.25,.8));x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.drawImage(I.chrome,0,0);x.globalCompositeOperation='source-in';
+  const G=x.createLinearGradient(p-110,480,p+110,560);G.addColorStop(0,'rgba(255,255,255,0)');G.addColorStop(.5,'rgba(255,255,255,.9)');G.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=G;x.fillRect(0,0,W,H);g.drawImage(c,0,0);
+  g.fillStyle=WH;[[160,543],[243,675],[700,628],[890,683]].forEach(([a,b],i)=>{const k=Math.pow(Math.max(0,Math.sin(e*4.2-i*1.1)),3);if(k>.02)at(a,b,e*20,1,()=>star4(0,0,46*k))})})}
+let SW;
+// Montserrat line, rising into place
+function type(t,t0,runs,cx,base,wt,size,track){if(t<t0-.001)return;if(typeof runs==='string')runs=[[runs,wt]];const k=eo(pr(t,t0-.034,.35));g.save();g.globalAlpha=k;g.fillStyle=WH;g.textAlign='left';g.letterSpacing=track+'px';g.shadowColor='rgba(60,0,34,.28)';g.shadowBlur=14;g.shadowOffsetY=5;
+  const f=w=>g.font=`${w} ${size}px Montserrat`,ws=runs.map(([s,w])=>(f(w),g.measureText(s).width));let x=cx-(ws.reduce((a,b)=>a+b)-track)/2;runs.forEach(([s,w],i)=>{f(w);g.fillText(s,x,base+(1-k)*50);x+=ws[i]});g.restore()}
+const END=23.25; // when the end card lands
+
 // ================= SCENES =================
 function s1(t){ // 0-3 opening hook
   if(t<.5)full('4330',t,0,.52,.47);
   else if(t<1)clip(9.95+(t-.5)*1.5,0,0,W,H,0.66,.4,1.03);
   else if(t<1.25)full('4547',t,1,.55,.4,1.12);
   else if(t<1.5)clip(12.85+(t-1.25)*1.4,0,0,W,H,.6,.5,1.03);
-  else{const z=1+.035*pr(t,1.5,1.5);g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-W/2,-H/2);
-    if(I.art){cover(I.art,0,0,W,H)}
-    else{bg(PK,t,{rays:'#ff4fa3',y:960});twinkle(t,1.6,22,3);
-      card(t,1.75,275,560,{w:420,h:470,r:-8,col:YL,tape:true,tc:SK,fy:.36,fx:.5,z:1.25},'4535');
-      card(t,2.0,800,590,{w:430,h:440,r:7,col:SK,tape:true,tc:LM,fx:.5,fy:.5},'4540');
-      card(t,2.25,270,1400,{w:420,h:480,r:6,col:LM,tape:true,tc:YL,fx:.5,fy:.42,z:1.35},'4552');
-      card(t,2.5,805,1385,{w:430,h:480,r:-6,col:PP,tape:true,tc:PK,fx:.46,fy:.47,z:1.5},'4566');
-      logoCard(540,985,350,back(pr(t,1.5,.3)));
-      ornament(t,130,120,170,0);ornament(t,560,190,200,1.7);ornament(t,965,90,150,3)}
-    g.restore();stk('sparkle',t,2.6,930,1010,190,8)}
-  flash(t,0,.15,.7);flash(t,1.5,.3);flash(t,2.5,.1,.2)}
+  else artwork(t,1.5,1.004+.03*pr(t,1.5,1.5));
+  flash(t,0,.15,.7);flash(t,1.5,.3)}
 function s2(t){ // 3-6 the party begins
   bg(SK,t,{dots:'rgba(255,255,255,.55)'});
   if(t<4)card(t,3,540,1130,{w:900,h:1010,r:-2,col:WH,tape:260,smooth:1,still:1},(x,y,w,h)=>clip(.35+(t-3)*1.25,x,y,w,h,.62,.5,1.02));
@@ -160,15 +163,12 @@ function s6(t){ // 18-22 cheers
   txt('cheers',t,18.5,540,350,122,WH,{ol:PK,ow:20,r:-2});txt('best',t,18.75,540,500,98,YL,{ol:GR,ow:19,r:-2});
   stk('bolt',t,18.75,150,1600,230,-14,{out:19.25});stk('bolt',t,19.25,130,740,230,-14,{out:21});stk('bolt',t,20,950,1590,240,12,{out:21});stk('sparkle',t,20.25,150,1610,190,-8,{out:21});
   for(const f of[18.5,21,21.5])flash(t,f,.1,.4);flash(t,19.25,.3)}
-function s7(t){ // 22-25 branded ending
-  bg(PK,t,{rays:'#ff3f9a',y:1130});
-  ornament(t,120,90,170,0);ornament(t,300,20,120,1.2);ornament(t,800,30,130,2.4);ornament(t,965,110,180,3.3);
-  twinkle(t,22.4,12,5,WH,[40,240,1000,700]);
-  txt('merry',t,22,540,480,142,WH,{ol:GR,ow:22,r:-2});txt('christmas',t,22.25,540,680,142,YL,{ol:GR,ow:22,r:-2});
-  pair('from',22.75,'dream',22.75,t,825,62,WH,WH,{ol:GR,ow:15});
-  logoCard(540,1255,470,back(pr(t,22.5,.32)));
-  stk('tree',t,23,140,1500,240,-8);stk('gift',t,23.25,945,1500,230,8);
-  flash(t,22,.34)}
+function s7(t){ // 22-25 greeting in the card's own type, then the supplied artwork as the end card
+  if(t<END){g.drawImage(I.plate,0,0);twinkle(t,22.1,8,5,WH,[130,180,820,420]);twinkle(t,22.1,9,11,WH,[100,1170,880,480]);
+    type(t,22,'MERRY',540,790,300,150,10);type(t,22.12,'CHRISTMAS',540,945,800,146,0);
+    type(t,22.3,[['from our ',300],['Dream Team!',800]],540,1065,300,74,0)}
+  else artwork(t,END,1.004+.03*(1-eo(pr(t,END,1.2))));
+  flash(t,22,.3);flash(t,END,.3,.85)}
 export const SC=[[0,s1],[3,s2],[6,s3],[10,s4],[14,s5],[18,s6],[22,s7]];
 export function draw(t){t+=1e-6;let s=s1;for(const [a,f] of SC)if(t>=a)s=f;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
   g.save();s(t);g.restore();
