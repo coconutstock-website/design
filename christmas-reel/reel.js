@@ -94,14 +94,14 @@ function s1(t){ // 0-3 opening hook
   else if(t<1.5)clip(12.85+(t-1.25)*1.4,0,0,W,H,.6,.5,1.03);
   else{const z=1+.035*pr(t,1.5,1.5);g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-W/2,-H/2);
     if(I.art){cover(I.art,0,0,W,H)}
-    else{bg(PK,t,{rays:'#ff4fa3',y:960});
+    else{bg(PK,t,{rays:'#ff4fa3',y:960});twinkle(t,1.6,22,3);
       card(t,1.75,275,560,{w:420,h:470,r:-8,col:YL,tape:true,tc:SK,fy:.36,fx:.5,z:1.25},'4535');
       card(t,2.0,800,590,{w:430,h:440,r:7,col:SK,tape:true,tc:LM,fx:.5,fy:.5},'4540');
       card(t,2.25,270,1400,{w:420,h:480,r:6,col:LM,tape:true,tc:YL,fx:.5,fy:.42,z:1.35},'4552');
       card(t,2.5,805,1385,{w:430,h:480,r:-6,col:PP,tape:true,tc:PK,fx:.46,fy:.47,z:1.5},'4566');
-      logoCard(540,985,350,back(pr(t,1.5,.3)),-2);
+      logoCard(540,985,350,back(pr(t,1.5,.3)));
       ornament(t,130,120,170,0);ornament(t,560,190,200,1.7);ornament(t,965,90,150,3)}
-    twinkle(t,1.6,14,3);g.restore();stk('sparkle',t,2.6,930,1010,190,8)}
+    g.restore();stk('sparkle',t,2.6,930,1010,190,8)}
   flash(t,0,.15,.7);flash(t,1.5,.3);flash(t,2.5,.1,.2)}
 function s2(t){ // 3-6 the party begins
   bg(SK,t,{dots:'rgba(255,255,255,.55)'});
