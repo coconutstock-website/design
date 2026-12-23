@@ -8,7 +8,7 @@ const I={},TXT={},STK={},FR=new Map(); let miss=new Set(), PAPER;
 
 // ---------- loading
 const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>i.decode().then(()=>ok(i),()=>ok(i));i.onerror=()=>no(new Error(src));i.src=src});
-const PH='4330 4547 4541 4549 4331 4563 4538 4536 4564 4555 4336 4339 4341 4329 4333 food'.split(' ');
+const PH='4330 4547 4541 4549 4331 4563 4538 4536 4564 4555 4566 4339 4341 4329 4333 food'.split(' ');
 const TX='office into mode work santa great even together cheers best merry christmas from dream'.split(' ');
 const DESC=new Set(['great','together','merry']);
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w);c.height=Math.ceil(h);return [c,c.getContext('2d')]};
@@ -142,9 +142,9 @@ function s4(t){ // 10-14 scrapbook (no "photo dump" wording on screen)
   stk('heart',t,10.4,520,215,170,-10);stk('arrow',t,10.9,470,905,220,-48,{reveal:1});stk('antlers',t,11.65,985,1250,180,8);
   for(const f of[10.5,11,11.5])flash(t,f,.1,.42)}
 function s5(t){ // 14-18 our dream team
-  bg(PK,t,{rays:'#ff4aa0',y:1130});const B=['4341','4336'];
+  bg(PK,t,{rays:'#ff4aa0',y:1130});const B=[['4341',.52,.47,1.02],['4566',.5,.52,1.12]],[bn,bx,by,bz]=B[Math.floor((t-14)*4)%2];
   const hold=t>=15.5,z=hold?1+.03*eo(pr(t,15.5,2.5)):1;
-  card(t,14,540,1165,{w:970,h:1070,r:hold?-1:1.2,col:WH,bottom:46,tape:280,tc:YL,smooth:1,still:hold},(x,y,w,h)=>hold?cover(I['4339'],x,y,w,h,.5,.43,1.0*z):cover(I[B[Math.floor((t-14)*4)%2]],x,y,w,h,.52,.47,1.02+.02*Math.floor((t-14)*4)));
+  card(t,14,540,1165,{w:970,h:1070,r:hold?-1:1.2,col:WH,bottom:46,tape:280,tc:YL,smooth:1,still:hold},(x,y,w,h)=>hold?cover(I['4339'],x,y,w,h,.5,.43,1.0*z):cover(I[bn],x,y,w,h,bx,by,bz));
   txt('great',t,15.5,540,375,132,WH);pair('even',16,'together',16.25,t,515,82,WH,WH);
   twinkle(t,15.6,9,21,YL,[40,560,1000,120]);twinkle(t,15.6,8,33,WH,[40,1600,1000,180]);
   stk('heart',t,16,120,650,190,-14);stk('heart',t,16.5,965,1680,170,12);stk('sparkle',t,15.75,965,640,180,8);
