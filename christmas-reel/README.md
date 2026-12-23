@@ -21,5 +21,4 @@ To preview: `npx http-server .` and open `index.html` (play button and scrubber)
 
 ## Artwork and type
 - `media/artwork.png` is the supplied Dream Team card. It is used unaltered in scene 1, as the end card (last 1.75 s) and as the thumbnail.
-- The greeting before the end card is live Montserrat text in `s7`.
-- Other captions are images set in Dream Coast in Canva ("Christmas Reel captions (working file)"), in `media/text/`.
+- All text is Dream Coast, set tight, solid and straight like "Dream" on the card. Lines were typeset in Canva ("Christmas Reel captions (working file)", exported to `media/text/`); `tools/tighten.py` closes the letter spacing into `media/text-tight/`, which the reel uses.

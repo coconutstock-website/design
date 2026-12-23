@@ -23,8 +23,7 @@ export async function load(){
     (async()=>I.logo=await img('media/brand/logo-wordmark.png'))(),
     // Dream Team artwork (scene 1, end card, thumbnail), greeting backdrop, chrome mask
     (async()=>{I.art=await img('media/artwork.png');I.plate=await img('media/plate.png');I.chrome=await img('media/chrome-mask.png')})(),
-    ...[300,800].map(async w=>document.fonts.add(await new FontFace('Montserrat',`url(media/fonts/montserrat-latin-${w}-normal.woff2)`,{weight:w}).load())),
-    ...TX.map(async n=>TXT[n]=await img(`media/text/${n}.png`)),
+    ...TX.map(async n=>TXT[n]=await img(`media/text-tight/${n}.png`)),
     ...Object.keys(STICKERS).flatMap(n=>[0,1,2].map(async s=>{(STK[n]??=[])[s]=await img('data:image/svg+xml,'+encodeURIComponent(stickerSVG(n,s*17+3)))}))]);
   const [p,x]=mk(512,512),d=x.createImageData(512,512);let sd=9;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
   for(let i=0;i<d.data.length;i+=4){const v=rnd();d.data[i]=d.data[i+1]=d.data[i+2]=v>.5?255:0;d.data[i+3]=v>.5?(v-.5)*34:(.5-v)*30}
@@ -63,14 +62,14 @@ function stk(n,t,t0,x,y,s,r=0,o={}){if(t<t0||(o.out&&t>=o.out))return;const k=ba
     if(o.reveal){const v=pr(t,t0,.35);g.beginPath();g.rect(-120,-120,240*v,240);g.clip()}
     g.drawImage(f,-120,-120,240,240)})}
 const tc={};
-// Dream Coast caption line: colour fill + thick outline, words land one line at a time
-function txt(n,t,t0,cx,base,cap,fill,o={}){if(t<t0)return;const im=TXT[n],s=cap/213,key=n+cap+fill+(o.ol||WH)+(o.ow||18);
-  const c=tc[key]??=(()=>{const O=outline(im,o.ow??18,o.ol||WH,s),D=o.ds?outline(im,(o.ow??18)+9,o.ds,s):null,e=D||O,[a,x]=mk(e.c.width,e.c.height);
+// Dream Coast caption line: solid, tight and straight like the poster's "Dream"; words land one line at a time
+function txt(n,t,t0,cx,base,cap,fill,o={}){if(t<t0)return;const im=TXT[n],s=cap/213,key=n+cap+fill+(o.ol||WH)+(o.ow||0);
+  const c=tc[key]??=(()=>{const O=outline(im,o.ow||0,o.ol||fill,s),D=o.ds?outline(im,(o.ow||0)+9,o.ds,s):null,e=D||O,[a,x]=mk(e.c.width,e.c.height);
     if(D){x.drawImage(D.c,0,0);x.drawImage(O.c,D.p-O.p,D.p-O.p)}else x.drawImage(O.c,0,0);
     const [f,y]=mk(im.width*s,im.height*s);y.drawImage(im,0,0,f.width,f.height);y.globalCompositeOperation='source-in';y.fillStyle=fill;y.fillRect(0,0,f.width,f.height);x.drawImage(f,e.p,e.p);return {a,p:e.p}})();
-  const k=back(pr(t,t0-.034,.26)),h=im.height*s;at(cx,base+(im.height>240?im.height-213:0)*s-h/2,(o.r||0)+(1-k)*-9+Math.sin(st(t,8)*3+cap)*.5,lerp(.45,1,k)*(1+Math.pow(1-((t*2)%1),4)*.018),()=>{g.globalAlpha=cl(k*4);g.shadowColor='rgba(16,16,16,.25)';g.shadowBlur=16;g.shadowOffsetY=8;g.drawImage(c.a,-im.width*s/2-c.p,-h/2-c.p)})}
+  const k=back(pr(t,t0-.034,.26)),h=im.height*s;at(cx,base+(im.height>240?im.height-213:0)*s-h/2,(o.r||0)+(1-k)*-9*1,lerp(.45,1,k)*(1+Math.pow(1-((t*2)%1),4)*.018),()=>{g.globalAlpha=cl(k*4);g.shadowColor='rgba(16,16,16,.25)';g.shadowBlur=16;g.shadowOffsetY=8;g.drawImage(c.a,-im.width*s/2-c.p,-h/2-c.p)})}
 // two lines of type set side by side on one baseline, centred
-function pair(a,ta,b,tb,t,base,cap,fa,fb,oa,ob){const u=cap/213,wa=TXT[a].width*u,wb=TXT[b].width*u,gap=cap*.62,x=(W-wa-wb-gap)/2;txt(a,t,ta,x+wa/2,base,cap,fa,oa);txt(b,t,tb,x+wa+gap+wb/2,base,cap,fb,ob||oa)}
+function pair(a,ta,b,tb,t,base,cap,fa,fb,oa,ob){const u=cap/213,wa=TXT[a].width*u,wb=TXT[b].width*u,gap=cap*.3,x=(W-wa-wb-gap)/2;txt(a,t,ta,x+wa/2,base,cap,fa,oa);txt(b,t,tb,x+wa+gap+wb/2,base,cap,fb,ob||oa)}
 function flash(t,t0,d=.22,a=.95){if(t>=t0-.001&&t<t0+d){g.fillStyle=`rgba(255,255,255,${a*Math.pow(1-(t-t0)/d,1.6)})`;g.fillRect(0,0,W,H)}}
 function doodle(t,t0,pts,col,w=9){if(t<t0)return;g.save();g.lineCap=g.lineJoin='round';const v=pr(t,t0,.35);for(const [c,lw] of [[WH,w+10],[col,w]]){g.strokeStyle=c;g.lineWidth=lw;g.beginPath();const n=pts.length*v,j=Math.floor(t*8);pts.forEach(([x,y],i)=>{if(i<=n){x+=(hash(i+j)-.5)*4;y+=(hash(i*3+j)-.5)*4;i?g.lineTo(x,y):g.moveTo(x,y)}});g.stroke()}g.restore()}
 const loopPts=(cx,cy,rx,ry,a0=0,turn=1.05)=>[...Array(40)].map((_,i)=>{const a=a0+i/39*Math.PI*2*turn;return [cx+Math.cos(a)*rx*(1+i*.0012),cy+Math.sin(a)*ry]});
@@ -93,9 +92,6 @@ function artwork(t,t0,z){const e=t-t0;at(W/2,H/2,0,z,()=>{g.translate(-W/2,-H/2)
   const G=x.createLinearGradient(p-110,480,p+110,560);G.addColorStop(0,'rgba(255,255,255,0)');G.addColorStop(.5,'rgba(255,255,255,.9)');G.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=G;x.fillRect(0,0,W,H);g.drawImage(c,0,0);
   g.fillStyle=WH;[[160,543],[243,675],[700,628],[890,683]].forEach(([a,b],i)=>{const k=Math.pow(Math.max(0,Math.sin(e*4.2-i*1.1)),3);if(k>.02)at(a,b,e*20,1,()=>star4(0,0,46*k))})})}
 let SW;
-// Montserrat line, rising into place
-function type(t,t0,runs,cx,base,wt,size,track){if(t<t0-.001)return;if(typeof runs==='string')runs=[[runs,wt]];const k=eo(pr(t,t0-.034,.35));g.save();g.globalAlpha=k;g.fillStyle=WH;g.textAlign='left';g.letterSpacing=track+'px';g.shadowColor='rgba(60,0,34,.28)';g.shadowBlur=14;g.shadowOffsetY=5;
-  const f=w=>g.font=`${w} ${size}px Montserrat`,ws=runs.map(([s,w])=>(f(w),g.measureText(s).width));let x=cx-(ws.reduce((a,b)=>a+b)-track)/2;runs.forEach(([s,w],i)=>{f(w);g.fillText(s,x,base+(1-k)*50);x+=ws[i]});g.restore()}
 const END=23.25; // when the end card lands
 
 // ================= SCENES =================
@@ -112,8 +108,8 @@ function s2(t){ // 3-6 the party begins
   else if(t<5.02)card(t,4,540,930,{w:940,h:640,r:1.5,col:PK,bottom:22,smooth:1,still:1},(x,y,w,h)=>clip(5.2+(t-4)*1.7,x,y,w,h,.5,.5));
   else card(t,5,540,1130,{w:900,h:1010,r:2,col:YL,tape:260,smooth:1,still:1},(x,y,w,h)=>clip(2.15+(t-5)*1.0,x,y,w,h,lerp(.5,.42,pr(t,5,1)),.5));
   if(t>=4&&t<5.02){card(t,4.25,320,1440,{w:500,h:330,r:-5,col:WH,bottom:60,fx:.45,fy:.5,tape:true},'food');card(t,4.5,775,1400,{w:400,h:480,r:6,col:LM,tape:true,tc:YL,fx:.5,fy:.42,z:1.5},'4541')}
-  txt('office',t,3,540,395,108,WH,{ol:PK,ow:20,r:-2});
-  if(t>=4){pair('into',4,'mode',4.25,t,535,68,PK,PK,{ow:15})}
+  txt('office',t,3,540,385,134,PK);
+  if(t>=4){pair('into',4,'mode',4.25,t,512,84,GR,GR)}
   stk('arrow',t,3.25,905,610,240,10,{out:4,reveal:1});stk('hat',t,3.75,170,1600,230,-12,{out:4});stk('holly',t,4.75,540,1240,190,6,{out:5.02});
   stk('tree',t,5.25,920,1590,260,8);stk('sparkle',t,5.5,150,690,190,-8);
   for(const f of[4,4.5,5])flash(t,f,.12,.4)}
@@ -124,7 +120,7 @@ function s3(t){ // 6-10 fun moments: video, match-cut freeze, cut-outs
     card(t,8.5,265,1470,{w:350,h:400,r:-9,col:YL,bottom:60,fx:.48,fy:.3,z:1.7,tape:true},'4549')}
   else if(t<9.5){bg(YL,t,{rays:'#ffe93f'});cut('4551',t,9,560,1180,1,2)}
   else{bg(LM,t,{rays:'#cdf05f'});cut('4537',t,9.5,560,1250,.98,-2)}
-  txt('work',t,6,540,395,106,WH,{ol:PK,ow:20,r:-2});txt('santa',t,8,540,555,99,PK,{r:-2,ow:19});
+  txt('work',t,6,540,370,144,t>=7&&t<7.5?WH:PK);txt('santa',t,8,540,535,122,GR);
   stk('smiley',t,6.25,160,1610,220,-10,{out:7});stk('sparkle',t,6.5,930,700,190,8,{out:7});
   stk('bolt',t,7.0,160,900,240,-14,{out:7.5});stk('heart',t,7.25,930,860,200,12,{out:7.5});
   stk('antlers',t,8.25,900,720,220,10,{out:9});stk('star',t,9.0,150,860,210,-10,{out:9.5});stk('gift',t,9.25,920,1590,230,8,{out:9.5});
@@ -149,7 +145,7 @@ function s5(t){ // 14-18 our dream team
   bg(PK,t,{rays:'#ff4aa0',y:1130});const B=['4341','4336'];
   const hold=t>=15.5,z=hold?1+.03*eo(pr(t,15.5,2.5)):1;
   card(t,14,540,1165,{w:970,h:1070,r:hold?-1:1.2,col:WH,bottom:46,tape:280,tc:YL,smooth:1,still:hold},(x,y,w,h)=>hold?cover(I['4339'],x,y,w,h,.5,.43,1.0*z):cover(I[B[Math.floor((t-14)*4)%2]],x,y,w,h,.52,.47,1.02+.02*Math.floor((t-14)*4)));
-  txt('great',t,15.5,540,370,112,WH,{ol:GR,ow:20,r:-2});pair('even',16,'together',16.25,t,510,65,YL,YL,{ol:GR,ow:16});
+  txt('great',t,15.5,540,375,132,WH);pair('even',16,'together',16.25,t,515,82,WH,WH);
   twinkle(t,15.6,9,21,YL,[40,560,1000,120]);twinkle(t,15.6,8,33,WH,[40,1600,1000,180]);
   stk('heart',t,16,120,650,190,-14);stk('heart',t,16.5,965,1680,170,12);stk('sparkle',t,15.75,965,640,180,8);
   flash(t,15.5,.34)}
@@ -157,13 +153,12 @@ function s6(t){ // 18-22 cheers
   if(t<19){const n=t<18.5?'4329':'4333',i={'4329':[.52,.47],'4332':[.5,.45],'4333':[.42,.45]}[n];cover(I[n],0,0,W,H,...i,1.04+.1*(t-18));
     const G=g.createLinearGradient(0,0,0,800);G.addColorStop(0,'rgba(16,16,16,.4)');G.addColorStop(1,'rgba(16,16,16,0)');g.fillStyle=G;g.fillRect(0,0,W,800)}
   else{bg(YL,t,{rays:'#ffe93f'});card(t,19,540,1150,{w:930,h:1030,r:-1.5,col:PK,tape:280,tc:SK,smooth:1,still:1},(x,y,w,h)=>clip(14.8+(t-19)*.95,x,y,w,h,lerp(.72,.62,pr(t,19,1.7)),.5,1.02+.05*pr(t,19,1.75),1))}
-  txt('cheers',t,18,540,350,122,WH,{ol:PK,ow:20,r:-2});txt('best',t,18.25,540,500,98,YL,{ol:GR,ow:19,r:-2});
+  const ph=t<19;txt('cheers',t,18,540,335,150,ph?WH:PK);txt('best',t,18.25,540,495,118,ph?WH:GR);
   stk('bolt',t,18.25,150,1600,230,-14,{out:19});stk('bolt',t,19,130,740,230,-14,{out:21});stk('bolt',t,19.5,950,1590,240,12,{out:21});stk('sparkle',t,19.75,150,1610,190,-8,{out:21});
   for(const f of[18.5])flash(t,f,.1,.4);flash(t,19,.3)}
-function s7(t){ // 22-25 greeting in the card's own type, then the supplied artwork as the end card
+function s7(t){ // 22-25 greeting in Dream Coast, set like the card, then the supplied artwork as the end card
   if(t<END){g.drawImage(I.plate,0,0);twinkle(t,22.1,8,5,WH,[130,180,820,420]);twinkle(t,22.1,9,11,WH,[100,1170,880,480]);
-    type(t,22,'MERRY',540,790,300,150,10);type(t,22.12,'CHRISTMAS',540,945,800,146,0);
-    type(t,22.3,[['from our ',300],['Dream Team!',800]],540,1065,300,74,0)}
+txt('merry',t,22,540,850,212,WH);txt('christmas',t,22.12,540,1080,172,WH);pair('from',22.3,'dream',22.3,t,1215,72,WH,WH)}
   else artwork(t,END,1.004+.03*(1-eo(pr(t,END,1.2))));
   flash(t,22,.3);flash(t,END,.3,.85)}
 export const SC=[[0,s1],[3,s2],[6,s3],[10,s4],[14,s5],[18,s6],[22,s7]];
