@@ -1,0 +1,6 @@
+node_modules/
+out/
+# Client photography, the reference soundtrack and licensed fonts never go into this public repo.
+public/media/
+public/audio/
+public/fonts/DreamCoast.*
