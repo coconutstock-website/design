@@ -14,7 +14,7 @@ Needs Node 18+ and FFmpeg. Photos, footage, the soundtrack and Dream Coast are g
 
 - Preview and edit: `npm run studio`
 - Final: `npm run render` → `out/Coconut_Stock_2026_Recap.mp4`. Stops if Dream Coast is missing.
-- Review copy without the Dream Coast words: `npm run render:wip`
+- Review copy (Montserrat ExtraBold stands in for Dream Coast): `npm run render:wip`
 - Refresh the timing list: `npm run timing`
 
 If the bundled browser cannot download, set `CHROME_PATH` to a Chrome headless shell.

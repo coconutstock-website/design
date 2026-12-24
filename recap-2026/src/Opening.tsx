@@ -26,15 +26,17 @@ const ink = (text: string, family: string, weight: number, size: number): Ink =>
   return {l: -m.actualBoundingBoxLeft * k, r: m.actualBoundingBoxRight * k, a: m.actualBoundingBoxAscent * k, d: m.actualBoundingBoxDescent * k, adv: m.width * k};
 };
 
-/** Dream Coast is sized by real glyph height, then limited by line width, so any cut of the face fits. */
-const fit = (text: string, height: number, maxWidth: number, sample = text) => {
-  const s = ink(sample, DREAM, 400, 1000);
-  const w = ink(text, DREAM, 400, 1000);
+/** The display face is sized by real glyph height, then limited by line width, so any cut of the face fits. */
+type Face = {family: string; weight: number};
+const fit = (face: Face, text: string, height: number, maxWidth: number, sample = text) => {
+  const s = ink(sample, face.family, face.weight, 1000);
+  const w = ink(text, face.family, face.weight, 1000);
   return Math.min((height / s.a) * 1000, (maxWidth / (w.r - w.l)) * 1000);
 };
 
 const YEAR = 520; // 48% of frame: starts from the reference's 42%, widened for Montserrat ExtraBold
-const YEAR_AT = {start: [45, 47, 49, 51], settle: [54, 59, 64, 69]};
+// One digit resolves before the next takes over, left to right, as in the reference.
+const YEAR_AT = {start: [45, 51, 57, 63], settle: [54, 60, 66, 72]};
 
 type Stack = {words: Word[]; year?: {x: number; y: number; size: number; slot: number; cap: number; dy: number}; from: number; to: number};
 
@@ -49,14 +51,15 @@ const centre = (s: Stack): Stack => {
 };
 
 const build = (dream: boolean): Stack[] => {
+  // Review copies use Montserrat ExtraBold, the brand guide's stand-in for display type. The final requires Dream Coast.
+  const face: Face = dream ? {family: DREAM, weight: 400} : {family: MONTSERRAT, weight: 800};
   const q = (text: string, size: number, at: number) => ({text, family: QUICKSAND, weight: 500, size, at});
-  const d = (text: string, size: number, at: number, tail?: string) => ({text, family: DREAM, weight: 400, size, at, tail});
+  const d = (text: string, size: number, at: number, tail?: string) => ({text, ...face, size, at, tail});
   const left = (w: Omit<Word, 'x' | 'y'>, edge: number, y: number): Word => ({...w, x: edge - ink(w.text, w.family, w.weight, w.size).l, y});
   const right = (w: Omit<Word, 'x' | 'y'>, edge: number, y: number): Word => ({...w, x: edge - ink(w.text, w.family, w.weight, w.size).r, y});
 
-  // Without Dream Coast (WIP only) sizes are reserved, not drawn.
   const withH = 122, endH = 142, goodH = 128;
-  const withS = dream ? fit('With', withH, 480) : 0;
+  const withS = fit(face, 'With', withH, 440);
 
   // 1. And / With / that the / 2026 / season…
   const slotEm = Math.max(...'0123456789'.split('').map((c) => ink(c, MONTSERRAT, 800, 1).adv));
@@ -69,66 +72,92 @@ const build = (dream: boolean): Stack[] => {
   const theL = the.x + ink('the', QUICKSAND, 500, 100).l;
   const s1: Word[] = [
     left(q('And', 96, CUES.and), 6, yAnd),
-    ...(dream ? [left(d('With', withS, CUES.with), 0, yWith)] : []),
+    left(d('With', withS, CUES.with), 0, yWith),
     right(q('that', 50, CUES.that), theL - 18, yThe - 26),
     the,
     left(q('season…', 64, CUES.season), 4, ySeason),
   ];
 
   // 2. Comes / to an / End
-  const comesI = ink('Comes', QUICKSAND, 500, 112);
   const yEnd = 28 + endH;
   const an = left(q('an', 50, CUES.an), 74, yEnd);
   const s2: Word[] = [
     left(q('Comes', 112, CUES.comes), 0, 0),
     left(q('to', 50, CUES.to), 46, yEnd - 58),
     an,
-    ...(dream ? [left(d('End', fit('End', endH, 330), CUES.end), an.x + ink('an', QUICKSAND, 500, 50).r + 26, yEnd)] : []),
+    left(d('End', fit(face, 'End', endH, 370), CUES.end), an.x + ink('an', QUICKSAND, 500, 50).r + 26, yEnd),
   ];
-  void comesI;
 
   // 3. Good / Night!
-  const goodS = dream ? Math.min(fit('Good', goodH, 420, 'G'), fit('Night!', goodH, 470, 'N')) : 0;
-  const goodD = dream ? ink('Good', DREAM, 400, goodS).d : 0;
-  const s3: Word[] = dream ? [left(d('Good', goodS, CUES.good), 0, 0), left(d('Night', goodS, CUES.night, '!'), 14, goodD + 20 + goodH)] : [];
+  const goodS = Math.min(fit(face, 'Good', goodH, 440, 'G'), fit(face, 'Night!', goodH, 480, 'N'));
+  const goodD = ink('Good', face.family, face.weight, goodS).d;
+  const s3: Word[] = [left(d('Good', goodS, CUES.good), 0, 0), left(d('Night', goodS, CUES.night, '!'), 14, goodD + 20 + goodH)];
 
   return [
     {words: s1, year: {x: 0, y: yYear, size, slot: YEAR / 4, cap, dy: over}, from: 0, to: CUES.comes},
     {words: s2, from: CUES.comes, to: CUES.good},
     {words: s3, from: CUES.good, to: CUES.pictures},
-  ].map((s) => (s.words.length ? centre(s) : s));
+  ].map(centre);
 };
 
-const REELS = ['78902', '45670', '67012', '12456']; // each reel ends on its digit of 2026
+const REELS = ['012', '890', '012', '456']; // each reel ends on its digit of 2026
 
 const Year: React.FC<{y: NonNullable<Stack['year']>}> = ({y}) => {
   const frame = useCurrentFrame();
-  const pad = y.dy + 3;
-  const pitch = y.cap * 1.28;
+  const pitch = y.cap * 1.3;
+  const pos = (i: number, f: number) => interpolate(f, [YEAR_AT.start[i], YEAR_AT.settle[i]], [-0.45, REELS[i].length - 1], {
+    extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic),
+  });
+  // Feathered slot: solid across the digit, soft above and below it.
+  const feather = y.cap * 0.13;
+  const top = y.y - y.cap - y.dy - feather, height = y.cap + (y.dy + feather) * 2;
+  const edge = feather / height;
   return (
     <>
+      <linearGradient id="feather" x1="0" y1="0" x2="0" y2="1">
+        <stop offset={0} stopColor="#000" /><stop offset={edge} stopColor="#fff" />
+        <stop offset={1 - edge} stopColor="#fff" /><stop offset={1} stopColor="#000" />
+      </linearGradient>
       {REELS.map((reel, i) => {
-        const p = interpolate(frame, [YEAR_AT.start[i] - 1, YEAR_AT.settle[i]], [-1, reel.length - 1], {
-          extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic),
-        });
+        if (frame < YEAR_AT.start[i]) return null;
+        const p = pos(i, frame);
+        const speed = Math.abs(p - pos(i, frame - 1)) * pitch;
+        const alpha = interpolate(frame, [YEAR_AT.start[i], YEAR_AT.start[i] + 5], [0.3, 1], {extrapolateRight: 'clamp'});
         const x = y.x + y.slot * i;
         return (
           <React.Fragment key={i}>
-            <clipPath id={`slot${i}`}>
-              <rect x={x} y={y.y - y.cap - pad} width={y.slot} height={y.cap + pad * 2} />
-            </clipPath>
-            <g clipPath={`url(#slot${i})`}>
-              {reel.split('').map((c, n) => {
-                const g = ink(c, MONTSERRAT, 800, y.size);
-                return (
-                  <text key={n} x={x + y.slot / 2 - (g.l + g.r) / 2} y={y.y + (n - p) * pitch} fontFamily={MONTSERRAT} fontWeight={800} fontSize={y.size} fill={PINK}>{c}</text>
-                );
-              })}
+            <mask id={`slot${i}`} maskUnits="userSpaceOnUse" x={x} y={top} width={y.slot} height={height}>
+              <rect x={x} y={top} width={y.slot} height={height} fill="url(#feather)" />
+            </mask>
+            <filter id={`blur${i}`} filterUnits="userSpaceOnUse" x={x - 20} y={top - 200} width={y.slot + 40} height={height + 400} colorInterpolationFilters="sRGB">
+              <feGaussianBlur stdDeviation={`0 ${speed * 0.16}`} />
+            </filter>
+            <g mask={`url(#slot${i})`} opacity={alpha}>
+              <g filter={speed > 1.5 ? `url(#blur${i})` : undefined}>
+                {reel.split('').map((c, n) => {
+                  const g = ink(c, MONTSERRAT, 800, y.size);
+                  return (
+                    <text key={n} x={x + y.slot / 2 - (g.l + g.r) / 2} y={y.y + (n - p) * pitch} fontFamily={MONTSERRAT} fontWeight={800} fontSize={y.size} fill={PINK}>{c}</text>
+                  );
+                })}
+              </g>
             </g>
           </React.Fragment>
         );
       })}
     </>
+  );
+};
+
+/** Lands on the voice onset, then settles upward into its final place within six frames. */
+const Reveal: React.FC<{w: Word}> = ({w}) => {
+  const f = useCurrentFrame() - w.at;
+  if (f < 0) return null;
+  const opts = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)} as const;
+  return (
+    <text x={w.x} y={w.y + interpolate(f, [0, 6], [w.size * 0.16, 0], opts)} opacity={interpolate(f, [0, 4], [0.4, 1], opts)} fontFamily={w.family} fontWeight={w.weight} fontSize={w.size} fill={BLUSH}>
+      {w.text}{w.tail ? <tspan fill={LIME}>{w.tail}</tspan> : null}
+    </text>
   );
 };
 
@@ -139,11 +168,7 @@ export const Opening: React.FC<{dream: boolean}> = ({dream}) => {
   return (
     <AbsoluteFill style={{backgroundColor: GROUND}}>
       <svg width={1080} height={1920} style={{fontKerning: 'normal'}}>
-        {s?.words.filter((w) => frame >= w.at).map((w) => (
-          <text key={w.text} x={w.x} y={w.y} fontFamily={w.family} fontWeight={w.weight} fontSize={w.size} fill={BLUSH}>
-            {w.text}{w.tail ? <tspan fill={LIME}>{w.tail}</tspan> : null}
-          </text>
-        ))}
+        {s?.words.map((w) => <Reveal key={w.text} w={w} />)}
         {s?.year && frame >= CUES.year ? <Year y={s.year} /> : null}
       </svg>
     </AbsoluteFill>

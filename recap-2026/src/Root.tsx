@@ -8,7 +8,7 @@ export const Root: React.FC = () => (
   <>
     {/* Final. Refuses to render until public/fonts/DreamCoast.(otf|ttf|woff2) is present. */}
     <Composition id="Recap" {...base} defaultProps={{wip: false}} />
-    {/* Review copy. Leaves the Dream Coast words blank; never substitutes a font. */}
+    {/* Review copy only: Montserrat ExtraBold stands in for Dream Coast. */}
     <Composition id="RecapWIP" {...base} defaultProps={{wip: true}} />
   </>
 );

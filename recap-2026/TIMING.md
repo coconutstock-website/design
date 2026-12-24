@@ -4,7 +4,7 @@
 
 ## Opening (reference onsets, in frames)
 
-And 12 · With 16 · that 24 · the 35 · 2026 rolls 45–69 · season… 79 · Comes 116 · to 127 · an 131 · End 135 · Good 164 · Night! 171 · hard cut 225
+And 12 · With 16 · that 24 · the 35 · 2026 rolls 45–72 · season… 79 · Comes 116 · to 127 · an 131 · End 135 · Good 164 · Night! 171 · hard cut 225
 
 ## Montage
 
