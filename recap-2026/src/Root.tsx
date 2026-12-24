@@ -7,8 +7,8 @@ const base = {component: Recap, durationInFrames: 720, fps: 30, width: 1080, hei
 export const Root: React.FC = () => (
   <>
     {/* Final. Refuses to render until public/fonts/DreamCoast.(otf|ttf|woff2) is present. */}
-    <Composition id="Recap" {...base} defaultProps={{wip: false}} />
+    <Composition id="Recap" {...base} defaultProps={{wip: false, stickers: true}} />
     {/* Review copy only: Montserrat ExtraBold stands in for Dream Coast. */}
-    <Composition id="RecapWIP" {...base} defaultProps={{wip: true}} />
+    <Composition id="RecapWIP" {...base} defaultProps={{wip: true, stickers: true}} />
   </>
 );

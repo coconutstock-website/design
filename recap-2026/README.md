@@ -14,7 +14,7 @@ Needs Node 18+ and FFmpeg. Photos, stickers, the soundtrack and Dream Coast are 
 ## Use
 
 - Preview and edit: `npm run studio`
-- Final: `npm run render` → `out/Coconut_Stock_2026_Recap.mp4`. Stops if Dream Coast is missing.
+- Final: `npm run render` → `out/Coconut_Stock_2026_Recap_With_Stickers.mp4` and `out/Coconut_Stock_2026_Recap_No_Stickers.mp4` (add `-- --only=stickers` or `-- --only=plain` for one). Stops if Dream Coast is missing.
 - Review copy (Montserrat ExtraBold stands in for Dream Coast): `npm run render:wip`
 - Refresh the timing list: `npm run timing`
 

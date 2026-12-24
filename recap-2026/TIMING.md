@@ -28,26 +28,26 @@ wellup 16–115 · gaylord 35–115 · vondutch 79–115 · dog 96–115 · ever
 | 12 | 352–364 | 11.73–12.17 | 13 | 25.png | Engraved batch |
 | 13 | 365–372 | 12.17–12.43 | 8 | IMG_4949.JPG | Bloomingdale's engraving |
 | 14 | 373–383 | 12.43–12.80 | 11 | IMG_4949.JPG | Bloomingdale's setup |
-| 15 | 384–402 | 12.80–13.43 | 19 | GRID 2026 (23).png | Fruit garnish, held |
-| 16 | 403–415 | 13.43–13.87 | 13 | GRID 2026 (26).png | Display detail |
-| 17 | 416–428 | 13.87–14.30 | 13 | GRID 2026 (26).png | Full coconut display |
-| 18 | 429–440 | 14.30–14.70 | 12 | 7 (2).png | Orebella setup |
-| 19 | 441–453 | 14.70–15.13 | 13 | 21.png | Swim week engraving |
-| 20 | 454–465 | 15.13–15.53 | 12 | 21.png | Guest holding a coconut |
-| 21 | 466–472 | 15.53–15.77 | 7 | 13.png | Bahia engraving |
-| 22 | 473–484 | 15.77–16.17 | 12 | 13.png | Backstage guest |
-| 23 | 485–496 | 16.17–16.57 | 12 | GRID 2026 (24).png | The dog and the crew |
-| 24 | 497–516 | 16.57–17.23 | 20 | GRID 2026 (24).png | Beach group, held |
-| 25 | 517–529 | 17.23–17.67 | 13 | IMG_2794 (1).PNG | Coconut overhead, close |
-| 26 | 530–542 | 17.67–18.10 | 13 | IMG_2794 (1).PNG | Red booth |
+| 15 | 384–395 | 12.80–13.20 | 12 | GRID 2026 (23).png | Fruit garnish detail |
+| 16 | 396–415 | 13.20–13.87 | 20 | GRID 2026 (23).png | Fruit garnish |
+| 17 | 416–428 | 13.87–14.30 | 13 | 7 (2).png | Orebella setup |
+| 18 | 429–440 | 14.30–14.70 | 12 | GRID 2026 (26).png | Display detail |
+| 19 | 441–453 | 14.70–15.13 | 13 | GRID 2026 (26).png | Full coconut display |
+| 20 | 454–465 | 15.13–15.53 | 12 | 21.png | Swim week engraving |
+| 21 | 466–484 | 15.53–16.17 | 19 | 21.png | Guest holding a coconut |
+| 22 | 485–496 | 16.17–16.57 | 12 | 13.png | Bahia engraving |
+| 23 | 497–504 | 16.57–16.83 | 8 | 13.png | Backstage guest |
+| 24 | 505–516 | 16.83–17.23 | 12 | IMG_2794 (1).PNG | Coconut overhead, close |
+| 25 | 517–529 | 17.23–17.67 | 13 | IMG_2794 (1).PNG | Red booth |
+| 26 | 530–542 | 17.67–18.10 | 13 | GRID 2026 (32).png | Guest sipping, close |
 | 27 | 543–567 | 18.10–18.93 | 25 | GRID 2026 (32).png | Two guests, held |
 | 28 | 568–576 | 18.93–19.23 | 9 | DY1A3415.JPG | Raised coconut, day into evening |
 | 29 | 577–589 | 19.23–19.67 | 13 | DY1A3415.JPG | Guest behind the bar |
-| 30 | 590–601 | 19.67–20.07 | 12 | DY1A3415.JPG | Coconuts on the bar |
-| 31 | 602–618 | 20.07–20.63 | 17 | GRID 2026 (30).png | Paired coconuts |
-| 32 | 619–631 | 20.63–21.07 | 13 | DY1A3444.JPG | Coconuts at the evening bar |
-| 33 | 632–644 | 21.07–21.50 | 13 | DY1A3444.JPG | Evening bar, full |
-| 34 | 645–657 | 21.50–21.93 | 13 | DY1A3444.JPG | Evening guest, close |
-| 35 | 658–675 | 21.93–22.53 | 18 | GRID 2026 (22).png | Raised glass and mirror ball |
-| 36 | 676–688 | 22.53–22.97 | 13 | GRID 2026 (22).png | Friends, close |
-| 37 | 689–719 | 22.97–24.00 | 31 | GRID 2026 (22).png | Last memory: three friends, held to the cut |
+| 30 | 590–601 | 19.67–20.07 | 12 | DY1A3415.JPG | Behind-the-bar smile |
+| 31 | 602–618 | 20.07–20.63 | 17 | DY1A3415.JPG | Coconuts on the bar |
+| 32 | 619–631 | 20.63–21.07 | 13 | GRID 2026 (30).png | Paired coconuts |
+| 33 | 632–644 | 21.07–21.50 | 13 | DY1A3444.JPG | Coconuts at the evening bar |
+| 34 | 645–657 | 21.50–21.93 | 13 | DY1A3444.JPG | Evening bar, full |
+| 35 | 658–675 | 21.93–22.53 | 18 | DY1A3444.JPG | Evening guest, close |
+| 36 | 676–688 | 22.53–22.97 | 13 | GRID 2026 (24).png | The dog and the crew |
+| 37 | 689–719 | 22.97–24.00 | 31 | GRID 2026 (24).png | Last memory: beach group, held to the cut |

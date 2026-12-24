@@ -162,13 +162,13 @@ const Reveal: React.FC<{w: Word}> = ({w}) => {
   );
 };
 
-export const Opening: React.FC<{dream: boolean}> = ({dream}) => {
+export const Opening: React.FC<{dream: boolean; stickers: boolean}> = ({dream, stickers}) => {
   const frame = useCurrentFrame();
   const stacks = useMemo(() => build(dream), [dream]);
   const s = stacks.find((k) => frame >= k.from && frame < k.to);
   return (
     <AbsoluteFill style={{backgroundColor: GROUND}}>
-      <Stickers />
+      {stickers ? <Stickers /> : null}
       <svg width={1080} height={1920} style={{position: 'absolute', fontKerning: 'normal'}}>
         {s?.words.map((w) => <Reveal key={w.text} w={w} />)}
         {s?.year && frame >= CUES.year ? <Year y={s.year} /> : null}
