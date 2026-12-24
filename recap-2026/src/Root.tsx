@@ -1,8 +1,9 @@
 import React from 'react';
 import {Composition} from 'remotion';
+import {END} from './Montage';
 import {Recap} from './Recap';
 
-const base = {component: Recap, durationInFrames: 720, fps: 30, width: 1080, height: 1920} as const;
+const base = {component: Recap, durationInFrames: END, fps: 30, width: 1080, height: 1920} as const;
 
 export const Root: React.FC = () => (
   <>

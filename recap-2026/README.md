@@ -1,6 +1,6 @@
 # Coconut Stock 2026 recap
 
-Remotion project for the 24.00 s vertical recap (1080 × 1920, 30 fps, 720 frames).
+Remotion project for the vertical recap (1080 × 1920, 30 fps, 17.23 s).
 
 ## Set up
 
@@ -22,7 +22,7 @@ If the bundled browser cannot download, set `CHROME_PATH` to a Chrome headless s
 
 ## Edit
 
-- `src/shots.json`: every montage shot. `at` = start frame, `cx`/`cy` = crop centre (0–1), `z` = start and end zoom.
+- `src/shots.json`: every montage shot. `at` = start frame, `cx`/`cy` = which part stays in the 9:16 frame (0–1). Photos never move or zoom, and each is used once.
 - `src/Stickers.tsx`: opening stickers, their beats, positions and moves.
 - `src/Opening.tsx`: word cues, sizes and colours.
 - `TIMING.md`: readable asset and timing list.
