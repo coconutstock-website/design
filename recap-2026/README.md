@@ -6,9 +6,10 @@ Remotion project for the 24.00 s vertical recap (1080 × 1920, 30 fps, 720 frame
 
 1. `npm install`
 2. `node scripts/fetch-assets.mjs "<Drive folder link>" path/to/reference.mp4`
-3. Put the licensed Dream Coast file at `public/fonts/DreamCoast.otf` (`.ttf` and `.woff2` also work).
+3. Build the opening stickers with `python scripts/make-stickers.py isnet-general-use.onnx` (model from the danielgatis/rembg releases).
+4. Put the licensed Dream Coast file at `public/fonts/DreamCoast.otf` (`.ttf` and `.woff2` also work).
 
-Needs Node 18+ and FFmpeg. Photos, footage, the soundtrack and Dream Coast are git-ignored because this repo is public.
+Needs Node 18+ and FFmpeg. Photos, stickers, the soundtrack and Dream Coast are git-ignored because this repo is public.
 
 ## Use
 
@@ -21,6 +22,7 @@ If the bundled browser cannot download, set `CHROME_PATH` to a Chrome headless s
 
 ## Edit
 
-- `src/shots.json`: every montage shot. `at` = start frame, `in` = source frame for video, `cx`/`cy` = crop centre (0–1), `z` = start and end zoom.
+- `src/shots.json`: every montage shot. `at` = start frame, `cx`/`cy` = crop centre (0–1), `z` = start and end zoom.
+- `src/Stickers.tsx`: opening stickers, their beats, positions and moves.
 - `src/Opening.tsx`: word cues, sizes and colours.
 - `TIMING.md`: readable asset and timing list.

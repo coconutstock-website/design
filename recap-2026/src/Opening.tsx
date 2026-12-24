@@ -1,5 +1,6 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
+import {Stickers} from './Stickers';
 import {DREAM, MONTSERRAT, QUICKSAND} from './fonts';
 
 const BLUSH = '#FEDDE2';
@@ -167,7 +168,8 @@ export const Opening: React.FC<{dream: boolean}> = ({dream}) => {
   const s = stacks.find((k) => frame >= k.from && frame < k.to);
   return (
     <AbsoluteFill style={{backgroundColor: GROUND}}>
-      <svg width={1080} height={1920} style={{fontKerning: 'normal'}}>
+      <Stickers />
+      <svg width={1080} height={1920} style={{position: 'absolute', fontKerning: 'normal'}}>
         {s?.words.map((w) => <Reveal key={w.text} w={w} />)}
         {s?.year && frame >= CUES.year ? <Year y={s.year} /> : null}
       </svg>

@@ -1,4 +1,4 @@
-// Downloads the recap photos and footage from a link-shared Google Drive folder (read-only).
+// Downloads the recap photos from a link-shared Google Drive folder (read-only).
 // Usage: node scripts/fetch-assets.mjs "<Drive folder link>" [path/to/reference.mp4]
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, writeFileSync, existsSync, readFileSync} from 'node:fs';
