@@ -1,11 +1,11 @@
 # Coconut Stock 2026 recap
 
-Remotion project for the vertical recap (1080 × 1920, 30 fps, 17.23 s).
+Remotion project for the vertical recap (1080 × 1920, 30 fps, 24.47 s).
 
 ## Set up
 
 1. `npm install`
-2. `node scripts/fetch-assets.mjs "<Drive folder link>" path/to/reference.mp4`
+2. `node scripts/fetch-assets.mjs "<images folder link>" "<videos folder link>" path/to/reference.mp4`
 3. Build the opening stickers with `python scripts/make-stickers.py isnet-general-use.onnx` (model from the danielgatis/rembg releases).
 4. Put the licensed Dream Coast file at `public/fonts/DreamCoast.otf` (`.ttf` and `.woff2` also work).
 
@@ -22,7 +22,8 @@ If the bundled browser cannot download, set `CHROME_PATH` to a Chrome headless s
 
 ## Edit
 
-- `src/shots.json`: every montage shot. `at` = start frame, `cx`/`cy` = which part stays in the 9:16 frame (0–1). Photos never move or zoom, and each is used once.
+- `src/shots.json`: full-screen shots. `at` = start frame, `in` = seconds into a clip, `x`/`y` = which part stays in frame (0–1), `label` = brand name tag.
+- `src/collage.json`: collage tiles, three rows. A tile with several pictures flips through them on the beat.
 - `src/Stickers.tsx`: opening stickers, their beats, positions and moves.
 - `src/Opening.tsx`: word cues, sizes and colours.
 - `TIMING.md`: readable asset and timing list.

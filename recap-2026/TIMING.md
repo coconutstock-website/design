@@ -1,35 +1,33 @@
 # Asset and timing list
 
-30 fps, 517 frames, 17.23 s.
+30 fps, 734 frames, 24.47 s.
 
 ## Opening (reference onsets, in frames)
 
 And 12 · With 16 · that 24 · the 35 · 2026 rolls 45–72 · season… 79 · Comes 116 · to 127 · an 131 · End 135 · Good 164 · Night! 171 · hard cut 225
 
-## Stickers (frame they land)
+## Edit
 
-wellup 16–115 · gaylord 35–115 · vondutch 79–115 · dog 96–115 · evermore 135–163 · guest 146–163 · garnish 181–224 · pepsi 194–224 · orebella 200–224 · bloomingdales 206–224
+| # | Frames | Seconds | Source | Clip time | Shot | Name tag |
+|---|---|---|---|---|---|---|
+| 1 | 225–249 | 7.50–8.33 | WhatsApp Video 2026-12-28 at 23.22.16.mp4 | 1.35–2.18 s | Bartender opens a Coconut Stock coconut |  |
+| 2 | 250–268 | 8.33–8.97 | WhatsApp Video 2026-12-28 at 23.22.16.mp4 | 25.00–25.63 s | The same coconut, served |  |
+| 3 | 269–300 | 8.97–10.03 | a6716027-7d6b-4c4b-9387-cc3ecd5a5156.mp4 | 0.50–1.57 s | tarte coconut and cart | tarte |
+| 4 | 301–326 | 10.03–10.90 | e1bba0ae-6431-406d-a48f-59de7b3429b6.mp4 | 2.30–3.17 s | Three guests with amp coconuts | amp |
+| 5 | 327–338 | 10.90–11.30 | WhatsApp Video 2026-12-28 at 23.25.13.mp4 | 0.27–0.67 s | lululemon 10K coconuts | lululemon |
+| 6 | 339–351 | 11.30–11.73 | 2.png |  | Pepsi coconut under the palms | Pepsi |
+| 7 | 352–372 | 11.73–12.43 | IMG_4949.JPG |  | Bloomingdale's setup | Bloomingdale’s |
+| 8 | 373–402 | 12.43–13.43 | WhatsApp Video 2026-12-28 at 23.27.50.mp4 | 0.10–1.10 s | Unwell coconut at the gate | Unwell |
+| 9 | 403–606 | 13.43–20.23 | collage |  | Moving collage, see src/collage.json |  |
+| 10 | 607–631 | 20.23–21.07 | DY1A3415.JPG |  | Von Dutch night | Von Dutch |
+| 11 | 632–669 | 21.07–22.33 | Coconut_Stock_Run_Hydrate_15s_with_Runners (1).mp4 | 13.52–14.79 s | Club Space, coconuts up | Club Space |
+| 12 | 670–700 | 22.33–23.37 | IMG_2293.mp4 | 17.55–18.58 s | Coconuts handed into the crowd |  |
+| 13 | 701–733 | 23.37–24.47 | IMG_2997.mp4 | 0.40–1.50 s | Last memory: the group on the shore |  |
 
-## Montage
+## Collage tiles, left to right (→ = flips on the beat)
 
-| # | Frames | Seconds | Length | Photo | Shot |
-|---|---|---|---|---|---|
-| 1 | 225–237 | 7.50–7.93 | 13 | GRID 2026 (28).png | Waterfront skyline coconut |
-| 2 | 238–249 | 7.93–8.33 | 12 | 2.png | Coconut under the palms |
-| 3 | 250–262 | 8.33–8.77 | 13 | GRID 2026 (31).png | Smiling guest |
-| 4 | 263–281 | 8.77–9.40 | 19 | GRID 2026 (20).png | Poolside coconut |
-| 5 | 282–294 | 9.40–9.83 | 13 | GRID 2026 (25).png | Two drinks over blue water |
-| 6 | 295–313 | 9.83–10.47 | 19 | GRID 2026 (27).png | Beach sip |
-| 7 | 314–326 | 10.47–10.90 | 13 | GRID 2026 (21).png | Shoreline |
-| 8 | 327–338 | 10.90–11.30 | 12 | GRID 2026 (23).png | Fruit garnish |
-| 9 | 339–351 | 11.30–11.73 | 13 | 25.png | Engraved batch |
-| 10 | 352–364 | 11.73–12.17 | 13 | IMG_4949.JPG | Bloomingdale's setup |
-| 11 | 365–383 | 12.17–12.80 | 19 | 7 (2).png | Orebella setup |
-| 12 | 384–395 | 12.80–13.20 | 12 | GRID 2026 (26).png | Full coconut display |
-| 13 | 396–415 | 13.20–13.87 | 20 | 21.png | Guest holding a coconut |
-| 14 | 416–428 | 13.87–14.30 | 13 | 13.png | Backstage guest |
-| 15 | 429–440 | 14.30–14.70 | 12 | IMG_2794 (1).PNG | Red booth |
-| 16 | 441–453 | 14.70–15.13 | 13 | GRID 2026 (32).png | Two guests |
-| 17 | 454–472 | 15.13–15.77 | 19 | GRID 2026 (30).png | Paired coconuts |
-| 18 | 473–484 | 15.77–16.17 | 12 | DY1A3444.JPG | Evening bar |
-| 19 | 485–516 | 16.17–17.23 | 32 | GRID 2026 (24).png | Beach group, last photo |
+Row 1: GRID 2026 (23).png · IMG_2255.mp4 (video from 2.5 s) · 7 (2).png → 25.png → 04da754e-a069-4400-a57b-19ebc6e2a38f.jpg → GRID 2026 (26).png → 13.png · text tile "brands" · @galleryofpintrestt.jpg · 99e2ef77-db7d-49f4-ab4c-f5f358cb81f1.mp4 (video from 1 s)
+
+Row 2: WhatsApp Video 2026-12-28 at 23.21.13.mp4 (video from 2 s) · GRID 2026 (27).png · text tile "year" · IMG_2987.mp4 (video from 0.1 s) · DY1A3444.JPG → GRID 2026 (32).png → GRID 2026 (30).png → WhatsApp Image 2026-12-28 at 23.23.56.jpeg · IMG_2989.jpg
+
+Row 3: 2L8A9482.JPG · GRID 2026 (25).png → -7.jpg → GRID 2026 (31).png → GRID 2026 (20).png → WhatsApp Image 2026-12-28 at 23.21.37.jpeg · WhatsApp Video 2026-12-28 at 23.24.36.mp4 (video from 0.6 s) · 44f9be78-54bd-4f30-93de-9c71f1eac64a.jpg · 12a60a52-2f31-4452-adac-5514f689d420.jpg · WhatsApp Image 2026-12-28 at 23.26.44.jpeg

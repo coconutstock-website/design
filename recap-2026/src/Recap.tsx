@@ -12,7 +12,7 @@ export const Recap: React.FC<{wip: boolean; stickers: boolean}> = ({wip, sticker
   return (
     <AbsoluteFill style={{backgroundColor: '#101010'}}>
       {dream === null ? null : <Sequence durationInFrames={CUES.pictures} name="Opening"><Opening dream={dream} stickers={stickers} /></Sequence>}
-      <Montage />
+      {dream === null ? null : <Montage />}
       <Audio src={staticFile('audio/reference.m4a')} />
     </AbsoluteFill>
   );

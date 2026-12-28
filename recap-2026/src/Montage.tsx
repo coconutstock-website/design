@@ -1,28 +1,36 @@
 import React from 'react';
-import {AbsoluteFill, Img, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame} from 'remotion';
 import raw from './shots.json';
+import {Collage} from './Collage';
+import {Clip, Media} from './Media';
+import {MONTSERRAT} from './fonts';
 
-export type Shot = {at: number; src: string; w: number; h: number; cx: number; cy: number; note: string};
+export type Shot = Partial<Clip> & {at: number; src: string; note: string; label?: string; labelY?: number};
 export const shots = raw as Shot[];
 /** Total length in frames. scripts/render.mjs and scripts/timing-list.mjs read this number. */
-export const END = 517;
+export const END = 734;
 
-const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), b);
-
-/** The largest 9:16 window the photo allows, held completely still. cx/cy only choose which part stays when edges must go. */
-const Photo: React.FC<{s: Shot}> = ({s}) => {
-  const k = Math.max(1080 / s.w, 1920 / s.h);
-  const x = clamp(540 - s.cx * s.w * k, 1080 - s.w * k, 0);
-  const y = clamp(960 - s.cy * s.h * k, 1920 - s.h * k, 0);
-  return <Img src={staticFile(`media/${s.src}`)} style={{position: 'absolute', left: 0, top: 0, width: s.w, height: s.h, maxWidth: 'none', transformOrigin: '0 0', transform: `translate(${x}px, ${y}px) scale(${k})`}} />;
+/** Brand highlight: pops in on the cut and stays put. */
+const Label: React.FC<{text: string; y?: number}> = ({text, y = 260}) => {
+  const f = useCurrentFrame();
+  const o = {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)} as const;
+  return (
+    <div style={{position: 'absolute', left: 64, top: y, transformOrigin: '0 100%', transform: `translateY(${interpolate(f, [0, 5], [26, 0], o)}px)`, opacity: interpolate(f, [0, 3], [0.4, 1], o), background: '#DEFA85', color: '#012317', borderRadius: 999, padding: '16px 38px 19px', fontFamily: MONTSERRAT, fontWeight: 800, fontSize: 60, letterSpacing: -1.5, lineHeight: 1}}>
+      {text}
+    </div>
+  );
 };
 
 export const Montage: React.FC = () => (
   <>
-    {shots.map((s, i) => (
-      <Sequence key={s.at} from={s.at} durationInFrames={(shots[i + 1]?.at ?? END) - s.at} name={s.note} premountFor={30}>
-        <AbsoluteFill style={{overflow: 'hidden'}}><Photo s={s} /></AbsoluteFill>
-      </Sequence>
-    ))}
+    {shots.map((s, i) => {
+      const len = (shots[i + 1]?.at ?? END) - s.at;
+      return (
+        <Sequence key={s.at} from={s.at} durationInFrames={len} name={s.note} premountFor={20}>
+          {s.src === 'collage' ? <Collage len={len} /> : <AbsoluteFill><Media c={s as Clip} /></AbsoluteFill>}
+          {s.label ? <Label text={s.label} y={s.labelY} /> : null}
+        </Sequence>
+      );
+    })}
   </>
 );
