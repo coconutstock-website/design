@@ -9,7 +9,7 @@ if (!wip && !['otf', 'ttf', 'woff2'].some((e) => existsSync(`public/fonts/DreamC
   process.exit(1);
 }
 const id = wip ? 'RecapWIP' : 'Recap';
-const base = wip ? 'out/Coconut_Stock_2026_REVIEW_v8' : 'out/Coconut_Stock_2026_Recap';
+const base = wip ? 'out/Coconut_Stock_2026_REVIEW_v9' : 'out/Coconut_Stock_2026_Recap';
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7); // --only=stickers | --only=plain
 const run = (c, a) => execFileSync(c, a, {stdio: 'inherit'});
 const browser = process.env.CHROME_PATH ? [`--browser-executable=${process.env.CHROME_PATH}`] : [];
