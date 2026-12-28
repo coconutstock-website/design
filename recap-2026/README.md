@@ -1,6 +1,6 @@
 # Coconut Stock 2026 recap
 
-Remotion project for the vertical recap (1080 × 1920, 30 fps, 24.47 s).
+Remotion project for the vertical recap (1080 × 1920, 30 fps, 24.90 s).
 
 ## Set up
 
@@ -22,8 +22,9 @@ If the bundled browser cannot download, set `CHROME_PATH` to a Chrome headless s
 
 ## Edit
 
-- `src/shots.json`: full-screen shots. `at` = start frame, `in` = seconds into a clip, `x`/`y` = which part stays in frame (0–1), `label` = brand name tag.
-- `src/collage.json`: collage tiles, three rows. A tile with several pictures flips through them on the beat.
+- `src/shots.json`: full-screen shots. `at` = start frame, `in` = seconds into a clip, `x`/`y` = which part stays in frame (0–1).
+- `src/collage.json`: collage tiles, three rows. A tile with several pictures flips to each one at its `at` frame, counted from the start of the collage.
+- `src/Media.tsx`: `RATE` = speed of all video clips (a clip's own `rate` overrides it).
 - `src/Stickers.tsx`: opening stickers, their beats, positions and moves.
 - `src/Opening.tsx`: word cues, sizes and colours.
 - `TIMING.md`: readable asset and timing list.
