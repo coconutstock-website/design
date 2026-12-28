@@ -7,10 +7,10 @@ import {Clip, Media} from './Media';
 export type Shot = Partial<Clip> & {at: number; src: string; note: string};
 export const shots = raw as Shot[];
 /** Total length in frames. scripts/render.mjs and scripts/timing-list.mjs read this number. */
-export const END = 748;
+export const END = 885;
 /** The outro card fades in over the last shot from this frame. */
-export const OUTRO = 690;
-const FADE = 18;
+export const OUTRO = 798;
+const FADE = 24;
 
 const Outro: React.FC = () => {
   const f = useCurrentFrame();

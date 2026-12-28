@@ -1,6 +1,6 @@
 # Coconut Stock 2026 recap
 
-Remotion project for the vertical recap (1080 × 1920, 30 fps, 24.93 s).
+Remotion project for the vertical recap (1080 × 1920, 30 fps, 29.50 s).
 
 ## Set up
 
