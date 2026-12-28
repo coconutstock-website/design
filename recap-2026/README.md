@@ -1,6 +1,6 @@
 # Coconut Stock 2026 recap
 
-Remotion project for the vertical recap (1080 × 1920, 30 fps, 24.90 s).
+Remotion project for the vertical recap (1080 × 1920, 30 fps, 24.93 s).
 
 ## Set up
 
@@ -8,6 +8,8 @@ Remotion project for the vertical recap (1080 × 1920, 30 fps, 24.90 s).
 2. `node scripts/fetch-assets.mjs "<images folder link>" "<videos folder link>" path/to/reference.mp4`
 3. Build the opening stickers with `python scripts/make-stickers.py isnet-general-use.onnx` (model from the danielgatis/rembg releases).
 4. Put the licensed Dream Coast file at `public/fonts/DreamCoast.otf` (`.ttf` and `.woff2` also work).
+
+Also put the outro card at `public/media/outro.png`.
 
 Needs Node 18+ and FFmpeg. Photos, stickers, the soundtrack and Dream Coast are git-ignored because this repo is public.
 

@@ -9,7 +9,7 @@ if (!wip && !['otf', 'ttf', 'woff2'].some((e) => existsSync(`public/fonts/DreamC
   process.exit(1);
 }
 const id = wip ? 'RecapWIP' : 'Recap';
-const base = wip ? 'out/Coconut_Stock_2026_REVIEW_v7' : 'out/Coconut_Stock_2026_Recap';
+const base = wip ? 'out/Coconut_Stock_2026_REVIEW_v8' : 'out/Coconut_Stock_2026_Recap';
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7); // --only=stickers | --only=plain
 const run = (c, a) => execFileSync(c, a, {stdio: 'inherit'});
 const browser = process.env.CHROME_PATH ? [`--browser-executable=${process.env.CHROME_PATH}`] : [];
@@ -18,7 +18,7 @@ for (const kind of ['stickers', 'plain']) {
   const picture = `out/picture-${kind}.mp4`;
   const out = `${base}_${kind === 'stickers' ? 'With_Stickers' : 'No_Stickers'}.mp4`;
   run('npx', ['remotion', 'render', 'src/index.ts', id, picture, `--props=${JSON.stringify({wip, stickers: kind === 'stickers'})}`, '--muted', '--codec=h264', '--crf=15', '--x264-preset=slow', '--pixel-format=yuv420p', '--color-space=bt709', '--image-format=jpeg', '--jpeg-quality=97', `--concurrency=${process.env.CONCURRENCY ?? 4}`, '--log=warn', ...browser]);
-  run('ffmpeg', ['-v', 'error', '-y', '-i', picture, '-i', 'public/audio/reference.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `atrim=0:${secs},afade=t=out:st=${secs - 0.12}:d=0.12`, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', String(secs), '-movflags', '+faststart', out]);
+  run('ffmpeg', ['-v', 'error', '-y', '-i', picture, '-i', 'public/audio/reference.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `atrim=0:${secs},afade=t=out:st=${secs - 1.75}:d=1.75`, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', String(secs), '-movflags', '+faststart', out]);
   rmSync(picture);
   console.log(out);
 }
